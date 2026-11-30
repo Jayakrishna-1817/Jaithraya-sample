@@ -185,6 +185,37 @@
       .lp-story { padding-bottom: 64px; }
     }
     @media (prefers-reduced-motion: reduce) { .ls-steps li { animation: none; opacity: 1; transform: none; } .ls-title span { animation: none; } }
+
+    /* ── story column v2: "a day that runs itself" ── */
+    .st-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 26px; font: 600 12px/1.4 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-text); }
+    .st-badge { position: relative; padding: 5px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 10.5px; letter-spacing: .14em; overflow: hidden; }
+    .st-badge::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); animation: stBadge 4.5s ease-in-out 2.2s infinite; }
+    @keyframes stBadge { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    .st-title { margin: 0; font: 800 clamp(38px, 3.9vw, 58px)/1.04 'Sora', sans-serif; letter-spacing: -.045em; color: var(--ink); }
+    .st-line { display: block; will-change: transform; }
+    @media (min-width: 1100px) { .st-line { white-space: nowrap; } }
+    .st-line .st-w { display: inline-block; }
+    .st-rot { position: relative; display: inline-block; vertical-align: top; height: 1.08em; overflow: hidden; padding-right: .04em; }
+    .st-word { position: absolute; left: 0; top: 0; display: inline-block; white-space: nowrap;
+      background: linear-gradient(92deg, #EC5E27 0%, #F59E45 55%, #EC5E27 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .st-word:first-child { position: relative; }
+    .st-word:not(:first-child) { visibility: hidden; }          /* JS reveals them as they rotate in */
+    .st-lede { margin: 26px 0 0; max-width: 42ch; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+    .st-day { position: relative; margin: 32px 0 0; padding-left: 42px; max-width: 460px; }
+    .st-rail { position: absolute; left: 4px; top: 6px; width: 24px; height: calc(100% - 12px); overflow: visible; }
+    .st-rail path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .st-rail-bg { stroke: #DDD6CA; stroke-width: 2; stroke-dasharray: 2 6; }
+    .st-rail-fg { stroke: #EC5E27; stroke-width: 2.5; }
+    .st-sun { position: absolute; left: 9px; top: 6px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #F59E45; box-shadow: 0 0 0 5px rgba(245,158,69,.22), 0 0 22px 6px rgba(236,94,39,.35); opacity: 0; }
+    .st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+    .st-step { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 4px 14px; align-items: baseline; }
+    .st-dot { position: absolute; left: -38px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--f-fill); border: 2px solid var(--f-ink); box-shadow: 0 0 0 4px var(--bg); }
+    .st-time { font: 700 15px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: var(--f-ink); font-variant-numeric: tabular-nums; }
+    .st-text { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+    .st-text b { display: block; color: var(--ink); font-weight: 700; font-size: 16px; }
+    .st-note { margin-top: 30px; }
+    @media (max-width: 1099px) { .st-title { font-size: clamp(34px, 7.4vw, 50px); } }
+    @media (max-width: 480px) { .st-step { grid-template-columns: 1fr; } .st-day { padding-left: 36px; } .st-dot { left: -32px; } .st-rail { left: 0; } .st-sun { left: 5px; } }
   </style>
 </head>
 <body>
@@ -196,17 +227,44 @@
   </header>
 
   <div class="lp-layout">
-  <aside class="lp-story" aria-label="About Jaithraya">
-    <p class="ls-eyebrow"><span class="ls-badge">Candidate</span> The threefold path to your offer</p>
-    <p class="ls-title">The right job.<br>The right resume.<br><span>We apply.</span></p>
-    <p class="ls-lede">Jaithraya runs your U.S. job search end-to-end, built for students on the visa clock.</p>
-    <ol class="ls-steps">
-      <li class="fold-sunrise"><span class="ls-n">1</span><span>Visa-friendly jobs, matched to you every morning</span></li>
-      <li class="fold-sky"><span class="ls-n">2</span><span>A resume tailored to each role</span></li>
-      <li class="fold-dusk"><span class="ls-n">3</span><span>We apply for you, so you focus on interviews</span></li>
-    </ol>
-    <p class="ls-note"><i class="ph-fill ph-shield-check" aria-hidden="true"></i> Visa-friendly roles only. We never do anything that risks your status.</p>
-    <p class="ls-legal"><a href="https://www.jaithraya.com/privacy">Privacy</a><a href="https://www.jaithraya.com/terms">Terms</a></p>
+  <aside class="lp-story st" id="story" aria-label="How Jaithraya works">
+    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text" data-scramble="For students on F-1, OPT and STEM OPT">For students on F-1, OPT and STEM OPT</span></p>
+
+    <p class="st-title" aria-label="Your applications, handled while you study, work, interview and rest.">
+      <span class="st-line" aria-hidden="true">Your applications,</span>
+      <span class="st-line" aria-hidden="true">handled while</span>
+      <span class="st-line st-line-rot" aria-hidden="true"><span class="st-you">you</span> <span class="st-rot"><span class="st-word">study.</span><span class="st-word">work.</span><span class="st-word">interview.</span><span class="st-word">rest.</span></span></span>
+    </p>
+
+    <p class="st-lede">Each weekday, our team finds roles that match your skills and visa status, tailors your résumé to each one, and submits the application for you. Every submission is recorded in your dashboard.</p>
+
+    <div class="st-day" aria-label="A typical weekday">
+      <svg class="st-rail" viewBox="0 0 24 240" preserveAspectRatio="none" aria-hidden="true">
+        <path class="st-rail-bg" d="M12 6 V234"/>
+        <path class="st-rail-fg" d="M12 6 V234"/>
+      </svg>
+      <span class="st-sun" aria-hidden="true"></span>
+      <ol class="st-steps">
+        <li class="st-step fold-sunrise">
+          <span class="st-dot" aria-hidden="true"></span>
+          <span class="st-time" data-scramble="06:00">06:00</span>
+          <span class="st-text"><b>New roles, checked against your visa.</b> Positions that require citizenship or a security clearance are filtered out.</span>
+        </li>
+        <li class="st-step fold-sky">
+          <span class="st-dot" aria-hidden="true"></span>
+          <span class="st-time" data-scramble="10:00">10:00</span>
+          <span class="st-text"><b>A résumé tailored to each role.</b> Your experience, presented around what that team is looking for.</span>
+        </li>
+        <li class="st-step fold-dusk">
+          <span class="st-dot" aria-hidden="true"></span>
+          <span class="st-time" data-scramble="14:00">14:00</span>
+          <span class="st-text"><b>Applied by a person, not a bot.</b> A screenshot of each confirmation is saved for you to review.</span>
+        </li>
+      </ol>
+    </div>
+
+    <p class="ls-note st-note"><i class="ph-fill ph-shield-check" aria-hidden="true"></i> Your profile and documents stay private and are used only for your applications.</p>
+    <p class="ls-legal st-legal"><a href="https://www.jaithraya.com/privacy">Privacy</a><a href="https://www.jaithraya.com/terms">Terms</a></p>
   </aside>
   <main class="lp-stage" id="stage">
     <svg id="scene" aria-hidden="true" focusable="false">
@@ -693,6 +751,30 @@
         p.py = clamp((py - hy) / (H * 0.3), -1, 1) * 2.6 * k;
         p.head += clamp((py - hy) / (H * 0.5), -1, 1) * 6 * k;
       }
+      // ── idle actions: he keeps doing small, natural things while the visitor isn't interacting ──
+      const ACTS = {
+        wave:   { dur: 2.2, pose: (u) => ({ fA: -126, fE: -44 + Math.sin(u * Math.PI * 6) * 26, fW: Math.sin(u * Math.PI * 6) * 12, head: -5, brow: -3, px: 1.6, py: -1, lean: 1 }) },
+        point:  { dur: 2.0, pose: (u) => ({ fA: -80, fE: -6, fW: -10, bA: 16, head: -3, px: 3.2, py: 0.6, lean: 3 + Math.sin(u * Math.PI) * 2 }) },
+        watch:  { dur: 2.4, pose: (u) => ({ fA: -34, fE: -98, fW: -8, head: 13, px: -1.6, py: 2.7, brow: u > 0.55 ? -2.5 : 0 }) },
+        thumbs: { dur: 1.8, pose: (u) => ({ fA: -58, fE: -88, fW: -32, head: -4 + Math.sin(u * Math.PI * 3) * 4, px: 1, py: -0.8, brow: -2 }) },
+        tie:    { dur: 1.8, pose: (u) => ({ fA: -96, fE: -128, fW: Math.sin(u * Math.PI * 4) * 8, head: -7, py: -1.6, px: 0.8 }) },
+        look:   { dur: 2.4, pose: (u) => ({ px: Math.sin(u * Math.PI * 2) * 3.2, head: Math.sin(u * Math.PI * 2) * -6, bA: 26, fA: 4, fE: -26 }) },
+      };
+      const ORDER = ['wave', 'point', 'watch', 'thumbs', 'look', 'tie'];
+      let act = null, actT = 0, actNext = -1, actIdx = 0, lastUserT = -9;
+      ['keydown', 'pointerdown', 'input'].forEach((ev) => window.addEventListener(ev, () => { lastUserT = now(); }, { passive: true }));
+      function actionLayer(t, p) {
+        if (reduced) return p;
+        const canAct = (modeName === 'idle' || modeName === 'email') && t - lastUserT > 3 && t - nodT > 3 && t - shakeT > 2;
+        if (actNext < 0) actNext = t + 1.2;                               // first action shortly after the intro
+        if (!canAct) { act = null; actNext = Math.max(actNext, t + 1.5); return p; }
+        if (!act && t >= actNext) { act = ORDER[actIdx++ % ORDER.length]; actT = t; }
+        if (!act) return p;
+        const A = ACTS[act], u = (t - actT) / A.dur;
+        if (u >= 1) { act = null; actNext = t + 1.8 + Math.random() * 1.6; return p; }
+        const w = ease(clamp(u / 0.18, 0, 1)) * ease(clamp((1 - u) / 0.18, 0, 1));   // blend in and out
+        return mix(p, { ...p, ...A.pose(u) }, w);
+      }
       function liveTarget(t) {
         let p;
         if (modeName === 'cover') p = { ...COVER, x: L.leanX };
@@ -701,7 +783,7 @@
         else p = finalPose();
         if (modeName === 'email') { const r = document.getElementById('email').getBoundingClientRect(), sr = stage.getBoundingClientRect(); lookAt(r.left - sr.left + r.width * 0.6, r.top - sr.top + r.height / 2, p); }
         else if (modeName === 'idle' && pointer.x != null) lookAt(pointer.x, pointer.y, p, 0.7);
-        return p;
+        return actionLayer(t, p);
       }
 
       let last = performance.now(), raf = 0, frameN = 0;
@@ -783,5 +865,81 @@
     }
   </script>
   <script src="assets/js/site-fx.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js" defer></script>
+  <script>
+    /* story column: kinetic type + a day timeline (GSAP SplitText, ScrambleText, DrawSVG) */
+    document.addEventListener('DOMContentLoaded', () => (document.fonts?.ready || Promise.resolve()).then(() => {
+      const root = document.getElementById('story');
+      if (!root || !window.gsap) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      gsap.registerPlugin(SplitText, ScrambleTextPlugin, DrawSVGPlugin);
+      const q = (sel) => root.querySelectorAll(sel);
+      const rail = root.querySelector('.st-rail-fg'), sun = root.querySelector('.st-sun');
+      const words = [...q('.st-word')];
+      if (reduced) { gsap.set(rail, { drawSVG: '100%' }); return; }
+
+      // split the static headline lines into words, each rising out of its own mask
+      const lines = [...q('.st-line')];
+      const split = SplitText.create(lines.slice(0, 2), { type: 'words', mask: 'words', wordsClass: 'st-w' });
+      const youSplit = SplitText.create(root.querySelector('.st-you'), { type: 'words', mask: 'words' });
+      const lede = SplitText.create(root.querySelector('.st-lede'), { type: 'words' });
+
+      gsap.set(rail, { drawSVG: '0%' });
+      gsap.set(q('.st-dot'), { scale: 0 });
+      const rot = root.querySelector('.st-rot');
+      gsap.set(words.slice(1), { yPercent: 115, y: 0, visibility: 'visible' });
+      gsap.set(rot, { width: words[0].offsetWidth });
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 });
+      // below the card (tablets/phones) the column plays when it scrolls into view, not before anyone can see it
+      if (window.innerWidth < 1100 && 'IntersectionObserver' in window) {
+        tl.pause();
+        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { tl.play(); io.disconnect(); } }, { threshold: 0.2 });
+        io.observe(root);
+      }
+      tl.from(root.querySelector('.st-badge'), { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)' })
+        .to(root.querySelector('.st-eyebrow-text'), { duration: 1.1, scrambleText: { text: '{original}', chars: 'upperCase', speed: 0.6, revealDelay: 0.25 } }, '<0.1')
+        .from(split.words, { yPercent: 115, rotate: 6, duration: 1.1, stagger: 0.07 }, 0.25)
+        .from(youSplit.words, { yPercent: 115, rotate: 6, duration: 1.1 }, 0.55)
+        .from(words[0], { yPercent: 115, duration: 1.1 }, 0.62)
+        .from(lede.words, { autoAlpha: 0, filter: 'blur(8px)', y: 8, duration: 0.9, stagger: 0.018, ease: 'power3.out' }, 0.8)
+        .to(rail, { drawSVG: '100%', duration: 1.6, ease: 'power2.inOut' }, 1.0)
+        .from(q('.st-step'), { x: -18, autoAlpha: 0, duration: 0.8, stagger: 0.38, ease: 'power3.out' }, 1.05)
+        .to(q('.st-dot'), { scale: 1, duration: 0.5, stagger: 0.38, ease: 'back.out(3)' }, 1.1)
+        .add(() => q('.st-time').forEach((el, i) => gsap.to(el, { delay: i * 0.38, duration: 0.8, scrambleText: { text: el.dataset.scramble, chars: '0123456789', speed: 0.8 } })), 1.05)
+        .from(q('.st-note, .st-legal'), { y: 10, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 2.0);
+
+      // the sun travels the day, again and again
+      tl.add(() => {
+        const travel = () => root.querySelector('.st-day').offsetHeight - 12;
+        gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
+          .set(sun, { y: 0, autoAlpha: 0, scale: 0.6 })
+          .to(sun, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'power2.out' })
+          .to(sun, { y: travel, duration: 4.2, ease: 'sine.inOut' }, '<')
+          .to(sun, { autoAlpha: 0, scale: 0.6, duration: 0.4 }, '-=0.4');
+      }, 2.4);
+
+      // the rotating last word: study → work → interview → rest
+      let i = 0;
+      const fit = (w) => gsap.to(rot, { width: w.offsetWidth, duration: 0.65, ease: 'power3.inOut' });
+      gsap.delayedCall(3.2, function cycle() {
+        const cur = words[i], next = words[(i + 1) % words.length];
+        gsap.to(cur, { yPercent: -115, duration: 0.5, ease: 'power3.in' });                                   // out first…
+        gsap.fromTo(next, { yPercent: 115 }, { yPercent: 0, duration: 0.65, ease: 'power3.out', delay: 0.38 }); // …then in
+        fit(next);
+        i = (i + 1) % words.length;
+        gsap.delayedCall(2.4, cycle);
+      });
+
+      // headline drifts gently with the pointer
+      const xTo = lines.map((l, k) => gsap.quickTo(l, 'x', { duration: 0.9 + k * 0.15, ease: 'power3.out' }));
+      window.addEventListener('pointermove', (e) => {
+        const dx = (e.clientX / innerWidth - 0.5);
+        xTo.forEach((fn, k) => fn(dx * (6 + k * 5)));
+      }, { passive: true });
+    }));
+  </script>
 </body>
 </html>
