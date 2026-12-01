@@ -186,8 +186,8 @@
     }
     @media (prefers-reduced-motion: reduce) { .ls-steps li { animation: none; opacity: 1; transform: none; } .ls-title span { animation: none; } }
 
-    /* ── story column v2: "a day that runs itself" ── */
-    .st-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 26px; font: 600 12px/1.4 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-text); }
+    /* ── story column v3: headline, proof numbers, a live application card ── */
+    .st-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 22px; font: 600 12px/1.4 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-text); }
     .st-badge { position: relative; padding: 5px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 10.5px; letter-spacing: .14em; overflow: hidden; }
     .st-badge::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); animation: stBadge 4.5s ease-in-out 2.2s infinite; }
     @keyframes stBadge { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
@@ -200,22 +200,43 @@
       background: linear-gradient(92deg, #EC5E27 0%, #F59E45 55%, #EC5E27 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .st-word:first-child { position: relative; }
     .st-word:not(:first-child) { visibility: hidden; }          /* JS reveals them as they rotate in */
-    .st-lede { margin: 26px 0 0; max-width: 42ch; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
-    .st-day { position: relative; margin: 32px 0 0; padding-left: 42px; max-width: 460px; }
-    .st-rail { position: absolute; left: 4px; top: 6px; width: 24px; height: calc(100% - 12px); overflow: visible; }
-    .st-rail path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .st-rail-bg { stroke: #DDD6CA; stroke-width: 2; stroke-dasharray: 2 6; }
-    .st-rail-fg { stroke: #EC5E27; stroke-width: 2.5; }
-    .st-sun { position: absolute; left: 9px; top: 6px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #F59E45; box-shadow: 0 0 0 5px rgba(245,158,69,.22), 0 0 22px 6px rgba(236,94,39,.35); opacity: 0; }
-    .st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-    .st-step { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 4px 14px; align-items: baseline; }
-    .st-dot { position: absolute; left: -38px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--f-fill); border: 2px solid var(--f-ink); box-shadow: 0 0 0 4px var(--bg); }
-    .st-time { font: 700 15px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: var(--f-ink); font-variant-numeric: tabular-nums; }
-    .st-text { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
-    .st-text b { display: block; color: var(--ink); font-weight: 700; font-size: 16px; }
-    .st-note { margin-top: 30px; }
+    .st-lede { margin: 20px 0 0; max-width: 42ch; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+    .st-live { max-width: 520px; margin: 22px 0 0; padding: 16px 18px 18px; border-radius: 16px; background: rgba(255,255,255,.86); border: 1px solid var(--line);
+      box-shadow: 0 22px 46px -34px rgba(17,21,20,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .st-live-top { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .st-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #2FA463; animation: stLive 1.8s ease-out infinite; }
+    @keyframes stLive { 0% { box-shadow: 0 0 0 0 rgba(47,164,99,.45); } 100% { box-shadow: 0 0 0 9px rgba(47,164,99,0); } }
+    .st-live-job { display: flex; align-items: center; gap: 10px; height: 34px; margin: 12px 0 14px; overflow: hidden; }
+    .st-live-logo { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font: 800 14px/1 'Sora', sans-serif; }
+    .st-live-title { white-space: nowrap; font: 500 15.5px/1.2 'Geist', sans-serif; color: var(--ink-2); }
+    .st-live-title b { color: var(--ink); font-weight: 700; }
+    .st-live-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .st-live-steps li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 6px; border-radius: 999px; background: #F1EEE8; color: var(--muted);
+      font: 600 12.5px/1 'Geist', sans-serif; white-space: nowrap; transition: background-color .35s ease, color .35s ease; }
+    .st-live-steps i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1.5px solid #D6CFC3; color: transparent; font-size: 10px;
+      transition: background-color .35s ease, border-color .35s ease, color .35s ease; }
+    .st-live-steps li.on { background: #FDE9DB; color: #8A3A10; }
+    .st-live-steps li.on i { background: #EC5E27; border-color: #EC5E27; color: #fff; }
+    .st-live-steps li.done { background: #E3F3E8; color: #1F6B3A; }
+    .st-live-steps li.done i { background: #2FA463; border-color: #2FA463; }
+    .st-live-bar { display: block; height: 3px; margin-top: 16px; border-radius: 2px; background: #EFEBE4; overflow: hidden; }
+    .st-live-bar i { display: block; height: 100%; background: linear-gradient(90deg, #EC5E27, #F59E45 60%, #2FA463); transform-origin: left; }
+    @media (prefers-reduced-motion: reduce) { .st-live-dot { animation: none; } }
+    .st-note { margin-top: 22px; align-items: flex-start; max-width: 46ch; line-height: 1.55; }
+    .st-note i { margin-top: 2px; color: var(--brand-ui); }
+    .st-note b { color: var(--ink); }
+    .st-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: 520px; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .st-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 14px 16px 14px 0; }
+    .st-stat + .st-stat { padding-left: 16px; border-left: 1px solid var(--line); }
+    .st-stat dd { margin: 0; font: 800 clamp(24px, 2.2vw, 30px)/1 'Sora', sans-serif; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .st-stat:first-child dd { color: var(--brand-text); }
+    .st-stat dt { font-size: 13px; line-height: 1.4; color: var(--muted); }
     @media (max-width: 1099px) { .st-title { font-size: clamp(34px, 7.4vw, 50px); } }
-    @media (max-width: 480px) { .st-step { grid-template-columns: 1fr; } .st-day { padding-left: 36px; } .st-dot { left: -32px; } .st-rail { left: 0; } .st-sun { left: 5px; } }
+    @media (max-width: 480px) { .st-stats { grid-template-columns: 1fr; } .st-stat, .st-stat + .st-stat { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; padding: 12px 0; border-left: 0; } .st-stat + .st-stat { border-top: 1px solid var(--line); } .st-stat dd { min-width: 78px; }
+      .st-live { padding: 14px 14px 16px; }
+      .st-live-steps { flex-wrap: nowrap; gap: 6px; }
+      .st-live-steps li { gap: 5px; padding: 5px 9px 5px 5px; font-size: 11.5px; }
+      .st-live-steps i { width: 16px; height: 16px; font-size: 9px; } }
   </style>
 </head>
 <body>
@@ -228,42 +249,34 @@
 
   <div class="lp-layout">
   <aside class="lp-story st" id="story" aria-label="How Jaithraya works">
-    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text" data-scramble="For students on F-1, OPT and STEM OPT">For students on F-1, OPT and STEM OPT</span></p>
+    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text" data-scramble="Built for F-1, OPT and STEM OPT job seekers">Built for F-1, OPT and STEM OPT job seekers</span></p>
 
-    <p class="st-title" aria-label="Your applications, handled while you study, work, interview and rest.">
-      <span class="st-line" aria-hidden="true">Your applications,</span>
-      <span class="st-line" aria-hidden="true">handled while</span>
+    <p class="st-title" aria-label="Your job search keeps moving while you study, work, interview and rest.">
+      <span class="st-line" aria-hidden="true">Your job search</span>
+      <span class="st-line" aria-hidden="true">keeps moving while</span>
       <span class="st-line st-line-rot" aria-hidden="true"><span class="st-you">you</span> <span class="st-rot"><span class="st-word">study.</span><span class="st-word">work.</span><span class="st-word">interview.</span><span class="st-word">rest.</span></span></span>
     </p>
 
-    <p class="st-lede">Each weekday, our team finds roles that match your skills and visa status, tailors your résumé to each one, and submits the application for you. Every submission is recorded in your dashboard.</p>
+    <p class="st-lede">Sign in to see today's roles, résumés and application screenshots.</p>
 
-    <div class="st-day" aria-label="A typical weekday">
-      <svg class="st-rail" viewBox="0 0 24 240" preserveAspectRatio="none" aria-hidden="true">
-        <path class="st-rail-bg" d="M12 6 V234"/>
-        <path class="st-rail-fg" d="M12 6 V234"/>
-      </svg>
-      <span class="st-sun" aria-hidden="true"></span>
-      <ol class="st-steps">
-        <li class="st-step fold-sunrise">
-          <span class="st-dot" aria-hidden="true"></span>
-          <span class="st-time" data-scramble="06:00">06:00</span>
-          <span class="st-text"><b>New roles, checked against your visa.</b> Positions that require citizenship or a security clearance are filtered out.</span>
-        </li>
-        <li class="st-step fold-sky">
-          <span class="st-dot" aria-hidden="true"></span>
-          <span class="st-time" data-scramble="10:00">10:00</span>
-          <span class="st-text"><b>A résumé tailored to each role.</b> Your experience, presented around what that team is looking for.</span>
-        </li>
-        <li class="st-step fold-dusk">
-          <span class="st-dot" aria-hidden="true"></span>
-          <span class="st-time" data-scramble="14:00">14:00</span>
-          <span class="st-text"><b>Applied by a person, not a bot.</b> A screenshot of each confirmation is saved for you to review.</span>
-        </li>
+    <dl class="st-stats">
+      <div class="st-stat"><dt>visa-friendly roles, every weekday</dt><dd data-scramble="25–30">25–30</dd></div>
+      <div class="st-stat"><dt>one résumé for every job</dt><dd>1:1</dd></div>
+      <div class="st-stat"><dt>applications with screenshot proof</dt><dd data-scramble="100%">100%</dd></div>
+    </dl>
+
+    <div class="st-live" aria-hidden="true">
+      <p class="st-live-top"><span class="st-live-dot"></span>Example · how every job moves</p>
+      <div class="st-live-job"><span class="st-live-logo">D</span><span class="st-live-title"><b>Data Analyst</b> · Fintech</span></div>
+      <ol class="st-live-steps">
+        <li class="on"><i class="ph-bold ph-check"></i>Matched</li>
+        <li class="on"><i class="ph-bold ph-check"></i>Résumé written</li>
+        <li class="on done"><i class="ph-bold ph-check"></i>Applied</li>
       </ol>
+      <span class="st-live-bar"><i></i></span>
     </div>
 
-    <p class="ls-note st-note"><i class="ph-fill ph-shield-check" aria-hidden="true"></i> Your profile and documents stay private and are used only for your applications.</p>
+    <p class="ls-note st-note"><i class="ph-fill ph-seal-check" aria-hidden="true"></i> <span><b>We don't promise offers.</b> We promise the work, with proof.</span></p>
     <p class="ls-legal st-legal"><a href="https://www.jaithraya.com/privacy">Privacy</a><a href="https://www.jaithraya.com/terms">Terms</a></p>
   </aside>
   <main class="lp-stage" id="stage">
@@ -870,16 +883,15 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js" defer></script>
   <script>
-    /* story column: kinetic type + a day timeline (GSAP SplitText, ScrambleText, DrawSVG) */
+    /* story column: kinetic type + a live application card (GSAP SplitText, ScrambleText) */
     document.addEventListener('DOMContentLoaded', () => (document.fonts?.ready || Promise.resolve()).then(() => {
       const root = document.getElementById('story');
       if (!root || !window.gsap) return;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      gsap.registerPlugin(SplitText, ScrambleTextPlugin, DrawSVGPlugin);
+      gsap.registerPlugin(SplitText, ScrambleTextPlugin);
       const q = (sel) => root.querySelectorAll(sel);
-      const rail = root.querySelector('.st-rail-fg'), sun = root.querySelector('.st-sun');
       const words = [...q('.st-word')];
-      if (reduced) { gsap.set(rail, { drawSVG: '100%' }); return; }
+      if (reduced) return;                       // the card's markup is already its finished state
 
       // split the static headline lines into words, each rising out of its own mask
       const lines = [...q('.st-line')];
@@ -887,39 +899,72 @@
       const youSplit = SplitText.create(root.querySelector('.st-you'), { type: 'words', mask: 'words' });
       const lede = SplitText.create(root.querySelector('.st-lede'), { type: 'words' });
 
-      gsap.set(rail, { drawSVG: '0%' });
-      gsap.set(q('.st-dot'), { scale: 0 });
       const rot = root.querySelector('.st-rot');
       gsap.set(words.slice(1), { yPercent: 115, y: 0, visibility: 'visible' });
       gsap.set(rot, { width: words[0].offsetWidth });
+      const small = window.innerWidth < 1100;          // the column sits below the sign-in card
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 });
       // below the card (tablets/phones) the column plays when it scrolls into view, not before anyone can see it
       if (window.innerWidth < 1100 && 'IntersectionObserver' in window) {
         tl.pause();
-        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { tl.play(); io.disconnect(); } }, { threshold: 0.2 });
-        io.observe(root);
+        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { tl.play(); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px', threshold: 0.6 });
+        io.observe(root.querySelector('.st-title'));
       }
       tl.from(root.querySelector('.st-badge'), { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)' })
         .to(root.querySelector('.st-eyebrow-text'), { duration: 1.1, scrambleText: { text: '{original}', chars: 'upperCase', speed: 0.6, revealDelay: 0.25 } }, '<0.1')
         .from(split.words, { yPercent: 115, rotate: 6, duration: 1.1, stagger: 0.07 }, 0.25)
         .from(youSplit.words, { yPercent: 115, rotate: 6, duration: 1.1 }, 0.55)
         .from(words[0], { yPercent: 115, duration: 1.1 }, 0.62)
-        .from(lede.words, { autoAlpha: 0, filter: 'blur(8px)', y: 8, duration: 0.9, stagger: 0.018, ease: 'power3.out' }, 0.8)
-        .to(rail, { drawSVG: '100%', duration: 1.6, ease: 'power2.inOut' }, 1.0)
-        .from(q('.st-step'), { x: -18, autoAlpha: 0, duration: 0.8, stagger: 0.38, ease: 'power3.out' }, 1.05)
-        .to(q('.st-dot'), { scale: 1, duration: 0.5, stagger: 0.38, ease: 'back.out(3)' }, 1.1)
-        .add(() => q('.st-time').forEach((el, i) => gsap.to(el, { delay: i * 0.38, duration: 0.8, scrambleText: { text: el.dataset.scramble, chars: '0123456789', speed: 0.8 } })), 1.05)
-        .from(q('.st-note, .st-legal'), { y: 10, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 2.0);
+        .from(lede.words, small
+          ? { autoAlpha: 0, y: 10, duration: 0.6, stagger: 0.012, ease: 'power2.out' }                 // no blur on phones: it stutters
+          : { autoAlpha: 0, filter: 'blur(8px)', y: 8, duration: 0.9, stagger: 0.018, ease: 'power3.out' }, 0.8);
 
-      // the sun travels the day, again and again
-      tl.add(() => {
-        const travel = () => root.querySelector('.st-day').offsetHeight - 12;
-        gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
-          .set(sun, { y: 0, autoAlpha: 0, scale: 0.6 })
-          .to(sun, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'power2.out' })
-          .to(sun, { y: travel, duration: 4.2, ease: 'sine.inOut' }, '<')
-          .to(sun, { autoAlpha: 0, scale: 0.6, duration: 0.4 }, '-=0.4');
-      }, 2.4);
+      // the live card: one job at a time goes Matched → Résumé written → Applied, then the next job slides in
+      const live = root.querySelector('.st-live');
+      const logo = live.querySelector('.st-live-logo'), title = live.querySelector('.st-live-title');
+      const chips = [...live.querySelectorAll('.st-live-steps li')], bar = live.querySelector('.st-live-bar i');
+      const JOBS = [['D', 'Data Analyst', 'Fintech'], ['B', 'BI Analyst', 'Retail'], ['P', 'Product Analyst', 'Healthcare'], ['S', 'Software Engineer', 'Logistics']];
+      let job = 0;
+      const light = (k, done) => {
+        chips[k].classList.add('on'); if (done) chips[k].classList.add('done');
+        gsap.fromTo(chips[k].querySelector('i'), { scale: 0.3, rotate: -90 }, { scale: 1, rotate: 0, duration: 0.5, ease: 'back.out(3)' });
+        gsap.fromTo(chips[k], { scale: 0.94 }, { scale: 1, duration: 0.45, ease: 'back.out(2.5)' });
+      };
+      const runJob = () => {
+        const [l, t, c] = JOBS[job++ % JOBS.length];
+        gsap.timeline({ onComplete: runJob })
+          .call(() => { chips.forEach((ch) => { ch.className = ''; }); logo.textContent = l; title.innerHTML = `<b>${t}</b> · ${c}`; })
+          .set(bar, { scaleX: 0 })
+          .fromTo([logo, title], { yPercent: 120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out' }, 0)
+          .to(bar, { scaleX: 1, duration: 2.3, ease: 'none' }, 0.2)
+          .call(() => light(0), null, 0.55)
+          .call(() => light(1), null, 1.35)
+          .call(() => light(2, true), null, 2.15)
+          .to([logo, title], { yPercent: -120, autoAlpha: 0, duration: 0.4, stagger: 0.04, ease: 'power3.in' }, 3.6);
+      };
+      // the blocks below the headline: explicit start and end values (fromTo), hidden until their turn
+      const statEls = [...q('.st-stat')], outroEls = [...q('.st-note, .st-legal')];
+      gsap.set([...statEls, live, ...outroEls], { autoAlpha: 0 });
+      const playStats = () => {
+        gsap.fromTo(statEls, { y: small ? 26 : 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: small ? 0.8 : 0.7, stagger: 0.1, ease: 'power3.out' });
+        q('.st-stat dd[data-scramble]').forEach((el) => gsap.to(el, { duration: 0.9, scrambleText: { text: el.dataset.scramble, chars: '0123456789', speed: 0.7 } }));
+      };
+      const playCard = () => {
+        gsap.fromTo(live, { y: small ? 34 : 18, autoAlpha: 0, scale: 0.97 }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
+        gsap.delayedCall(0.45, runJob);
+      };
+      const playOutro = () => gsap.fromTo(outroEls, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out' });
+      if (!small || !('IntersectionObserver' in window)) {
+        tl.add(playStats, 0.95).add(playCard, 1.15).add(playOutro, 1.5);
+      } else {
+        const reveal = (el, play) => {
+          const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { play(); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px', threshold: 0.25 });
+          io.observe(el);
+        };
+        reveal(root.querySelector('.st-stats'), playStats);
+        reveal(live, playCard);
+        reveal(root.querySelector('.st-note'), playOutro);
+      }
 
       // the rotating last word: study → work → interview → rest
       let i = 0;
