@@ -116,9 +116,86 @@
       .lp-card { grid-column: 1; justify-self: center; max-width: 440px; padding: 28px 22px 24px; }
     }
     @media (max-width: 380px) { .lp-card { padding: 24px 18px 20px; } .lc-row { flex-wrap: wrap; } }
+    /* ── card polish ── */
+    @property --beam { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    .lp-card::before { content: ''; position: absolute; inset: -1px; z-index: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from var(--beam), transparent 0deg 240deg, rgba(245,158,69,.0) 250deg, #F59E45 310deg, #EC5E27 345deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      animation: lcBeam 7s linear infinite; opacity: .85; }
+    @keyframes lcBeam { to { --beam: 360deg; } }
+    .lp-card::after { content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(236,94,39,.075), transparent 62%); }
+    .lp-card.is-lit::after { opacity: 1; }
+    .lp-card > * { position: relative; z-index: 1; }
+    /* google: the fastest route gets a tag; the logo tips its hat on hover */
+    .lc-google svg { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+    .lc-google:hover svg { transform: rotate(-14deg) scale(1.12); }
+    .lc-google:active { transform: scale(.98); }
+    .lc-fast { margin-left: 2px; padding: 4px 8px; border-radius: 999px; background: #E3F3E8; color: #1F6B3A; font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    /* email: the envelope nudges on focus; a check pops in once the address looks right */
+    .fld:focus-within .fld-ic { animation: icNudge .55s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes icNudge { 30% { transform: translateY(-3px) rotate(-12deg); } 60% { transform: translateY(1px) rotate(6deg); } }
+    .fld-ok { position: absolute; right: 15px; top: 18px; font-size: 21px; color: var(--success); pointer-events: none; opacity: 0; transform: scale(.3) rotate(-40deg);
+      transition: opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1); }
+    .fld.is-valid .fld-ok { opacity: 1; transform: none; }
+    .fld.is-valid input { border-color: #9FD3B2; }
+    .lc-submit:active:not(:disabled) { transform: scale(.985); }
+    /* sent: the envelope bursts in */
+    .lc-sent { position: relative; }
+    .lc-sent h2:focus { outline: none; }
+    .lc-spark { position: absolute; left: 50%; top: 37px; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .lp-card::before { animation: none; opacity: .5; } .lp-card::after { display: none; } .fld:focus-within .fld-ic { animation: none; } .fld-ok { transition: none; } }
+    /* the character talks on phones: a speech bubble in the space beside him */
+    .lp-bubble { display: none; }
+    @media (max-width: 899px) {
+      .lp-bubble { display: block; position: absolute; z-index: 4; top: 30px; left: 112px; right: 0; max-width: 250px; margin: 0; padding: 12px 15px;
+        border-radius: 18px 18px 18px 6px; background: #fff; border: 1px solid var(--line); box-shadow: 0 20px 40px -26px rgba(17,21,20,.5);
+        font: 500 14.5px/1.45 'Geist', sans-serif; color: var(--ink-2); pointer-events: none;
+        opacity: 0; transform: translate(-10px, 10px) scale(.85); transform-origin: 0 100%;
+        transition: opacity .35s ease, transform .55s cubic-bezier(.34,1.56,.64,1); }
+      .lp-bubble b { color: var(--ink); font-weight: 700; }
+      .lp-bubble::before { content: ''; position: absolute; left: -7px; bottom: 16px; width: 13px; height: 13px; background: #fff;
+        border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
+      .intro-done .lp-bubble { opacity: 1; transform: none; }
+      .lp-bubble.is-swap { animation: bubbleSwap .5s cubic-bezier(.34,1.56,.64,1); }
+      .no-scene .lp-bubble { display: none; }
+    }
+    @keyframes bubbleSwap { 0% { transform: scale(.9); opacity: .4; } }
+    @media (prefers-reduced-motion: reduce) { .lp-bubble { transition: none; } .lp-bubble.is-swap { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .lp-card, .no-scene .lp-card { transition: none; } .lc-submit::before { display: none; } }
 
     /* ── home-page theme layers ── */
+    /* ── job-board ticker: one calm row of example roles along the bottom of the first screen ── */
+    .lp-board { position: relative; z-index: 2; display: flex; align-items: center; height: 62px; border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: boardIn .9s cubic-bezier(.16,1,.3,1) 1.2s both; }
+    @keyframes boardIn { from { opacity: 0; transform: translateY(14px); } }
+    @media (min-width: 900px) { .lp-board { position: sticky; bottom: 0; } }   /* always in view on desktop; at the end of the page on phones */
+    .lp-board-k { flex: none; display: flex; align-items: center; gap: 8px; height: 100%; margin: 0; padding: 0 18px 0 clamp(16px, 4vw, 40px); border-right: 1px solid var(--line);
+      font: 600 11px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .lp-board-dot { width: 7px; height: 7px; border-radius: 50%; background: #2FA463; box-shadow: 0 0 0 3px rgba(47,164,99,.18); }
+    .lp-board-track { flex: 1; min-width: 0; height: 100%; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .lp-board-row { display: flex; width: max-content; height: 100%; animation: boardRun 70s linear infinite; }
+    .lp-board:hover .lp-board-row { animation-play-state: paused; }
+    @keyframes boardRun { to { transform: translateX(-50%); } }
+    .lp-board-list { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0 6px; list-style: none; }
+    .lp-board-list li { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px 7px 9px; border-radius: 12px; background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 6px 16px -12px rgba(17,21,20,.35); white-space: nowrap; font: 500 13px/1 'Geist', sans-serif; color: var(--muted); }
+    .lp-board-list i { font-size: 17px; color: var(--brand-ui); }
+    .lp-board-list b { color: var(--ink); font-weight: 650; }
+    .lp-board-list em { padding: 4px 8px; border-radius: 999px; background: #E3F3E8; color: #1F6B3A; font: 600 10.5px/1 'Geist Mono', monospace; font-style: normal; letter-spacing: .02em; }
+    @media (max-width: 599px) {
+      .lp-board { height: 56px; }
+      .lp-board-k { padding: 0 12px 0 16px; font-size: 10px; }
+      .lp-board-list li { padding: 6px 10px 6px 8px; font-size: 12px; }
+      .lp-board-list span { display: none; }                    /* title + visa tag only on phones */
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lp-board { animation: none; }
+      .lp-board-row { animation: none; }
+      .lp-board-track { overflow-x: auto; }
+      .lp-board-list + .lp-board-list { display: none; }
+    }
     .lp-ribbon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .paint-cursor { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9996; pointer-events: none; display: block; visibility: hidden; }
     .paint-cursor.is-live { visibility: visible; mix-blend-mode: hard-light; }
@@ -131,9 +208,10 @@
 
     /* ── two columns: brand story | character + card ── */
     .lp-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); align-items: center; gap: clamp(16px, 3vw, 40px);
-      max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: calc(100svh - 80px); }
+      max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: calc(100svh - 80px - 62px); }
     .lp-layout .lp-stage { max-width: none; margin: 0; padding: 24px 0 48px; min-height: min(760px, calc(100svh - 80px)); grid-template-columns: minmax(0, 1fr) minmax(340px, 410px); }
     .lp-layout .lp-card { grid-column: 2; }
+    @media (min-width: 1100px) { .lp-layout .lp-story { order: -1; } }   /* left column on wide screens, after the form in the tab order */
     #scene { overflow: hidden; visibility: hidden; }          /* shown only once the character has been positioned */
     #scene.is-ready { visibility: visible; }
     @media (max-width: 899px) { #scene { overflow: visible; } }
@@ -153,7 +231,7 @@
     .ls-note { display: flex; align-items: center; gap: 8px; margin: 26px 0 0; font-size: 13.5px; color: var(--muted); }
     .ls-note i { color: var(--success); font-size: 17px; }
     .ls-legal { display: flex; gap: 18px; margin: 12px 0 0; font-size: 13px; }
-    .ls-legal a { color: var(--ink-2); text-decoration: none; padding: 6px 0; } .ls-legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ls-legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; padding: 0 2px; } .ls-legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── passwordless card ── */
     .lc-badge { display: inline-block; margin: 0 0 14px; padding: 5px 11px; border-radius: 999px; background: #FDE9DB; color: #8A3A10; font: 600 11px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
@@ -195,7 +273,7 @@
     .st-line { display: block; will-change: transform; }
     @media (min-width: 1100px) { .st-line { white-space: nowrap; } }
     .st-line .st-w { display: inline-block; }
-    .st-rot { position: relative; display: inline-block; vertical-align: top; height: 1.08em; overflow: hidden; padding-right: .04em; }
+    .st-rot { position: relative; display: inline-block; vertical-align: top; height: 1.26em; margin-bottom: -.18em; overflow: hidden; padding-right: .04em; }
     .st-word { position: absolute; left: 0; top: 0; display: inline-block; white-space: nowrap;
       background: linear-gradient(92deg, #EC5E27 0%, #F59E45 55%, #EC5E27 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .st-word:first-child { position: relative; }
@@ -232,6 +310,7 @@
     .st-stat:first-child dd { color: var(--brand-text); }
     .st-stat dt { font-size: 13px; line-height: 1.4; color: var(--muted); }
     @media (max-width: 1099px) { .st-title { font-size: clamp(34px, 7.4vw, 50px); } }
+    @media (max-width: 400px) { .st-eyebrow { gap: 10px; font-size: 10.5px; letter-spacing: .05em; } }
     @media (max-width: 480px) { .st-stats { grid-template-columns: 1fr; } .st-stat, .st-stat + .st-stat { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; padding: 12px 0; border-left: 0; } .st-stat + .st-stat { border-top: 1px solid var(--line); } .st-stat dd { min-width: 78px; }
       .st-live { padding: 14px 14px 16px; }
       .st-live-steps { flex-wrap: nowrap; gap: 6px; }
@@ -248,38 +327,8 @@
   </header>
 
   <div class="lp-layout">
-  <aside class="lp-story st" id="story" aria-label="How Jaithraya works">
-    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text" data-scramble="Built for F-1, OPT and STEM OPT job seekers">Built for F-1, OPT and STEM OPT job seekers</span></p>
-
-    <p class="st-title" aria-label="Your job search keeps moving while you study, work, interview and rest.">
-      <span class="st-line" aria-hidden="true">Your job search</span>
-      <span class="st-line" aria-hidden="true">keeps moving while</span>
-      <span class="st-line st-line-rot" aria-hidden="true"><span class="st-you">you</span> <span class="st-rot"><span class="st-word">study.</span><span class="st-word">work.</span><span class="st-word">interview.</span><span class="st-word">rest.</span></span></span>
-    </p>
-
-    <p class="st-lede">Sign in to see today's roles, résumés and application screenshots.</p>
-
-    <dl class="st-stats">
-      <div class="st-stat"><dt>visa-friendly roles, every weekday</dt><dd data-scramble="25–30">25–30</dd></div>
-      <div class="st-stat"><dt>one résumé for every job</dt><dd>1:1</dd></div>
-      <div class="st-stat"><dt>applications with screenshot proof</dt><dd data-scramble="100%">100%</dd></div>
-    </dl>
-
-    <div class="st-live" aria-hidden="true">
-      <p class="st-live-top"><span class="st-live-dot"></span>Example · how every job moves</p>
-      <div class="st-live-job"><span class="st-live-logo">D</span><span class="st-live-title"><b>Data Analyst</b> · Fintech</span></div>
-      <ol class="st-live-steps">
-        <li class="on"><i class="ph-bold ph-check"></i>Matched</li>
-        <li class="on"><i class="ph-bold ph-check"></i>Résumé written</li>
-        <li class="on done"><i class="ph-bold ph-check"></i>Applied</li>
-      </ol>
-      <span class="st-live-bar"><i></i></span>
-    </div>
-
-    <p class="ls-note st-note"><i class="ph-fill ph-seal-check" aria-hidden="true"></i> <span><b>We don't promise offers.</b> We promise the work, with proof.</span></p>
-    <p class="ls-legal st-legal"><a href="https://www.jaithraya.com/privacy">Privacy</a><a href="https://www.jaithraya.com/terms">Terms</a></p>
-  </aside>
   <main class="lp-stage" id="stage">
+    <p class="lp-bubble" id="bubble" aria-live="polite"><b>Welcome back!</b> Today's applications are ready.</p>
     <svg id="scene" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="gBlazer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9AC9F"/><stop offset=".45" stop-color="#D6CBC0"/><stop offset="1" stop-color="#C4B7AA"/></linearGradient>
@@ -455,7 +504,7 @@
 
       <a class="lc-google" id="googleBtn" href="https://app.jaithraya.com/" data-track="login_google">
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-        Continue with Google
+        Continue with Google <span class="lc-fast">Fastest</span>
       </a>
 
       <div class="lc-or" role="separator"><span>or</span></div>
@@ -466,6 +515,7 @@
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder=" " aria-describedby="emailErr">
           <label for="email">Your email address</label>
           <i class="ph ph-envelope-simple fld-ic" aria-hidden="true"></i>
+          <i class="ph-fill ph-check-circle fld-ok" aria-hidden="true"></i>
           <p class="fld-err" id="emailErr" hidden></p>
         </div>
         <button type="submit" class="lc-submit" id="submitBtn"><span class="lc-submit-label">Email me a sign-in link</span></button>
@@ -473,7 +523,7 @@
 
       <div class="lc-sent" id="sentState" hidden>
         <span class="lc-sent-ic" aria-hidden="true"><i class="ph-fill ph-envelope-open"></i></span>
-        <h2>Check your inbox</h2>
+        <h2 id="sentTitle" tabindex="-1">Check your inbox</h2>
         <p>We sent a sign-in link to <b id="sentTo"></b>. It expires in 15 minutes.</p>
         <button type="button" class="lc-link lc-again" id="useOther">Use a different email</button>
       </div>
@@ -481,7 +531,67 @@
       <p class="lc-foot">New to Jaithraya? Either option creates your account, and you&rsquo;ll pick a plan next.</p>
     </section>
   </main>
+
+  <aside class="lp-story st" id="story" aria-label="How Jaithraya works">
+    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text" data-scramble="Built for F-1, OPT and STEM OPT job seekers">Built for F-1, OPT and STEM OPT job seekers</span></p>
+
+    <p class="st-title"><span class="sr-only">Your job search keeps moving while you study, work, interview and rest.</span>
+      <span class="st-line" aria-hidden="true">Your job search</span>
+      <span class="st-line" aria-hidden="true">keeps moving while</span>
+      <span class="st-line st-line-rot" aria-hidden="true"><span class="st-you">you</span> <span class="st-rot"><span class="st-word">study.</span><span class="st-word">work.</span><span class="st-word">interview.</span><span class="st-word">rest.</span></span></span>
+    </p>
+
+    <p class="st-lede">Sign in to see today's roles, résumés and application screenshots.</p>
+
+    <dl class="st-stats">
+      <div class="st-stat"><dt>visa-friendly roles, every weekday</dt><dd data-scramble="25–30">25–30</dd></div>
+      <div class="st-stat"><dt>one résumé for every job</dt><dd>1:1</dd></div>
+      <div class="st-stat"><dt>applications with screenshot proof</dt><dd data-scramble="100%">100%</dd></div>
+    </dl>
+
+    <div class="st-live" aria-hidden="true">
+      <!-- <p class="st-live-top"><span class="st-live-dot"></span>Example · how every job moves</p> -->
+      <div class="st-live-job"><span class="st-live-logo">D</span><span class="st-live-title"><b>Data Analyst</b> · Fintech</span></div>
+      <ol class="st-live-steps">
+        <li class="on"><i class="ph-bold ph-check"></i>Matched</li>
+        <li class="on"><i class="ph-bold ph-check"></i>Résumé written</li>
+        <li class="on done"><i class="ph-bold ph-check"></i>Applied</li>
+      </ol>
+      <span class="st-live-bar"><i></i></span>
+    </div>
+
+    <p class="ls-note st-note"><i class="ph-fill ph-seal-check" aria-hidden="true"></i> <span><b>We don't promise offers.</b> We promise the work, with proof.</span></p>
+    <p class="ls-legal st-legal"><a href="https://www.jaithraya.com/privacy">Privacy</a><a href="https://www.jaithraya.com/terms">Terms</a></p>
+  </aside>
   </div>
+
+  <section class="lp-board" aria-label="Example roles we match">
+    <p class="lp-board-k"><span class="lp-board-dot" aria-hidden="true"></span>Example roles</p>
+    <div class="lp-board-track">
+      <div class="lp-board-row">
+        <ul class="lp-board-list">
+          <li><i class="ph-duotone ph-chart-bar" aria-hidden="true"></i><b>Data Analyst</b><span>Fintech · Remote</span><em>OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-code" aria-hidden="true"></i><b>Software Engineer</b><span>SaaS · Austin, TX</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-presentation-chart" aria-hidden="true"></i><b>BI Analyst</b><span>Retail · Chicago, IL</span><em>OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-heartbeat" aria-hidden="true"></i><b>Product Analyst</b><span>Healthcare · Boston, MA</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-database" aria-hidden="true"></i><b>Data Engineer</b><span>Logistics · Remote</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-bug" aria-hidden="true"></i><b>QA Engineer</b><span>Insurance · Dallas, TX</span><em>OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-brain" aria-hidden="true"></i><b>ML Engineer</b><span>Media · New York, NY</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-bank" aria-hidden="true"></i><b>Business Analyst</b><span>Banking · Charlotte, NC</span><em>OPT-friendly</em></li>
+        </ul>
+        <ul class="lp-board-list" aria-hidden="true">
+          <li><i class="ph-duotone ph-chart-bar" aria-hidden="true"></i><b>Data Analyst</b><span>Fintech · Remote</span><em>OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-code" aria-hidden="true"></i><b>Software Engineer</b><span>SaaS · Austin, TX</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-presentation-chart" aria-hidden="true"></i><b>BI Analyst</b><span>Retail · Chicago, IL</span><em>OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-heartbeat" aria-hidden="true"></i><b>Product Analyst</b><span>Healthcare · Boston, MA</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-database" aria-hidden="true"></i><b>Data Engineer</b><span>Logistics · Remote</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-bug" aria-hidden="true"></i><b>QA Engineer</b><span>Insurance · Dallas, TX</span><em>OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-brain" aria-hidden="true"></i><b>ML Engineer</b><span>Media · New York, NY</span><em>STEM OPT-friendly</em></li>
+          <li><i class="ph-duotone ph-bank" aria-hidden="true"></i><b>Business Analyst</b><span>Banking · Charlotte, NC</span><em>OPT-friendly</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <button type="button" class="lp-skip" id="skipBtn" hidden>Skip intro <i class="ph-bold ph-fast-forward" aria-hidden="true"></i></button>
 
@@ -499,17 +609,41 @@
       const cfg = window.JT_AUTH || {};
       const form = $('loginForm'), email = $('email'), alertBox = $('formAlert'), btn = $('submitBtn');
       const scene = () => window.__jtScene;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // the sent screen: move focus to its heading (announced by screen readers), then a small burst around the envelope
+      const celebrate = () => {
+        $('sentTitle').focus({ preventScroll: true });
+        if (calm || !window.gsap) return;
+        const box = $('sentState'), ic = box.querySelector('.lc-sent-ic');
+        gsap.fromTo(ic, { scale: 0, rotate: -35 }, { scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(2.6)' });
+        // opacity, not autoAlpha: visibility:hidden would drop the focus we just moved to the heading
+        gsap.fromTo(box.querySelectorAll('h2, p, .lc-again'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, delay: 0.15, ease: 'power3.out' });
+        const COLORS = ['#EC5E27', '#F59E45', '#2FA463', '#1E4D78', '#4A3A82'];
+        for (let k = 0; k < 14; k++) {
+          const d = document.createElement('span'); d.className = 'lc-spark'; d.style.background = COLORS[k % COLORS.length]; box.appendChild(d);
+          const a = (k / 14) * Math.PI * 2 + Math.random() * 0.3, r = 46 + Math.random() * 34;
+          gsap.fromTo(d, { x: 0, y: 0, scale: 1, opacity: 1 }, { x: Math.cos(a) * r, y: Math.sin(a) * r, scale: 0.2, opacity: 0, duration: 0.9 + Math.random() * 0.4, ease: 'power3.out', delay: 0.1, onComplete: () => d.remove() });
+        }
+      };
+      // card spotlight follows a mouse pointer
+      const cardEl = $('card');
+      if (!calm) {
+        cardEl.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cardEl.getBoundingClientRect(); cardEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); cardEl.style.setProperty('--my', (e.clientY - r.top) + 'px'); cardEl.classList.add('is-lit'); });
+        cardEl.addEventListener('pointerleave', () => cardEl.classList.remove('is-lit'));
+      }
+      const bubble = $('bubble'), HELLO = bubble.innerHTML;
+      const say = (html) => { if (bubble.innerHTML === html) return; bubble.innerHTML = html; bubble.classList.remove('is-swap'); void bubble.offsetWidth; bubble.classList.add('is-swap'); };
       const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       $('googleBtn').href = cfg.GOOGLE_URL || 'https://app.jaithraya.com/';
-      $('googleBtn').addEventListener('click', () => scene()?.cheer());
-      const setErr = (msg) => { $('fldEmail').classList.toggle('has-error', !!msg); email.setAttribute('aria-invalid', msg ? 'true' : 'false'); $('emailErr').textContent = msg || ''; $('emailErr').hidden = !msg; };
-      const showAlert = (msg, info) => { alertBox.textContent = msg || ''; alertBox.hidden = !msg; alertBox.classList.toggle('is-info', !!info); };
-      email.addEventListener('focus', () => scene()?.mode('email'));
-      email.addEventListener('input', () => { scene()?.nod(); if (email.getAttribute('aria-invalid') === 'true') setErr(''); });
-      email.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== email) scene()?.mode('idle'); }, 0));
+      $('googleBtn').addEventListener('click', () => { scene()?.cheer(); say('<b>Great choice.</b> Taking you to Google\u2026'); });
+      const setErr = (msg) => { if (msg) say('Hmm, that email <b>doesn\u2019t look right</b>.'); $('fldEmail').classList.toggle('has-error', !!msg); email.setAttribute('aria-invalid', msg ? 'true' : 'false'); $('emailErr').textContent = msg || ''; $('emailErr').hidden = !msg; };
+      const showAlert = (msg, info) => { alertBox.textContent = msg || ''; alertBox.hidden = !msg; alertBox.classList.toggle('is-info', !!info); if (msg && !info) say('That didn’t go through. <b>Let’s try again.</b>'); };
+      email.addEventListener('focus', () => { scene()?.mode('email'); if (email.getAttribute('aria-invalid') !== 'true') say('Use the email you <b>signed up with</b>.'); });
+      email.addEventListener('input', () => { $('fldEmail').classList.toggle('is-valid', EMAIL_RE.test(email.value.trim())); scene()?.nod(); if (email.getAttribute('aria-invalid') === 'true') setErr(''); });
+      email.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== email) { scene()?.mode('idle'); if (!email.value) say(HELLO); } }, 0));
       const busy = (on) => { btn.disabled = on; btn.innerHTML = on ? '<span class="spin" aria-hidden="true"></span><span class="lc-submit-label">Sending your link\u2026</span>' : '<span class="lc-submit-label">Email me a sign-in link</span>'; };
-      const sent = (addr) => { form.hidden = true; document.querySelector('.lc-or').hidden = true; $('googleBtn').hidden = true; $('sentTo').textContent = addr; $('sentState').hidden = false; scene()?.cheer(); };
-      $('useOther').addEventListener('click', () => { $('sentState').hidden = true; form.hidden = false; document.querySelector('.lc-or').hidden = false; $('googleBtn').hidden = false; scene()?.mode('idle'); email.focus(); email.select(); });
+      const sent = (addr) => { form.hidden = true; document.querySelector('.lc-or').hidden = true; $('googleBtn').hidden = true; $('sentTo').textContent = addr; $('sentState').hidden = false; celebrate(); scene()?.cheer(); say('<b>Link sent!</b> Check your inbox.'); };
+      $('useOther').addEventListener('click', () => { $('fldEmail').classList.remove('is-valid'); $('sentState').hidden = true; form.hidden = false; document.querySelector('.lc-or').hidden = false; $('googleBtn').hidden = false; scene()?.mode('idle'); email.focus(); email.select(); });
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault(); showAlert('');
@@ -740,7 +874,8 @@
         card.style.transform = u >= 1 ? '' : `perspective(900px) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)}) rotateX(${rx.toFixed(2)}deg)`;
         if (u >= 1) popAnim = null;
       }
-      const focusEmail = () => { const a = document.activeElement; if (!a || a === document.body) document.getElementById('email').focus({ preventScroll: true }); };
+      const introDone = () => document.documentElement.classList.add('intro-done');
+      const focusEmail = () => { introDone(); if (window.innerWidth < 900 || window.matchMedia('(pointer: coarse)').matches) return; const a = document.activeElement; if (!a || a === document.body) document.getElementById('email').focus({ preventScroll: true }); };
       function finishIntro() {
         if (phase !== 'intro') return;
         caseState = 'gone'; caseScale = 0;
@@ -895,9 +1030,9 @@
 
       // split the static headline lines into words, each rising out of its own mask
       const lines = [...q('.st-line')];
-      const split = SplitText.create(lines.slice(0, 2), { type: 'words', mask: 'words', wordsClass: 'st-w' });
-      const youSplit = SplitText.create(root.querySelector('.st-you'), { type: 'words', mask: 'words' });
-      const lede = SplitText.create(root.querySelector('.st-lede'), { type: 'words' });
+      const split = SplitText.create(lines.slice(0, 2), { type: 'words', mask: 'words', wordsClass: 'st-w', aria: 'none' });
+      const youSplit = SplitText.create(root.querySelector('.st-you'), { type: 'words', mask: 'words', aria: 'none' });
+      const lede = SplitText.create(root.querySelector('.st-lede'), { type: 'words', aria: 'none' });
 
       const rot = root.querySelector('.st-rot');
       gsap.set(words.slice(1), { yPercent: 115, y: 0, visibility: 'visible' });
