@@ -207,6 +207,39 @@
       .lp-board-track { overflow-x: auto; }
       .lp-board-list + .lp-board-list { display: none; }
     }
+    /* ── phones: a sunrise behind the form and soft colour fields behind the page ── */
+    .lp-sun, .lp-aura { display: none; }
+    @media (max-width: 899px) {
+      /* the card's top edge is the horizon: the sun rises behind it */
+      .lp-sun { display: block; position: absolute; left: -16px; right: -16px; top: 0; height: 300px; z-index: 0; overflow: hidden; pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px); mask-image: linear-gradient(to bottom, transparent 0, #000 90px); }   /* no hard top edge */
+      .lp-sun-core, .lp-sun-rays { position: absolute; left: 50%; top: 150px; border-radius: 50%; }
+      .lp-sun-core { width: 400px; height: 400px; margin: -200px 0 0 -200px;
+        background: radial-gradient(circle, rgba(255,208,150,.95) 0%, rgba(250,171,96,.55) 22%, rgba(236,94,39,.16) 46%, rgba(236,94,39,0) 68%);
+        animation: sunRise 2.6s cubic-bezier(.16,1,.3,1) .25s both, sunBreathe 6s ease-in-out 2.9s infinite; }
+      .lp-sun-rays { width: 620px; height: 620px; margin: -310px 0 0 -310px; opacity: .5;
+        background: repeating-conic-gradient(from 0deg, rgba(245,158,69,0) 0deg 8deg, rgba(245,158,69,.22) 8deg 10.5deg);
+        -webkit-mask-image: radial-gradient(circle, #000 14%, transparent 60%); mask-image: radial-gradient(circle, #000 14%, transparent 60%);
+        animation: sunRise 2.6s cubic-bezier(.16,1,.3,1) .25s both, sunTurn 90s linear infinite; }
+      .lp-sun-motes i { position: absolute; left: var(--x); top: 150px; width: 5px; height: 5px; border-radius: 50%; background: #F59E45; box-shadow: 0 0 8px 2px rgba(245,158,69,.55); opacity: 0;
+        animation: mote var(--w) ease-out calc(2s + var(--d) * 1s) infinite; }
+      @keyframes sunRise { from { transform: translateY(150px) scale(.8); opacity: 0; } }
+      @keyframes sunBreathe { 50% { transform: scale(1.07); } }
+      @keyframes sunTurn { to { transform: rotate(360deg); } }
+      @keyframes mote { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(14px, -150px) scale(1); } }
+
+      /* slow colour fields that follow you down the page */
+      .lp-aura { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .lp-aura i { position: absolute; width: 95vw; height: 95vw; border-radius: 50%; animation: auraDrift var(--d) ease-in-out infinite alternate; }
+      .lp-aura .a1 { --d: 17s; left: -38vw; top: 34vh; background: radial-gradient(circle, rgba(253,224,200,.75), rgba(253,224,200,0) 66%); }
+      .lp-aura .a2 { --d: 21s; right: -40vw; top: 58vh; background: radial-gradient(circle, rgba(214,230,247,.7), rgba(214,230,247,0) 66%); animation-delay: -6s; }
+      .lp-aura .a3 { --d: 24s; left: 8vw; top: 92vh; background: radial-gradient(circle, rgba(229,222,247,.7), rgba(229,222,247,0) 66%); animation-delay: -11s; }
+      @keyframes auraDrift { to { transform: translate(14vw, -12vh) scale(1.18); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lp-sun-core, .lp-sun-rays, .lp-aura i { animation: none; }
+      .lp-sun-motes { display: none; }
+    }
     .lp-ribbon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .paint-cursor { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9996; pointer-events: none; display: block; visibility: hidden; }
     .paint-cursor.is-live { visibility: visible; mix-blend-mode: hard-light; }
@@ -334,6 +367,7 @@
   </style>
 </head>
 <body>
+  <div class="lp-aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
   <canvas id="lusionRibbonCanvas" class="lp-ribbon" aria-hidden="true"></canvas>
   <canvas id="paintCursor" class="paint-cursor" aria-hidden="true"></canvas>
   <header class="lp-top">
@@ -343,6 +377,7 @@
 
   <div class="lp-layout">
   <main class="lp-stage" id="stage">
+    <div class="lp-sun" aria-hidden="true"><span class="lp-sun-rays"></span><span class="lp-sun-core"></span><span class="lp-sun-motes"><i style="--x:18%;--d:0s;--w:6.5s"></i><i style="--x:31%;--d:2.2s;--w:7.5s"></i><i style="--x:44%;--d:4.1s;--w:6s"></i><i style="--x:55%;--d:1.1s;--w:8s"></i><i style="--x:63%;--d:3.3s;--w:7s"></i><i style="--x:72%;--d:5.2s;--w:6.8s"></i><i style="--x:82%;--d:0.6s;--w:7.8s"></i><i style="--x:38%;--d:6s;--w:7.2s"></i></span></div>
     <p class="lp-bubble" id="bubble" aria-live="polite"><b>Welcome back!</b> Today's applications are ready.</p>
     <svg id="scene" aria-hidden="true" focusable="false">
       <defs>
@@ -684,6 +719,27 @@
           cardEl.classList.add('is-tilting');
         });
         cardEl.addEventListener('pointerleave', () => { if (!rx) return; rx(0); ry(0); cardEl.classList.remove('is-tilting'); });
+      }
+
+      // 2b · touch: press the card and it leans toward your finger, then settles back when you let go
+      if (!calm) {
+        let tx = null, ty = null;
+        const tReady = () => window.gsap && document.documentElement.classList.contains('intro-done') && !cardEl.classList.contains('is-popping');
+        const lean = (e) => { const r = cardEl.getBoundingClientRect(); ty(((e.clientX - r.left) / r.width - 0.5) * 7); tx(-((e.clientY - r.top) / r.height - 0.5) * 6); };
+        cardEl.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'touch' || !tReady()) return;
+          if (!tx) {
+            gsap.set(cardEl, { transformPerspective: 1000 });
+            tx = gsap.quickTo(cardEl, 'rotationX', { duration: 0.45, ease: 'power3.out' });
+            ty = gsap.quickTo(cardEl, 'rotationY', { duration: 0.45, ease: 'power3.out' });
+          }
+          lean(e); cardEl.classList.add('is-tilting');
+        });
+        cardEl.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && tx && cardEl.classList.contains('is-tilting')) lean(e); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => cardEl.addEventListener(ev, (e) => {
+          if (e.pointerType !== 'touch' || !tx) return;
+          tx(0); ty(0); cardEl.classList.remove('is-tilting');
+        }));
       }
 
       // 3 · magnetic buttons + a ripple from the exact click point
