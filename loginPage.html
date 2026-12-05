@@ -170,6 +170,21 @@
       .no-scene .lp-bubble { display: none; }
     }
     @keyframes bubbleSwap { 0% { transform: scale(.9); opacity: .4; } }
+    /* very narrow screens (e.g. a phone at 250–400% zoom): the decoration steps aside so the form stays readable */
+    @media (max-width: 299px) {
+      #scene, .lp-bubble, .lp-sun, .lp-skip { display: none !important; }
+      .lp-layout .lp-stage, .lp-stage { padding-top: 16px !important; }
+      .lp-layout .lp-card { padding: 22px 16px 18px !important; }
+      .lp-top { flex-wrap: wrap; gap: 8px; padding-left: 10px; padding-right: 10px; }
+      .lp-join { min-height: 40px; padding: 0 12px; font-size: 13px; }
+      .lp-layout { padding: 0 10px; }
+      .lc-badge { letter-spacing: .06em; }
+      .lc-title { font-size: 24px; overflow-wrap: anywhere; }
+      .lc-google { gap: 8px; padding: 0 10px; font-size: 14px; } .lc-fast { display: none; }
+      .lc-submit { height: auto; min-height: 50px; padding: 10px 14px; white-space: normal; text-align: center; }
+      .st-live-steps { flex-wrap: wrap !important; }
+      .st-live-title { white-space: normal; }
+    }
     @media (prefers-reduced-motion: reduce) { .lp-bubble { transition: none; } .lp-bubble.is-swap { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .lp-card, .no-scene .lp-card { transition: none; } .lc-submit::before { display: none; } }
 
@@ -240,6 +255,14 @@
       .lp-sun-core, .lp-sun-rays, .lp-aura i { animation: none; }
       .lp-sun-motes { display: none; }
     }
+    /* ── desktop parallax: every layer follows the cursor by its own depth (vars set by script) ── */
+    @media (min-width: 900px) and (pointer: fine) {
+      .lp-ribbon   { translate: calc(var(--px, 0) * 26px) calc(var(--py, 0) * 18px); }
+      body::after  { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 7px); }
+      .lp-story    { translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 8px); }
+      .lp-stage    { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -10px); }
+      .lp-top      { translate: calc(var(--px, 0) * 4px) calc(var(--py, 0) * 3px); }
+    }
     .lp-ribbon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .paint-cursor { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9996; pointer-events: none; display: block; visibility: hidden; }
     .paint-cursor.is-live { visibility: visible; mix-blend-mode: hard-light; }
@@ -299,6 +322,7 @@
       .lp-story { display: contents; }
       .lp-story > * { order: 2; }
       .lp-story > .st-title { order: 0; margin: 14px 0 0; }
+      @media (max-width: 899px) { .lp-story > .st-title { display: none; } }   /* phones: the scene and the form come first */
       .lp-layout .lp-stage { order: 1; }
       .lp-story > .st-legal { margin-bottom: 64px; }
       .ls-title { font-size: clamp(32px, 7vw, 44px); }
@@ -361,7 +385,7 @@
     @media (max-width: 480px) { .st-title { font-size: clamp(27px, 8.2vw, 34px); } }   /* "Your Career Journey," stays on one line */
     @media (max-width: 480px) { .st-stats { grid-template-columns: 1fr; } .st-stat, .st-stat + .st-stat { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; padding: 12px 0; border-left: 0; } .st-stat + .st-stat { border-top: 1px solid var(--line); } .st-stat dd { min-width: 78px; }
       .st-live { padding: 14px 14px 16px; }
-      .st-live-steps { flex-wrap: nowrap; gap: 6px; }
+      .st-live-steps { flex-wrap: wrap; gap: 6px; }
       .st-live-steps li { gap: 5px; padding: 5px 9px 5px 5px; font-size: 11.5px; }
       .st-live-steps i { width: 16px; height: 16px; font-size: 9px; } }
   </style>
@@ -457,8 +481,8 @@
 
           <!-- torso: arms live inside it so they follow leans -->
           <g id="tTorso">
-            <g id="tArmB" transform="translate(-22 -100)">
-              <line x1="0" y1="0" x2="0" y2="52" stroke="#25334F" stroke-width="20" stroke-linecap="round"/>
+            <g id="tArmB" transform="translate(-28 -96)">
+              <path d="M-11 3 C-11 -4 -6 -8 0 -8 C6 -8 11 -4 11 3 L9.5 52 Q0 57.5 -9.5 52 Z" fill="#25334F"/>
               <g id="tElbowB" transform="translate(0 52)">
                 <line x1="0" y1="0" x2="0" y2="40" stroke="#25334F" stroke-width="17" stroke-linecap="round"/>
                 <line x1="0" y1="42" x2="0" y2="45" stroke="#E9E6E0" stroke-width="15" stroke-linecap="round"/>
@@ -525,7 +549,7 @@
             </g>
 
             <!-- clipboard on his lap (phones, while he sits on the form) -->
-            <g id="tClip" opacity="0" transform="translate(50 -40) rotate(-13)">
+            <g id="tClip" opacity="0" transform="translate(98 -33) rotate(-8)">
               <rect x="-28" y="-35" width="56" height="70" rx="6" fill="#B98A57"/>
               <rect x="-28" y="-35" width="56" height="70" rx="6" fill="none" stroke="#8C6238" stroke-width="2"/>
               <rect x="-22" y="-27" width="44" height="56" rx="2.5" fill="#FFFFFF"/>
@@ -536,8 +560,9 @@
             </g>
 
             <!-- front arm -->
-            <g id="tArmF" transform="translate(23 -100)">
-              <line x1="0" y1="0" x2="0" y2="52" stroke="url(#gSleeve2)" stroke-width="21" stroke-linecap="round"/>
+            <g id="tArmF" transform="translate(32 -98)">
+              <path d="M-12.5 3 C-12.5 -7 -6 -11.5 0 -11.5 C6 -11.5 12.5 -7 12.5 3 L10 52 Q0 57.5 -10 52 Z" fill="url(#gSleeve2)"/>
+              <path d="M5 -6 Q10 -2 9.5 8" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="2.4" fill="none" stroke-linecap="round"/>
               <g id="tElbowF" transform="translate(0 52)">
                 <line x1="0" y1="0" x2="0" y2="40" stroke="#33466B" stroke-width="18" stroke-linecap="round"/>
                 <line x1="0" y1="42" x2="0" y2="45" stroke="#FBFAF8" stroke-width="16" stroke-linecap="round"/>
@@ -853,8 +878,10 @@
       const COVER = P({ fA: -150, fE: -104, bA: -150, bE: 36, head: 9, armBFront: 1, px: 0, py: 1 });
       const PEEK = P({ fA: -150, fE: -104, bA: -118, bE: 4, head: 6, armBFront: 1, px: 2.5, py: 1 });
       // seated on the top edge of the card: hips down to the edge, thighs forward, shins hanging over the front, writing on a clipboard
-      // writing arm solved for the pen tip on the middle of the page: shoulder (23,-100) → wrist (36,-56), hand tipped down-forward
-      const SIT = P({ hipY: 138, torso: 3, fH: -86, fK: 88, bH: -80, bK: 92, fA: 53, fE: -130, fW: 52, bA: -22, bE: -66, head: 11, px: 1.4, py: 2.6, clip: 1 });
+      // writing arm like a real person's: the upper arm hangs straight down from the shoulder (32,-98), elbow at (30,-46);
+      // only the forearm reaches forward-down to the wrist (83,-29); wrist bent ~25°; the clipboard is propped on his knees where the pen lands
+      // thighs slope slightly down to the knees, shins hang straight; the back hand rests on his lap (tucked behind the jacket)
+      const SIT = P({ hipY: 136, torso: 5, fH: -80, fK: 82, bH: -76, bK: 84, fA: 2, fE: -74, fW: 25, bA: -12, bE: -40, head: 9, px: 2.2, py: 2.4, clip: 1 });
       const CHEER = P({ fA: -172, fE: -8, bA: -166, bE: -14, head: -8, py: -2.5, brow: -4 });
 
       const walkPose = (phi, carrying) => {
@@ -921,8 +948,8 @@
         R.hips.setAttribute('transform', `translate(0 ${(p.hipY).toFixed(2)})`);
         R.torso.setAttribute('transform', `rotate(${p.torso.toFixed(2)} 0 4) translate(0 ${(-breathe * 0.6).toFixed(2)})`);
         tr(R.head, 6, -116, p.head);
-        tr(R.armB, -22, -100, p.bA); tr(R.elbowB, 0, 52, p.bE);
-        tr(R.armF, 23, -100, p.fA); tr(R.elbowF, 0, 52, p.fE); tr(R.handF, 0, 56, p.fW);
+        tr(R.armB, -28, -96, p.bA); tr(R.elbowB, 0, 52, p.bE);
+        tr(R.armF, 32, -98, p.fA); tr(R.elbowF, 0, 52, p.fE); tr(R.handF, 0, 56, p.fW);
         tr(R.legB, -6, 4, p.bH); tr(R.kneeB, 0, 70, p.bK); tr(R.footB, 0, 64, -(p.bH + p.bK) + p.toeB);
         tr(R.legF, 9, 4, p.fH); tr(R.kneeF, 0, 70, p.fK); tr(R.footF, 0, 64, -(p.fH + p.fK) + p.toeF);
         R.pupils.forEach((el) => el.setAttribute('transform', `translate(${p.px.toFixed(2)} ${p.py.toFixed(2)})`));
@@ -1112,7 +1139,7 @@
             const k = p.clip;                                                   // feet swing over the edge, out of step
             p.fK += Math.sin(t * 2.1) * 11 * k; p.bK += Math.sin(t * 2.1 + 2.3) * 11 * k; p.fH += Math.sin(t * 2.1) * 2 * k;
             const wk = writeW * k * (1 - actW);                                 // small, quick pen strokes (added after smoothing so they stay crisp)
-            p.fW += Math.sin(t * 13) * 7 * wk; p.fE += Math.sin(t * 9.5) * 4 * wk; p.fA += Math.sin(t * 3.1) * 2.5 * wk; p.head += Math.sin(t * 6) * 0.8 * wk;
+            p.fW += Math.sin(t * 10) * 4 * wk; p.fE += Math.sin(t * 5) * 2.2 * wk; p.fA += Math.sin(t * 2.5) * 1.2 * wk; p.head += Math.sin(t * 2.5) * 0.6 * wk;   // small, calm strokes
           }
           // the ink follows the writing: lines fill while he writes, stay while he looks up, then a fresh page
           if (p.clip > 0.01) {
@@ -1267,6 +1294,22 @@
         xTo.forEach((fn, k) => fn(dx * (6 + k * 5)));
       }, { passive: true });
     }));
+  </script>
+  <script>
+    /* desktop parallax: ease --px / --py toward the cursor (−1…1); every layer reads them at its own depth */
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+      const root = document.documentElement;
+      let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+      const loop = () => {
+        x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+        root.style.setProperty('--px', x.toFixed(4)); root.style.setProperty('--py', y.toFixed(4));
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.0008 ? requestAnimationFrame(loop) : 0;
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+      window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || window.innerWidth < 900) return; tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; kick(); }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+    })();
   </script>
 </body>
 </html>
