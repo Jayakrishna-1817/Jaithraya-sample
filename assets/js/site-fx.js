@@ -13,7 +13,9 @@
   const resize = () => { W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   resize(); addEventListener('resize', () => { resize(); if (calm) draw(); });
   addEventListener('pointermove', (e) => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
-  const capsules = Array.from({ length: 14 }, (_, i) => ({ angle: (i / 14) * Math.PI * 2, radius: 180 + (i % 3) * 110, size: 9 + (i % 3) * 3, speed: 0.0025 + (i % 4) * 0.0008, type: i % 2 === 0 ? 'capsule' : 'shield' }));
+  // floating capsules: 14 by default (as on the home page); a page can ask for fewer with data-capsules="N" on the canvas
+  const nCaps = Number.isFinite(+canvas.dataset.capsules) && canvas.dataset.capsules !== undefined ? +canvas.dataset.capsules : 14;
+  const capsules = Array.from({ length: nCaps }, (_, i) => ({ angle: (i / 14) * Math.PI * 2, radius: 180 + (i % 3) * 110, size: 9 + (i % 3) * 3, speed: 0.0025 + (i % 4) * 0.0008, type: i % 2 === 0 ? 'capsule' : 'shield' }));
   function draw() {
     ctx.clearRect(0, 0, W, H);
     if (!calm) time += 0.011;

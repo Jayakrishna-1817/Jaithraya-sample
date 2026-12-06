@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
   <script src="https://cdn.jsdelivr.net/npm/framer-motion@14.14.0/dist/dom.js" defer></script>
   <script type="importmap">
     { "imports": {
@@ -37,6 +36,9 @@
     }
     a { color: inherit; }
     [hidden] { display: none !important; }
+    /* Lucide icons (inline SVG): 1em square, so each wrapper's font-size and color still size and tint them */
+    .lu { display: block; width: 1em; height: 1em; flex: none; }
+    i:has(> .lu) { display: inline-flex; align-items: center; justify-content: center; font-style: normal; line-height: 1; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     /* ── top bar ── */
@@ -207,7 +209,7 @@
       box-shadow: 0 6px 16px -12px rgba(17,21,20,.35); white-space: nowrap; font: 500 13px/1 'Geist', sans-serif; color: var(--muted); }
     .lp-board-list li { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease, border-color .3s ease; }
     .lp-board-list li:hover { transform: translateY(-3px); border-color: rgba(236,94,39,.35); box-shadow: 0 14px 26px -16px rgba(17,21,20,.45); }
-    .lp-board-list i { font-size: 17px; color: var(--brand-ui); }
+    .lp-co { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--co); color: #fff; font: 700 11.5px/1 'Geist', sans-serif; letter-spacing: 0; box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); }
     .lp-board-list b { color: var(--ink); font-weight: 650; }
     .lp-board-list em { padding: 4px 8px; border-radius: 999px; background: #E3F3E8; color: #1F6B3A; font: 600 10.5px/1 'Geist Mono', monospace; font-style: normal; letter-spacing: .02em; }
     @media (max-width: 599px) {
@@ -392,7 +394,7 @@
 </head>
 <body>
   <div class="lp-aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-  <canvas id="lusionRibbonCanvas" class="lp-ribbon" aria-hidden="true"></canvas>
+  <canvas id="lusionRibbonCanvas" class="lp-ribbon" data-capsules="0" aria-hidden="true"></canvas>
   <canvas id="paintCursor" class="paint-cursor" aria-hidden="true"></canvas>
   <header class="lp-top">
     <a class="lp-brand" href="index.html" aria-label="Jaithraya home"><img src="https://www.jaithraya.com/logo.png" alt="" width="34" height="34">Jaithraya</a>
@@ -601,15 +603,15 @@
         <div class="fld" id="fldEmail">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder=" " aria-describedby="emailErr">
           <label for="email">Your email address</label>
-          <i class="ph ph-envelope-simple fld-ic" aria-hidden="true"></i>
-          <i class="ph-fill ph-check-circle fld-ok" aria-hidden="true"></i>
+          <i class="fld-ic" aria-hidden="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></i>
+          <i class="fld-ok" aria-hidden="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></i>
           <p class="fld-err" id="emailErr" hidden></p>
         </div>
         <button type="submit" class="lc-submit" id="submitBtn"><span class="lc-submit-label">Email me a sign-in link</span></button>
       </form>
 
       <div class="lc-sent" id="sentState" hidden>
-        <span class="lc-sent-ic" aria-hidden="true"><i class="ph-fill ph-envelope-open"></i></span>
+        <span class="lc-sent-ic" aria-hidden="true"><i><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg></i></span>
         <h2 id="sentTitle" tabindex="-1">Check your inbox</h2>
         <p>We sent a sign-in link to <b id="sentTo"></b>. It expires in 15 minutes.</p>
         <button type="button" class="lc-link lc-again" id="useOther">Use a different email</button>
@@ -639,14 +641,14 @@
       <!-- <p class="st-live-top"><span class="st-live-dot"></span>Example · how every job moves</p> -->
       <div class="st-live-job"><span class="st-live-logo">D</span><span class="st-live-title"><b>Data Analyst</b> · Fintech</span></div>
       <ol class="st-live-steps">
-        <li class="on"><i class="ph-bold ph-check"></i>Matched</li>
-        <li class="on"><i class="ph-bold ph-check"></i>Résumé written</li>
-        <li class="on done"><i class="ph-bold ph-check"></i>Applied</li>
+        <li class="on"><i><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i>Matched</li>
+        <li class="on"><i><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i>Résumé written</li>
+        <li class="on done"><i><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i>Applied</li>
       </ol>
       <span class="st-live-bar"><i></i></span>
     </div>
 
-    <p class="ls-note st-note"><i class="ph-fill ph-seal-check" aria-hidden="true"></i> <span><b>We don't promise offers.</b> We promise the work, with proof.</span></p>
+    <p class="ls-note st-note"><i aria-hidden="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></svg></i> <span><b>We don't promise offers.</b> We promise the work, with proof.</span></p>
     <p class="ls-legal st-legal"><a href="https://www.jaithraya.com/privacy">Privacy</a><a href="https://www.jaithraya.com/terms">Terms</a></p>
   </aside>
   </div>
@@ -656,30 +658,30 @@
     <div class="lp-board-track">
       <div class="lp-board-row">
         <ul class="lp-board-list">
-          <li><i class="ph-duotone ph-chart-bar" aria-hidden="true"></i><b>Data Analyst</b><span>Fintech · Remote</span><em>OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-code" aria-hidden="true"></i><b>Software Engineer</b><span>SaaS · Austin, TX</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-presentation-chart" aria-hidden="true"></i><b>BI Analyst</b><span>Retail · Chicago, IL</span><em>OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-heartbeat" aria-hidden="true"></i><b>Product Analyst</b><span>Healthcare · Boston, MA</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-database" aria-hidden="true"></i><b>Data Engineer</b><span>Logistics · Remote</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-bug" aria-hidden="true"></i><b>QA Engineer</b><span>Insurance · Dallas, TX</span><em>OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-brain" aria-hidden="true"></i><b>ML Engineer</b><span>Media · New York, NY</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-bank" aria-hidden="true"></i><b>Business Analyst</b><span>Banking · Charlotte, NC</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#0F766E" aria-hidden="true">F</span><b>Data Analyst</b><span>Fintech · Remote</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#4338CA" aria-hidden="true">S</span><b>Software Engineer</b><span>SaaS · Austin, TX</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#C2410C" aria-hidden="true">R</span><b>BI Analyst</b><span>Retail · Chicago, IL</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#BE185D" aria-hidden="true">H</span><b>Product Analyst</b><span>Healthcare · Boston, MA</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#6D28D9" aria-hidden="true">L</span><b>Data Engineer</b><span>Logistics · Remote</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#0369A1" aria-hidden="true">I</span><b>QA Engineer</b><span>Insurance · Dallas, TX</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#B45309" aria-hidden="true">M</span><b>ML Engineer</b><span>Media · New York, NY</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#15803D" aria-hidden="true">B</span><b>Business Analyst</b><span>Banking · Charlotte, NC</span><em>OPT-friendly</em></li>
         </ul>
         <ul class="lp-board-list" aria-hidden="true">
-          <li><i class="ph-duotone ph-chart-bar" aria-hidden="true"></i><b>Data Analyst</b><span>Fintech · Remote</span><em>OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-code" aria-hidden="true"></i><b>Software Engineer</b><span>SaaS · Austin, TX</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-presentation-chart" aria-hidden="true"></i><b>BI Analyst</b><span>Retail · Chicago, IL</span><em>OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-heartbeat" aria-hidden="true"></i><b>Product Analyst</b><span>Healthcare · Boston, MA</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-database" aria-hidden="true"></i><b>Data Engineer</b><span>Logistics · Remote</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-bug" aria-hidden="true"></i><b>QA Engineer</b><span>Insurance · Dallas, TX</span><em>OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-brain" aria-hidden="true"></i><b>ML Engineer</b><span>Media · New York, NY</span><em>STEM OPT-friendly</em></li>
-          <li><i class="ph-duotone ph-bank" aria-hidden="true"></i><b>Business Analyst</b><span>Banking · Charlotte, NC</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#0F766E" aria-hidden="true">F</span><b>Data Analyst</b><span>Fintech · Remote</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#4338CA" aria-hidden="true">S</span><b>Software Engineer</b><span>SaaS · Austin, TX</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#C2410C" aria-hidden="true">R</span><b>BI Analyst</b><span>Retail · Chicago, IL</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#BE185D" aria-hidden="true">H</span><b>Product Analyst</b><span>Healthcare · Boston, MA</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#6D28D9" aria-hidden="true">L</span><b>Data Engineer</b><span>Logistics · Remote</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#0369A1" aria-hidden="true">I</span><b>QA Engineer</b><span>Insurance · Dallas, TX</span><em>OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#B45309" aria-hidden="true">M</span><b>ML Engineer</b><span>Media · New York, NY</span><em>STEM OPT-friendly</em></li>
+          <li><span class="lp-co" style="--co:#15803D" aria-hidden="true">B</span><b>Business Analyst</b><span>Banking · Charlotte, NC</span><em>OPT-friendly</em></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <button type="button" class="lp-skip" id="skipBtn" hidden>Skip intro <i class="ph-bold ph-fast-forward" aria-hidden="true"></i></button>
+  <button type="button" class="lp-skip" id="skipBtn" hidden>Skip intro <i aria-hidden="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg></i></button>
 
   <script>
     window.JT_AUTH = {
