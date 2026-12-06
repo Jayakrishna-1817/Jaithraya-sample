@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your profile - Jaithraya</title>
+  <meta name="description" content="Set up your Jaithraya profile in eight short steps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111514; --ink-2: #27302D; --muted: #5E6A66; --bg: #F4F3EF; --surface: #FFFFFF; --line: #DCD7CC; --line-2: #E8E4DB;
+      --brand: #EC5E27; --brand-ui: #C0521F; --brand-ui-hover: #A9461A; --brand-text: #A9461A; --brand-soft: #FDE9DB;
+      --amber: #FFB020; --coral: #FF6A3D; --sky: #4C8DFF; --sky-fill: #E2EDF8; --sky-ink: #1E4D78;
+      --danger: #B42318; --danger-bg: #FEF3F2; --success: #1F7A4D; --success-bg: #E3F3E8;
+      --radius: 24px; --ease: cubic-bezier(.16, 1, .3, 1);
+      --ring: 0 0 0 4px rgba(236, 94, 39, .14);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .ic { display: inline-flex; width: 1em; height: 1em; flex: none; }
+    .ic svg { width: 100%; height: 100%; }
+    :focus-visible { outline: 2px solid var(--brand-ui); outline-offset: 3px; }
+
+    /* ═════ the sky: one day, dawn at step 1 to sunset at step 8 (values set per step by script) ═════ */
+    @property --s1 { syntax: '<color>'; inherits: true; initial-value: #E6E1F1; }
+    @property --s2 { syntax: '<color>'; inherits: true; initial-value: #F7E6DC; }
+    @property --s3 { syntax: '<color>'; inherits: true; initial-value: #FFD9B5; }
+    @property --sa { syntax: '<color>'; inherits: true; initial-value: #FFE1B0; }
+    @property --sb { syntax: '<color>'; inherits: true; initial-value: #FF8A4C; }
+    @property --sx { syntax: '<number>'; inherits: true; initial-value: 6; }
+    @property --sy { syntax: '<number>'; inherits: true; initial-value: 36; }
+    .ob-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 52%, var(--s3) 100%);
+      transition: --s1 2.2s ease, --s2 2.2s ease, --s3 2.2s ease, --sa 2.2s ease, --sb 2.2s ease, --sx 2.6s cubic-bezier(.45, 0, .2, 1), --sy 2.6s cubic-bezier(.45, 0, .2, 1); }
+    .ob-sky::after { content: ""; position: absolute; inset: 0; background:
+        radial-gradient(40% 40% at 12% 92%, rgba(169, 154, 216, .12), transparent 70%),
+        radial-gradient(50% 40% at 90% 96%, rgba(236, 94, 39, .08), transparent 70%); }
+    .ob-sun { position: absolute; left: calc(var(--sx) * 1%); top: calc(var(--sy) * 1%); width: 0; height: 0; }
+    .ob-sun > span { position: absolute; left: 0; top: 0; border-radius: 50%; }
+    .ob-sun-core { width: 560px; height: 560px; margin: -280px 0 0 -280px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--sa) 92%, transparent) 0%, color-mix(in srgb, var(--sb) 42%, transparent) 22%, color-mix(in srgb, var(--sb) 13%, transparent) 46%, transparent 68%);
+      animation: sunBreathe 6s ease-in-out infinite; }
+    .ob-sun-rays { width: 820px; height: 820px; margin: -410px 0 0 -410px; opacity: .5;
+      background: repeating-conic-gradient(from 0deg, transparent 0deg 8deg, color-mix(in srgb, var(--sb) 24%, transparent) 8deg 10.5deg);
+      -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 60%); mask-image: radial-gradient(circle, #000 12%, transparent 60%);
+      animation: sunTurn 140s linear infinite; }
+    .ob-sun-disc { width: 92px; height: 92px; margin: -46px 0 0 -46px;
+      background: radial-gradient(circle at 40% 36%, #FFF7DE, var(--sa) 42%, var(--sb) 100%);
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--sa) 22%, transparent), 0 0 80px 24px color-mix(in srgb, var(--sb) 32%, transparent); }
+    .ob-sun-motes { width: 0; height: 0; }
+    .ob-sun-motes i { position: absolute; left: var(--x); top: 30px; width: 5px; height: 5px; border-radius: 50%; background: var(--sb); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--sb) 55%, transparent); opacity: 0;
+      animation: mote var(--w) ease-out calc(var(--d) * 1s) infinite; }
+    @keyframes sunBreathe { 50% { transform: scale(1.07); } }
+    @keyframes sunTurn { to { transform: rotate(360deg); } }
+    @keyframes mote { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(14px, -150px) scale(1); } }
+
+    /* ── masthead and heading ── */
+    .ob-mast { position: relative; z-index: 3; display: flex; align-items: center; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px) 0; }
+    .ob-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 'Sora', sans-serif; letter-spacing: -.04em; }
+    .ob-brand img { border-radius: 9px; }
+    .ob-tag { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); color: var(--muted); font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .ob-saved { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); font-size: 13px; }
+    .ob-saved .ic { color: var(--success); font-size: 17px; }
+    .ob-saved.is-saving .ic { animation: savePulse .6s var(--ease); }
+    @keyframes savePulse { 50% { transform: scale(1.25); } }
+    .ob-mast nav { display: flex; gap: 14px; font-size: 13px; }
+    .ob-mast nav a { color: var(--ink-2); text-decoration: none; }
+    .ob-mast nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+    .ob-hero { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1240px; margin: 0 auto; padding: 26px clamp(16px, 4vw, 40px) 0; }
+    .ob-kicker { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--ink-2); font: 600 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .ob-tod { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid rgba(17,21,20,.08); color: var(--brand-text);
+      font: 600 12px/1 'Geist', sans-serif; letter-spacing: 0; text-transform: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .ob-tod .ic { font-size: 15px; }
+    .ob-tod.is-new { animation: pop .5s var(--ease); }
+    .ob-hero h1 { margin: 0; font: 800 clamp(26px, 3.2vw, 40px)/1.08 'Sora', sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+    .ob-accent { background: linear-gradient(92deg, #EC5E27 0%, #F59E45 25%, #EC5E27 50%, #F59E45 75%, #EC5E27 100%) 0 0 / 200% 100%; animation: shimmer 7s linear infinite; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .ob-count { flex: none; margin: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(17,21,20,.08); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .ob-count > .ic { font-size: 26px; color: var(--brand-ui); }
+    .ob-count b { font: 800 28px/1 'Sora', sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .ob-count span { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+
+    /* ── page layout: form on the left, the picture on the right ── */
+    .ob-layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-areas: "main side"; gap: 28px; align-items: start;
+      max-width: 1240px; margin: 0 auto; padding: 24px clamp(12px, 4vw, 40px) 150px; }
+    .ob-main { grid-area: main; min-width: 0; }
+    .ob-side { grid-area: side; position: sticky; top: 20px; display: grid; gap: 14px; min-width: 0; }
+    .ob-layout.is-done { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; max-width: 1000px; }
+    .ob-layout.is-done .ob-side { display: none; }
+
+    .ob-pic { padding: 18px; border-radius: var(--radius); background: rgba(255,255,255,.78); border: 1px solid rgba(17,21,20,.07);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 60px -36px rgba(17,21,20,.35); }
+    .ob-pic header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .ob-pic h2 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 16px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
+    .ob-pic h2 .ic { color: var(--brand-ui); font-size: 18px; }
+    .ob-pic header span { padding: 4px 9px; border-radius: 99px; background: var(--brand-soft); color: #8A3A10; font: 600 11px/1 'Geist Mono', monospace; }
+    .ob-pic-hint { margin: 12px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    /* the puzzle (shared by the side board and the finished picture) */
+    .ob-board { display: block; width: 100%; height: auto; overflow: visible; }
+    .pz-ghost { opacity: .3; transition: opacity .5s ease; }
+    .pz-slot { fill: rgba(255,255,255,.5); stroke: #C9BFAF; stroke-width: 2.5; stroke-dasharray: 7 7; transition: opacity .4s ease; }
+    .pz-num { font: 800 38px 'Sora', sans-serif; fill: #8E8579; text-anchor: middle; dominant-baseline: central; transition: opacity .3s ease; }
+    .pz-img { opacity: 0; transition: opacity .45s ease; transform-box: fill-box; transform-origin: center; }
+    .pz-edge { fill: none; stroke: rgba(255,255,255,.95); stroke-width: 2.5; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+    .pz.is-on .pz-img, .pz.is-on .pz-edge { opacity: 1; }
+    .pz.is-on .pz-slot, .pz.is-on .pz-num, .pz.is-on .pz-ghost { opacity: 0; }
+    .pz.is-on { cursor: pointer; }
+    .pz.is-now .pz-slot { stroke: var(--brand-ui); stroke-dasharray: none; fill: rgba(255,246,238,.72); animation: slotPulse 2.2s ease-in-out infinite; }
+    .pz.is-now .pz-num { fill: var(--brand-ui); }
+    @keyframes slotPulse { 50% { fill: rgba(255,226,200,.85); } }
+    .pz.is-new .pz-img { animation: snap .9s var(--ease); }
+    @keyframes snap { 0% { transform: scale(1.14); filter: drop-shadow(0 0 0 rgba(255,176,32,0)); } 35% { filter: drop-shadow(0 0 18px rgba(255,176,32,.95)); } 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,176,32,0)); } }
+    .pz.is-no { animation: nope .5s ease; transform-box: fill-box; transform-origin: center; }
+    @keyframes nope { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    .ob-fly { position: fixed; z-index: 60; pointer-events: none; filter: drop-shadow(0 18px 24px rgba(17,21,20,.35)); }
+    .ob-fly svg { display: block; overflow: visible; }
+
+    /* the verse card */
+    .ob-verse { position: relative; padding: 20px 20px 16px; border-radius: var(--radius); overflow: hidden;
+      background: linear-gradient(160deg, #FFFDF9 0%, #FFF3E7 100%); border: 1px solid #F1DCC8; box-shadow: 0 24px 60px -40px rgba(192,82,31,.6); }
+    .ob-verse::before { content: "\201C"; position: absolute; right: 14px; top: -18px; font: 800 120px/1 'Sora', sans-serif; color: rgba(236,94,39,.1); pointer-events: none; }
+    .ob-verse.is-fresh { animation: verseGlow 1.6s var(--ease); }
+    @keyframes verseGlow { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,.0); } 25% { box-shadow: 0 0 0 6px rgba(255,176,32,.35); } 100% { box-shadow: 0 24px 60px -40px rgba(192,82,31,.6); } }
+    .vhead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .vhead .vk { margin: 0; }
+    .vpiece { flex: none; width: 52px; height: 52px; animation: pop .6s var(--ease) both; filter: drop-shadow(0 6px 10px rgba(17,21,20,.25)); }
+    .vpiece svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .vk { margin: 0 0 8px; color: var(--brand-text); font: 600 11px/1.3 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .vsa { margin: 0 0 6px; color: var(--muted); font-style: italic; font-size: 13px; line-height: 1.45; }
+    .ob-verse blockquote { margin: 0; font: 700 19px/1.38 'Sora', sans-serif; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
+    .ob-verse blockquote span { display: inline-block; animation: wordIn .55s var(--ease) both; animation-delay: calc(var(--k) * 40ms); }
+    @keyframes wordIn { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+    .ob-verse footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #EBD3BD; color: var(--muted); font-size: 12.5px; }
+    .vnav { display: flex; gap: 6px; }
+    .vnav[hidden] { display: none; }
+    .vnav button, .ob-verse-x { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 1px solid #EBD3BD; background: #fff; color: var(--ink-2); font-size: 16px; cursor: pointer; }
+    .vnav button:hover:not(:disabled) { border-color: var(--brand-ui); color: var(--brand-ui); }
+    .vnav button:disabled { opacity: .4; cursor: default; }
+    .ob-verse-x { display: none; position: absolute; right: 10px; top: 10px; z-index: 1; }
+
+/* ── the form card ── */
+    .ob-card { position: relative; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); padding: clamp(22px, 4vw, 44px);
+      box-shadow: 0 1px 2px rgba(17,21,20,.04), 0 30px 70px -36px rgba(17,21,20,.32); }
+    .ob-card::before { content: ""; position: absolute; left: 32px; right: 32px; top: -1px; height: 3px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--amber), var(--coral), var(--sky)); opacity: .85; }
+    .ob-step[hidden], .ob-done[hidden] { display: none; }
+    .ob-step > * { animation: rise .5s var(--ease) both; }
+    .ob-step > *:nth-child(2) { animation-delay: .04s; } .ob-step > *:nth-child(3) { animation-delay: .08s; }
+    .ob-step > *:nth-child(4) { animation-delay: .12s; } .ob-step > *:nth-child(n+5) { animation-delay: .16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+    .ob-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .ob-eyebrow .ob-ebi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #fff; font-size: 20px;
+      background: linear-gradient(140deg, var(--amber), var(--coral) 55%, var(--brand-ui)); box-shadow: 0 10px 22px -8px rgba(255,106,61,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+    .ob-eyebrow .ob-stepn { white-space: nowrap; }
+    .ob-eyebrow .ob-hint { min-width: 0; }
+    .ob-eyebrow .dot { flex: none;  width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+    .ob-step h2 { margin: 0; font: 800 clamp(24px, 2.6vw, 32px)/1.12 'Sora', sans-serif; letter-spacing: -.035em; outline: none; }
+    .ob-lead { margin: 8px 0 26px; color: var(--muted); max-width: 58ch; font-size: 15.5px; }
+    .ob-sec { display: flex; align-items: center; gap: 10px; margin: 30px 0 4px; padding-top: 26px; border-top: 1px dashed var(--line); font: 700 17px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
+    .ob-sec::before { content: ""; width: 14px; height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--coral)); }
+    .ob-lead + .ob-sec { margin-top: 0; padding-top: 0; border-top: 0; }
+    .ob-sec-p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+    .ob-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+    .fld { display: grid; grid-template-rows: auto auto auto auto; align-content: start; margin-bottom: 16px; min-width: 0; }
+    @supports (grid-template-rows: subgrid) {
+      .ob-grid { grid-auto-rows: auto auto auto auto; }
+      .ob-grid > .fld { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    }
+    .fld > label, .fld > .fld-l { grid-row: 1; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+    .fld > label b, .fld > .fld-l b { color: var(--brand-ui); }
+    .fld > small { grid-row: 2; color: var(--muted); font-size: 12.5px; line-height: 1.45; margin-bottom: 7px; }
+    .fld > .ctl { grid-row: 3; }
+    .fld > .fld-err { grid-row: 4; }
+    .fld--wide { grid-column: 1 / -1; }
+    .fld[hidden] { display: none; }
+    .opt { padding: 2px 8px; border-radius: 99px; background: #F4F1EA; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+    .ctl input, .ctl select, .ctl textarea, input.ctl, select.ctl, textarea.ctl {
+      width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: #FCFBF9; outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+    textarea.ctl { min-height: 120px; resize: vertical; line-height: 1.5; }
+    .ctl:hover, .ctl input:hover, .ctl select:hover { border-color: #C9C2B5; }
+    input.ctl:focus, select.ctl:focus, textarea.ctl:focus, .ctl input:focus, .ctl select:focus { border-color: var(--brand-ui); background: #fff; box-shadow: var(--ring); }
+    select.ctl, .ctl select { appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer;
+      background: #FCFBF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235E6A66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; }
+    select.ctl:invalid, .ctl select:invalid { color: var(--muted); font-style: italic; }
+    select option { color: var(--ink); font-style: normal; }
+    .is-bad input.ctl, .is-bad select.ctl, .is-bad textarea.ctl, .is-bad .ctl input, .is-bad .ctl select, .is-bad .tags { border-color: var(--danger); background-color: #FFFBFA; }
+    .fld-err { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: var(--danger); font-size: 12.5px; font-weight: 600; animation: rise .25s var(--ease) both; }
+    .fld-err[hidden] { display: none; }
+    .fld-err .ic { font-size: 14px; }
+
+    .ctl-row { display: flex; gap: 8px; }
+    .ctl-row select { flex: 0 0 104px; }
+    .ctl-row input { flex: 1 1 0; width: 0; }
+    .money { display: flex; align-items: center; gap: 10px; }
+    .money label { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 14px; min-height: 50px; border-radius: 14px; border: 1.5px solid var(--line); background: #FCFBF9; transition: border-color .2s ease, box-shadow .2s ease; }
+    .money label:focus-within { border-color: var(--brand-ui); box-shadow: var(--ring); background: #fff; }
+    .money label b { color: var(--muted); }
+    .money input { flex: 1; width: 0; border: 0; background: none; outline: none; padding: 12px 0; font-variant-numeric: tabular-nums; }
+    .money em { font: 600 10.5px/1 'Geist Mono', monospace; font-style: normal; color: var(--muted); letter-spacing: .06em; }
+    .money > span { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-height: 50px; padding: 7px; border-radius: 14px; border: 1.5px solid var(--line); background: #FCFBF9; cursor: text; transition: border-color .2s ease, box-shadow .2s ease; }
+    .tags:focus-within { border-color: var(--brand-ui); box-shadow: var(--ring); background: #fff; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: 99px; background: var(--brand-soft); color: #8A3A10; font-size: 13.5px; font-weight: 600; animation: pop .3s var(--ease) both; }
+    .tag button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(138,58,16,.1); color: #8A3A10; cursor: pointer; font-size: 13px; }
+    .tag button:hover { background: rgba(138,58,16,.2); }
+    .tags input { flex: 1; min-width: 150px; border: 0; background: none; outline: none; padding: 6px; }
+    @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+    .sugs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sugs button { padding: 5px 11px; border-radius: 99px; border: 1px dashed var(--line); background: none; color: var(--ink-2); font-size: 12.5px; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+    .sugs button:hover { border-color: var(--brand); background: #FFF6F0; }
+
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .choice { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .25s var(--ease); }
+    .choice:hover { transform: translateY(-2px); border-color: #C9C2B5; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice .ci { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--sky-fill); color: var(--sky-ink); font-size: 19px; }
+    .choice b { display: block; font: 700 15px/1.3 'Sora', sans-serif; letter-spacing: -.02em; }
+    .choice span { color: var(--muted); font-size: 13px; }
+    .choice:has(input:checked) { border-color: var(--brand-ui); background: #FFF6F0; box-shadow: var(--ring); }
+    .choice:has(input:checked) .ci { background: linear-gradient(140deg, var(--amber), var(--coral)); color: #fff; }
+    .choice:has(input:focus-visible) { outline: 2px solid var(--brand-ui); outline-offset: 3px; }
+
+    .ob-note { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 18px; padding: 14px 16px; border-radius: 16px; background: #F3F8FF; border: 1px solid #D5E5FA; color: #284A6E; font-size: 13.5px; line-height: 1.55; }
+    .ob-note .ic { flex: none; margin-top: 2px; font-size: 18px; color: var(--sky-ink); }
+    .ob-eeo { margin-top: 10px; padding: 20px; border-radius: 20px; background: linear-gradient(180deg, #FAF6FD, #fff); border: 1px solid #EBE1F4; }
+    .ob-eeo h3 { margin: 0 0 4px; font: 700 16px/1.3 'Sora', sans-serif; letter-spacing: -.02em; display: flex; gap: 8px; align-items: center; }
+    .ob-eeo > p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+
+    /* résumé */
+    .drop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 44px 24px; border-radius: 22px; border: 2px dashed #E6C9B4;
+      background: radial-gradient(70% 90% at 50% 0%, rgba(255,176,32,.12), transparent 70%), #FFFCF8; transition: border-color .2s ease, transform .25s var(--ease), box-shadow .25s ease; }
+    .drop:hover, .drop.is-over { border-color: var(--brand-ui); box-shadow: 0 18px 40px -24px rgba(192,82,31,.45); }
+    .drop.is-over { transform: scale(1.01); }
+    .drop-ic { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; color: #fff; font-size: 30px; margin-bottom: 6px;
+      background: linear-gradient(140deg, var(--amber), var(--coral) 55%, var(--brand-ui)); box-shadow: 0 14px 30px -10px rgba(255,106,61,.6); animation: float 3.6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-6px); } }
+    .drop h3 { margin: 0; font: 800 20px/1.2 'Sora', sans-serif; letter-spacing: -.03em; }
+    .drop p { margin: 0 0 12px; color: var(--muted); max-width: 42ch; }
+    .drop-alt { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
+    .linkbtn { padding: 6px; border: 0; background: none; color: var(--sky-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .linkbtn.muted { color: var(--muted); }
+    .parsing { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 52px 20px; text-align: center; }
+    .spin { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--brand-soft); border-top-color: var(--brand-ui); animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .got { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: 20px; background: var(--success-bg); border: 1px solid #BFE3CB; }
+    .got .gi { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--success); color: #fff; font-size: 24px; animation: pop .5s var(--ease) both; }
+    .got h3 { margin: 2px 0 4px; font: 700 18px/1.3 'Sora', sans-serif; }
+    .got p { margin: 0; color: #1F5A38; }
+
+    /* review */
+    .rv { margin-bottom: 14px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line-2); background: var(--surface); transition: border-color .2s ease, box-shadow .2s ease; }
+    .rv:hover { border-color: var(--line); box-shadow: 0 14px 30px -22px rgba(17,21,20,.4); }
+    .rv header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+    .rv h3 { margin: 0; display: flex; align-items: center; gap: 9px; font: 700 16px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
+    .rv h3 .ic { color: var(--brand-ui); font-size: 18px; }
+    .rv dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; margin: 0; }
+    .rv dt { color: var(--muted); font: 600 10.5px/1.3 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .rv dd { margin: 2px 0 0; font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
+    .rv dd.empty { color: var(--danger); font-weight: 600; }
+    .edit { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+    .edit:hover { border-color: var(--brand-ui); background: #FFF6F0; color: var(--brand-text); }
+    .consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; padding: 15px 16px; border-radius: 16px; border: 1.5px solid var(--line-2); background: var(--surface); font-size: 14px; line-height: 1.5; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+    .consent input { width: 19px; height: 19px; margin-top: 1px; accent-color: var(--brand-ui); flex: none; }
+    .consent:has(input:checked) { border-color: var(--brand-ui); background: #FFF6F0; }
+    .consent.is-bad { border-color: var(--danger); }
+    .consent a { color: var(--sky-ink); }
+
+    
+
+    /* ── the finished picture ── */
+    .ob-done { text-align: center; padding: 6px 0 10px; }
+    .ob-done .ob-eyebrow { justify-content: center; }
+    .ob-done h2 { margin: 0; font: 800 clamp(26px, 3.2vw, 38px)/1.1 'Sora', sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+    .ob-done-lead { max-width: 56ch; margin: 10px auto 0; color: var(--muted); }
+    .ob-final { position: relative; margin: 26px auto 0; max-width: 840px; }
+    .ob-final svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ob-final .pz { transition: transform 1.1s var(--ease), opacity .6s ease; transform-box: fill-box; transform-origin: center; }
+    .ob-final .pz-img { transition: none; }
+    .ob-final .pz-frame { fill: none; stroke: #fff; stroke-width: 10; opacity: 0; transition: opacity 1s ease .2s; }
+    .ob-final.is-whole .pz-edge { opacity: 0; }
+    .ob-final.is-whole .pz-frame { opacity: 1; }
+    .ob-final.is-whole svg { animation: wholeGlow 2.4s var(--ease) both; }
+    @keyframes wholeGlow { 0% { filter: drop-shadow(0 0 0 rgba(255,160,60,0)); } 30% { filter: drop-shadow(0 0 34px rgba(255,160,60,.75)); } 100% { filter: drop-shadow(0 30px 40px rgba(17,21,20,.22)); } }
+    .ob-final figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; opacity: 0; transition: opacity .8s ease .4s; }
+    .ob-final.is-whole figcaption { opacity: 1; }
+    .ob-final-verse { max-width: 640px; margin: 28px auto 0; padding: 22px 24px; border-radius: 20px; background: linear-gradient(160deg, #FFFDF9, #FFF1E2); border: 1px solid #F1DCC8; text-align: left; }
+    .ob-final-verse blockquote { margin: 0; font: 700 20px/1.4 'Sora', sans-serif; letter-spacing: -.02em; }
+    .ob-final-verse cite { display: block; margin-top: 10px; color: var(--brand-text); font: 600 11.5px/1.4 'Geist Mono', monospace; font-style: normal; letter-spacing: .05em; text-transform: uppercase; }
+    .ob-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 26px 0 8px; padding: 0; text-align: left; }
+    .ob-next li { list-style: none; padding: 16px; border-radius: 18px; border: 1px solid var(--line-2); background: #FCFBF9; font-size: 13.5px; color: var(--muted); }
+    .ob-next b { display: block; margin-bottom: 4px; color: var(--ink); font: 700 14.5px/1.3 'Sora', sans-serif; }
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+    .confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall var(--t) cubic-bezier(.3,.6,.6,1) forwards; }
+    @keyframes fall { to { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--r)); opacity: .9; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+
+/* ── action bar ── */
+    .ob-actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 14px clamp(12px, 3vw, 24px) max(14px, env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.86); border-top: 1px solid var(--line-2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .ob-actions-in { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 932px; }
+    .ob-actions[hidden] { display: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 650; font-size: 15.5px; cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s var(--ease), box-shadow .2s ease; }
+    .btn .ic { font-size: 18px; transition: transform .25s var(--ease); }
+    .btn:hover { border-color: #C9C2B5; }
+    .btn-back:hover .ic { transform: translateX(-3px); }
+    .btn-go { margin-left: auto; position: relative; overflow: hidden; border-color: var(--brand-ui); background: var(--brand-ui); color: #fff; font-weight: 700; box-shadow: 0 12px 26px -10px rgba(192,82,31,.6); }
+    .btn-go:hover { background: var(--brand-ui-hover); border-color: var(--brand-ui-hover); transform: translateY(-1px); }
+    .btn-go:hover .ic { transform: translateX(3px); }
+    .btn-go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 4.5s ease-in-out infinite 1.5s; }
+    @keyframes sheen { 20%, 100% { transform: translateX(120%); } }
+    .btn:disabled { opacity: .6; cursor: progress; }
+    .ob-need { display: inline-flex; align-items: center; gap: 7px; margin: 0 auto; padding: 7px 13px; border-radius: 99px; background: var(--danger-bg); color: var(--danger); font-size: 13px; font-weight: 650; }
+    .ob-need[hidden] { display: none; }
+    .ob-need .ic { font-size: 15px; }
+
+    
+
+    /* answers filled from the résumé: tagged until the person edits them */
+    .rz-chip { padding: 2px 8px; border-radius: 99px; background: #ECE7F7; color: #4B3A78; font-size: 11px; font-weight: 600; }
+    .from-rz input.ctl, .from-rz select.ctl, .from-rz .tags { border-color: #C9BCEB; background-color: #FAF8FE; }
+    .got-found { margin-top: 8px !important; font-size: 13.5px; }
+    .got > div { min-width: 0; }
+
+    /* PROTOTYPE ONLY: the skip-ahead button */
+    .btn-peek { margin-left: auto; border-style: dashed; border-color: #B9B2A6; background: rgba(255,255,255,.6); color: var(--ink-2); font-weight: 600; }
+    .btn-peek em { padding: 3px 7px; border-radius: 99px; background: #ECE7F7; color: #4B3A78; font: 600 10px/1 'Geist Mono', monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
+    .btn-peek + .btn-go { margin-left: 0; }
+    .is-autofill input.ctl, .is-autofill select.ctl, .is-autofill textarea.ctl, .is-autofill .ctl input, .is-autofill .ctl select, .consent.is-autofill { animation: autofill 1.4s ease; }
+    @keyframes autofill { 0%, 40% { background-color: #ECE7F7; border-color: #9B86D0; } }
+
+    /* ── tablets and phones ── */
+    @media (max-width: 999px) {
+      .ob-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "side"; gap: 16px; }
+      .ob-side { position: static; }
+      .ob-pic { padding: 14px; }
+      /* the verse becomes a card that slides up when a piece is earned */
+      .ob-verse { position: fixed; left: 12px; right: 12px; bottom: 96px; z-index: 30; max-width: 520px; margin: 0 auto; transform: translateY(calc(100% + 120px)); visibility: hidden;
+        transition: transform .55s var(--ease), visibility 0s linear .55s; box-shadow: 0 30px 60px -20px rgba(17,21,20,.45); }
+      .ob-verse.is-toast { transform: none; visibility: visible; transition: transform .55s var(--ease), visibility 0s; }
+      .ob-verse-x { display: grid; }
+      .ob-verse .vk { padding-right: 40px; }
+      .ob-verse { padding: 14px 16px; }
+      .ob-verse .vsa, .ob-verse footer, .ob-verse::before { display: none; }
+      .ob-verse .vpiece { width: 40px; height: 40px; }
+      .ob-verse blockquote { font-size: 16px; }
+      .vnav { display: none; }
+    }
+    @media (max-width: 760px) {
+      .ob-mast nav, .ob-saved span.long { display: none; }
+      .ob-hero { align-items: flex-start; padding-top: 18px; }
+      .ob-hero h1 { font-size: 24px; }
+      .ob-count { padding: 8px 10px; gap: 8px; }
+      .ob-count > .ic { display: none; }
+      .ob-count b { font-size: 22px; }
+      .ob-grid, .choices, .rv dl, .ob-next { grid-template-columns: minmax(0, 1fr); }
+      .ob-card::before { left: 20px; right: 20px; }
+      .btn { padding: 0 18px; flex: 1; }
+      .ob-actions-in { flex-wrap: wrap; gap: 10px; }
+      .ob-need { order: -1; flex-basis: 100%; justify-content: center; }
+      .btn-peek { order: -1; flex-basis: 100%; min-height: 40px; margin-left: 0; font-size: 14px; }
+      .ob-sun-disc { width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+    }
+    @media (max-width: 380px) { .ob-count span { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .ob-sun-motes { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ob-sky" id="obSky" aria-hidden="true">
+    <div class="ob-sun"><span class="ob-sun-rays"></span><span class="ob-sun-core"></span><span class="ob-sun-disc"></span>
+      <span class="ob-sun-motes"><i style="--x:-120px;--d:0;--w:6.5s"></i><i style="--x:-70px;--d:2.2;--w:7.5s"></i><i style="--x:-24px;--d:4.1;--w:6s"></i><i style="--x:30px;--d:1.1;--w:8s"></i><i style="--x:76px;--d:3.3;--w:7s"></i><i style="--x:118px;--d:5.2;--w:6.8s"></i></span></div>
+  </div>
+
+  <header class="ob-mast">
+    <a class="ob-brand" href="index.html" aria-label="Jaithraya home"><img src="https://www.jaithraya.com/logo.png" alt="" width="32" height="32">Jaithraya</a>
+    <span class="ob-tag">Candidate</span>
+    <p class="ob-saved" id="obSaved"><i class="ic" data-ic="saved"></i><span>Saved <span class="long">automatically on this device</span></span></p>
+    <nav aria-label="Legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
+  </header>
+
+  <section class="ob-hero" aria-labelledby="obTitle">
+    <div>
+      <p class="ob-kicker"><span id="obKicker">Step 1 of 8 · Résumé</span><span class="ob-tod" id="obTodChip"><i class="ic" id="obTodIc" data-ic="sunrise"></i><span id="obTod">Dawn</span></span></p>
+      <h1 id="obTitle">Let's build the profile that <span class="ob-accent">gets you hired.</span></h1>
+    </div>
+    <p class="ob-count"><i class="ic" data-ic="puzzle"></i><b id="obCount">0</b><span>of 8<br>pieces</span></p>
+  </section>
+
+  <div class="ob-layout" id="obLayout">
+    <aside class="ob-side" aria-label="Your picture">
+      <section class="ob-pic" aria-labelledby="picTitle">
+        <header><h2 id="picTitle"><i class="ic" data-ic="puzzle"></i>Your picture</h2><span id="picCount">0 / 8</span></header>
+        <svg class="ob-board" id="obBoard" viewBox="-14 -14 828 428" role="img" aria-label="Puzzle: 0 of 8 pieces placed"></svg>
+        <p class="ob-pic-hint" id="picHint">Finish a step to earn its piece. Finish all eight to see the whole picture.</p>
+      </section>
+      <section class="ob-verse" id="obVerse" aria-live="polite" aria-labelledby="vKick">
+        <button type="button" class="ob-verse-x" id="vClose" aria-label="Close verse"><i class="ic" data-ic="x"></i></button>
+        <div class="vhead"><span class="vpiece" id="vPiece" hidden></span><p class="vk" id="vKick">Eight steps · eight verses</p></div>
+        <p class="vsa" id="vSa" lang="sa-Latn" hidden></p>
+        <blockquote id="vEn">Every step you finish earns a puzzle piece and a verse from the Bhagavad Gita.</blockquote>
+        <footer><span id="vFor">Your first piece is one step away.</span><span class="vnav" id="vNav" hidden><button type="button" id="vPrev" aria-label="Previous verse"><i class="ic" data-ic="left"></i></button><button type="button" id="vNext" aria-label="Next verse"><i class="ic" data-ic="right"></i></button></span></footer>
+      </section>
+    </aside>
+
+    <main class="ob-main">
+      <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="obAnnounce"></p>
+      <form class="ob-card" id="obForm" novalidate>
+<!-- 1 · résumé -->
+      <section class="ob-step" data-step="1" aria-labelledby="h1s">
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="resume"></i></span><span class="ob-stepn">Step 1 of 8</span><span class="dot"></span><span class="ob-hint">Upload once, skip the typing</span></p>
+        <h2 id="h1s" tabindex="-1">Start with your résumé</h2>
+        <p class="ob-lead">We read it and fill most of the next steps for you. You check every answer before anything is sent.</p>
+        <div id="rzDrop" class="drop">
+          <span class="drop-ic"><i class="ic" data-ic="fileUp"></i></span>
+          <h3>Drop your résumé here</h3>
+          <p>PDF or Word (.docx), up to 5 MB.</p>
+          <button type="button" class="btn btn-go" id="rzPick" style="margin-left:0">Choose a file</button>
+          <input type="file" id="rzFile" accept=".pdf,.docx" hidden>
+        </div>
+        <div id="rzBusy" class="parsing" hidden><span class="spin"></span><b>Reading your résumé…</b><span style="color:var(--muted)">This takes a few seconds.</span></div>
+        <div id="rzGot" class="got" hidden><span class="gi"><i class="ic" data-ic="check"></i></span><div><h3>Résumé attached</h3><p id="rzName"></p><p id="rzFound" class="got-found" hidden></p></div></div>
+        <div id="rzPaste" class="fld fld--wide" hidden style="margin-top:18px">
+          <label for="f-resumeText">Paste your résumé text</label>
+          <small>Messy formatting is fine; we only use the text.</small>
+          <textarea class="ctl" id="f-resumeText" name="resumeText" rows="8"></textarea>
+        </div>
+        <div class="drop-alt">
+          <button type="button" class="linkbtn" id="rzPasteBtn"><i class="ic" data-ic="clip" style="vertical-align:-3px;margin-right:4px"></i>Paste résumé text instead</button>
+          <button type="button" class="linkbtn muted" id="rzSkip">Skip for now, I'll fill it in by hand</button>
+        </div>
+      </section>
+
+      <!-- 2 · basics -->
+      <section class="ob-step" data-step="2" aria-labelledby="h2s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="basics"></i></span><span class="ob-stepn">Step 2 of 8</span><span class="dot"></span><span class="ob-hint">Who you are</span></p>
+        <h2 id="h2s" tabindex="-1">Welcome &amp; basics</h2>
+        <p class="ob-lead">Your contact details and where you live today. Job-search locations come later.</p>
+        <h3 class="ob-sec">Personal details</h3>
+        <p class="ob-sec-p">As it appears on your identity documents. Background checks use the legal name.</p>
+        <div class="ob-grid">
+          <div class="fld"><label for="f-prefix">Prefix <b>*</b></label><small></small><select class="ctl" id="f-prefix" name="prefix" required><option value="" selected disabled>Select</option><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Mx.</option><option>Dr.</option></select></div>
+          <div class="fld"><label for="f-firstName">First name <b>*</b></label><small></small><input class="ctl" id="f-firstName" name="firstName" required autocomplete="given-name"></div>
+          <div class="fld"><label for="f-middleName">Middle name <b>*</b></label><small>Type “None” if your documents don't show one.</small><input class="ctl" id="f-middleName" name="middleName" required autocomplete="additional-name"></div>
+          <div class="fld"><label for="f-lastName">Last name <b>*</b></label><small></small><input class="ctl" id="f-lastName" name="lastName" required autocomplete="family-name"></div>
+          <div class="fld"><label for="f-preferredName">Preferred name <b>*</b></label><small>The name we use in emails.</small><input class="ctl" id="f-preferredName" name="preferredName" required autocomplete="nickname"></div>
+          <div class="fld"><label for="f-maidenName">Maiden name <span class="opt">Optional</span></label><small>Surname or family name before marriage.</small><input class="ctl" id="f-maidenName" name="maidenName"></div>
+          <div class="fld"><label for="f-fatherName">Father's name <b>*</b></label><small>Type “None” if this doesn't apply.</small><input class="ctl" id="f-fatherName" name="fatherName" required data-private></div>
+          <div class="fld"><label for="f-motherName">Mother's name <b>*</b></label><small>Type “None” if this doesn't apply.</small><input class="ctl" id="f-motherName" name="motherName" required data-private></div>
+          <div class="fld"><label for="f-dob">Date of birth <b>*</b></label><small></small><input class="ctl" type="date" id="f-dob" name="dateOfBirth" required autocomplete="bday" data-private></div>
+          <div class="fld"><label for="f-gender">Gender <b>*</b></label><small>Used only where an employer asks. “Prefer not to answer” is always fine.</small><select class="ctl" id="f-gender" name="eeoGender" required data-private><option value="" selected disabled>Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to answer</option></select></div>
+          <div class="fld"><label for="f-blood">Blood group <b>*</b></label><small></small><select class="ctl" id="f-blood" name="bloodGroup" required data-private><option value="" selected disabled>Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>I'm not sure</option></select></div>
+        </div>
+        <h3 class="ob-sec">Contact</h3>
+        <p class="ob-sec-p">How employers and our team reach you.</p>
+        <div class="ob-grid">
+          <div class="fld"><label for="f-email">Email <b>*</b></label><small></small><input class="ctl" type="email" id="f-email" name="email" required autocomplete="email" data-check="email"></div>
+          <div class="fld"><label for="f-phone">Phone <b>*</b></label><small></small><div class="ctl ctl-row"><select id="f-dial" name="countryDialCode" aria-label="Country code"><option>+1</option><option>+91</option><option>+44</option></select><input type="tel" inputmode="numeric" id="f-phone" name="phone" required autocomplete="tel-national" data-check="phone" placeholder="10 digits"></div></div>
+          <div class="fld"><label for="f-linkedin">LinkedIn profile <b>*</b></label><small></small><input class="ctl" type="url" id="f-linkedin" name="linkedInUrl" required placeholder="https://www.linkedin.com/in/your-name" data-check="url"></div>
+          <div class="fld"><label for="f-portfolio">Portfolio or GitHub <span class="opt">Optional</span></label><small></small><input class="ctl" type="url" id="f-portfolio" name="portfolioUrl" placeholder="https://" data-check="url-opt"></div>
+        </div>
+        <h3 class="ob-sec">Where you live</h3>
+        <p class="ob-sec-p">Most applications ask for a street address and ZIP. Collected once, filled in from then on.</p>
+        <div class="ob-grid">
+          <div class="fld fld--wide"><label for="f-addr1">Street address <b>*</b></label><small></small><input class="ctl" id="f-addr1" name="addressLine1" required autocomplete="address-line1"></div>
+          <div class="fld"><label for="f-addr2">Apartment, suite <span class="opt">Optional</span></label><small></small><input class="ctl" id="f-addr2" name="addressLine2" autocomplete="address-line2"></div>
+          <div class="fld"><label for="f-city">City <b>*</b></label><small></small><input class="ctl" id="f-city" name="city" required autocomplete="address-level2"></div>
+          <div class="fld"><label for="f-state">State <b>*</b></label><small></small><select class="ctl" id="f-state" name="state" required><option value="" selected disabled>Select</option><option>California</option><option>Illinois</option><option>Massachusetts</option><option>New Jersey</option><option>New York</option><option>North Carolina</option><option>Texas</option><option>Virginia</option><option>Washington</option><option>Other</option></select></div>
+          <div class="fld"><label for="f-zip">ZIP code <b>*</b></label><small></small><input class="ctl" inputmode="numeric" id="f-zip" name="postalCode" required autocomplete="postal-code" data-check="zip" maxlength="5"></div>
+          <div class="fld"><label for="f-county">County <b>*</b></label><small>Shown on your county's website or a utility bill.</small><input class="ctl" id="f-county" name="county" required></div>
+          <div class="fld"><label for="f-country">Country <b>*</b></label><small>We currently support the United States.</small><select class="ctl" id="f-country" name="country" required><option selected>United States</option></select></div>
+        </div>
+      </section>
+
+      <!-- 3 · roles -->
+      <section class="ob-step" data-step="3" aria-labelledby="h3s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="roles"></i></span><span class="ob-stepn">Step 3 of 8</span><span class="dot"></span><span class="ob-hint">What you're looking for</span></p>
+        <h2 id="h3s" tabindex="-1">Target roles &amp; seniority</h2>
+        <p class="ob-lead">Tell us which roles to prioritize for your first batch.</p>
+        <div class="ob-grid">
+          <div class="fld fld--wide"><label class="fld-l" id="l-roles" for="t-roles">Target job titles <b>*</b></label><small>Press Enter after each title.</small>
+            <div class="ctl"><div class="tags" data-tags="targetJobTitles" data-min="1"><input id="t-roles" aria-labelledby="l-roles" placeholder="e.g. Data Analyst"></div>
+              <div class="sugs" data-for="targetJobTitles"><button type="button">Data Analyst</button><button type="button">Software Engineer</button><button type="button">Business Analyst</button><button type="button">Data Engineer</button><button type="button">QA Engineer</button></div></div></div>
+          <div class="fld"><label for="f-seniority">Target seniority <b>*</b></label><small>The level to prioritize, not only your current one.</small><select class="ctl" id="f-seniority" name="seniority" required><option value="" selected disabled>Select</option><option>Internship / Co-op (0 yrs)</option><option>Entry-level / New Grad (0-1 yrs)</option><option>Junior (1-3 yrs)</option><option>Mid-level (3-6 yrs)</option><option>Senior (6-10 yrs)</option></select></div>
+          <div class="fld"><label for="f-intent">Search intent <span class="opt">Optional</span></label><small>&nbsp;</small><select class="ctl" id="f-intent" name="searchIntent"><option value="" selected>Select</option><option>Actively applying</option><option>Exploring options</option><option>Not searching yet but open</option></select></div>
+        </div>
+      </section>
+
+      <!-- 4 · locations -->
+      <section class="ob-step" data-step="4" aria-labelledby="h4s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="location"></i></span><span class="ob-stepn">Step 4 of 8</span><span class="dot"></span><span class="ob-hint">Where and how you work</span></p>
+        <h2 id="h4s" tabindex="-1">Locations &amp; logistics</h2>
+        <p class="ob-lead">Where you want to search. It can be different from where you live today.</p>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="sr-only">Search area</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="locationMode" value="nationwide" checked><span class="ci"><i class="ic" data-ic="globe"></i></span><span><b>All over the USA</b><span>Every US location, no city or state filter.</span></span></label>
+          <label class="choice"><input type="radio" name="locationMode" value="custom"><span class="ci"><i class="ic" data-ic="mapPinned"></i></span><span><b>Customize</b><span>Pick your main metro and the places you're open to.</span></span></label>
+        </div></fieldset>
+        <div class="ob-grid">
+          <div class="fld" data-when="custom" hidden><label for="f-metro">Main search location <b>*</b></label><small></small><input class="ctl" id="f-metro" name="primarySearchLocation" placeholder="e.g. Dallas, TX"></div>
+          <div class="fld" data-when="custom" hidden><label for="f-open">Also open to <span class="opt">Optional</span></label><small></small><input class="ctl" id="f-open" name="locationsOpenTo" placeholder="e.g. Austin, Houston"></div>
+          <div class="fld"><label for="f-mode">Work mode <b>*</b></label><small>How you want to work.</small><select class="ctl" id="f-mode" name="remotePreference" required><option value="" selected disabled>Select</option><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Open to any</option></select></div>
+          <div class="fld"><label for="f-relocate">Open to relocating? <b>*</b></label><small>Yes only if you would move for the right role.</small><select class="ctl" id="f-relocate" name="openToRelocate" required><option value="" selected disabled>Select</option><option>Yes</option><option>No</option></select></div>
+          <div class="fld"><label for="f-start">Earliest start date <b>*</b></label><small>When you could realistically begin.</small><input class="ctl" type="date" id="f-start" name="earliestStartDate" required></div>
+          <div class="fld fld--wide"><span class="fld-l" id="l-comp">Desired annual salary (USD) <b>*</b></span><small>We use the minimum to filter and show the range to employers.</small>
+            <div class="ctl money" role="group" aria-labelledby="l-comp" data-check="comp"><label><b>$</b><input inputmode="numeric" name="desiredCompensation" id="f-cmin" aria-label="Minimum salary" required><em>MIN</em></label><span>to</span><label><b>$</b><input inputmode="numeric" name="desiredCompensationMax" id="f-cmax" aria-label="Maximum salary" required><em>MAX</em></label></div></div>
+        </div>
+      </section>
+
+      <!-- 5 · experience -->
+      <section class="ob-step" data-step="5" aria-labelledby="h5s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="experience"></i></span><span class="ob-stepn">Step 5 of 8</span><span class="dot"></span><span class="ob-hint">What you've done</span></p>
+        <h2 id="h5s" tabindex="-1">Experience &amp; skills</h2>
+        <p class="ob-lead">This shapes every match and every tailored résumé.</p>
+        <div class="ob-grid">
+          <div class="fld"><label for="f-years">Total relevant experience <b>*</b></label><small></small><select class="ctl" id="f-years" name="totalYearsExperience" required><option value="" selected disabled>Select</option><option>Less than 1 year</option><option>1-2 years</option><option>2-3 years</option><option>3-5 years</option><option>5-7 years</option><option>7-10 years</option><option>More than 10 years</option></select></div>
+          <div class="fld"><label for="f-recent">Most recent job title <span class="opt">Optional</span></label><small></small><input class="ctl" id="f-recent" name="recentTitle" autocomplete="organization-title"></div>
+          <div class="fld fld--wide"><label class="fld-l" id="l-skills" for="t-skills">Strongest skills <span class="opt">Optional</span></label><small>Press Enter after each skill.</small>
+            <div class="ctl"><div class="tags" data-tags="strongSkills"><input id="t-skills" aria-labelledby="l-skills" placeholder="e.g. SQL"></div>
+              <div class="sugs" data-for="strongSkills"><button type="button">SQL</button><button type="button">Python</button><button type="button">Excel</button><button type="button">Tableau</button><button type="button">Java</button></div></div></div>
+        </div>
+        <p class="ob-note" id="rzNote"><i class="ic" data-ic="info"></i><span id="rzNoteText">No résumé yet. Add one from step 1, or paste the text there. We need it before you submit.</span></p>
+      </section>
+
+      <!-- 6 · education -->
+      <section class="ob-step" data-step="6" aria-labelledby="h6s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="education"></i></span><span class="ob-stepn">Step 6 of 8</span><span class="dot"></span><span class="ob-hint">Degrees &amp; certifications</span></p>
+        <h2 id="h6s" tabindex="-1">Education</h2>
+        <p class="ob-lead">As it appears on your transcripts and certificates.</p>
+        <div class="ob-grid">
+          <div class="fld"><label for="f-edu">Highest education <b>*</b></label><small></small><select class="ctl" id="f-edu" name="highestEducation" required><option value="" selected disabled>Select</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Bootcamp / Certificate</option><option>Currently enrolled undergraduate</option><option>Currently enrolled graduate</option><option>Other</option></select></div>
+          <div class="fld"><label for="f-field">Field of study <b>*</b></label><small></small><input class="ctl" id="f-field" name="fieldOfStudy" required></div>
+          <div class="fld"><label for="f-grad">Graduation status <b>*</b></label><small></small><select class="ctl" id="f-grad" name="graduationStatus" required><option value="" selected disabled>Select</option><option>Graduated</option><option>Graduating within 6 months</option><option>Graduating in 6-12 months</option><option>More than 12 months away</option><option>Not applicable - I did not attend a degree program</option></select></div>
+          <div class="fld"><label for="f-uni">University <b>*</b></label><small></small><input class="ctl" id="f-uni" name="university" required autocomplete="organization"></div>
+        </div>
+      </section>
+
+      <!-- 7 · work authorization -->
+      <section class="ob-step" data-step="7" aria-labelledby="h7s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="auth"></i></span><span class="ob-stepn">Step 7 of 8</span><span class="dot"></span><span class="ob-hint">Self-reported, never legal advice</span></p>
+        <h2 id="h7s" tabindex="-1">Work authorization</h2>
+        <p class="ob-lead">Answers that keep jobs you can't take out of your feed.</p>
+        <div class="ob-grid">
+          <div class="fld fld--wide"><label for="f-authorized">Currently authorized to work in the U.S. for target roles <b>*</b></label><small></small><select class="ctl" id="f-authorized" name="authorizedToWorkUs" required><option value="" selected disabled>Select</option><option>Yes</option><option>No</option><option>Prefer not to say</option></select></div>
+          <div class="fld"><label for="f-sponsor">Sponsorship needed now or later <b>*</b></label><small>&nbsp;</small><select class="ctl" id="f-sponsor" name="sponsorshipRequired" required><option value="" selected disabled>Select</option><option>Yes, now</option><option>Yes, in the future</option><option>No</option><option>Unsure</option><option>Prefer not to say</option></select></div>
+          <div class="fld"><label for="f-visa">Current visa or status <b>*</b></label><small>Do not enter document numbers.</small><select class="ctl" id="f-visa" name="visaStatus" required><option value="" selected disabled>Select</option><option>U.S. Citizen</option><option>U.S. Permanent Resident / Green Card</option><option>F-1 CPT</option><option>F-1 OPT</option><option>F-1 STEM OPT</option><option>H-1B</option><option>H-4 EAD</option><option>Other U.S. work authorization</option><option>I do not have U.S. work authorization yet</option><option>Prefer not to say</option></select></div>
+          <div class="fld"><label for="f-expiry">Authorization expiry <span class="opt">Optional</span></label><small>Month and year is enough.</small><input class="ctl" type="month" id="f-expiry" name="workAuthorizationExpiry"></div>
+        </div>
+        <p class="ob-note"><i class="ic" data-ic="info"></i><span>These answers are self-reported and used only to avoid sending jobs that don't fit your work authorization. Jaithraya does not give legal advice. For that, talk to an immigration attorney or your school's international office.</span></p>
+        <div class="ob-eeo">
+          <h3><i class="ic" data-ic="lock" style="color:#6E4AA8"></i>Voluntary self-identification</h3>
+          <p>Many U.S. employers ask these on every application. Pick an answer for each and we'll fill it in exactly as you chose. <b>“Prefer not to answer” is always a valid choice.</b></p>
+          <div class="ob-grid">
+            <div class="fld"><label for="f-vet">Veteran status <b>*</b></label><small></small><select class="ctl" id="f-vet" name="eeoVeteranStatus" required data-private><option value="" selected disabled>Select</option><option>I am not a protected veteran</option><option>I identify as a protected veteran</option><option>Prefer not to answer</option></select></div>
+            <div class="fld"><label for="f-dis">Disability <b>*</b></label><small></small><select class="ctl" id="f-dis" name="eeoDisability" required data-private><option value="" selected disabled>Select</option><option>Yes, I have a disability (or previously had one)</option><option>No, I do not have a disability</option><option>Prefer not to answer</option></select></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · review -->
+      <section class="ob-step" data-step="8" aria-labelledby="h8s" hidden>
+        <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="review"></i></span><span class="ob-stepn">Step 8 of 8</span><span class="dot"></span><span class="ob-hint">Confirm and send</span></p>
+        <h2 id="h8s" tabindex="-1">Review &amp; submit</h2>
+        <p class="ob-lead">One last look before it goes to our team.</p>
+        <div id="rvList"></div>
+        <div class="fld fld--wide" style="margin-top:8px"><label for="f-note">Priorities or things to avoid <span class="opt">Optional</span></label><small>For example: prefer healthcare or fintech, avoid staffing agencies.</small><textarea class="ctl" id="f-note" name="exclusionsNote" rows="3"></textarea></div>
+        <label class="consent" id="c1"><input type="checkbox" name="consentTermsAndPrivacy" required><span>I agree to the <a href="#terms">Terms of Service</a> and have read the <a href="#privacy">Privacy Notice</a>.</span></label>
+        <label class="consent" id="c2"><input type="checkbox" name="consentApplyOnBehalf" required><span>I authorize Jaithraya to prepare and submit job applications on my behalf, using only the information I have provided.</span></label>
+      </section>
+
+      
+        <!-- finish -->
+        <section class="ob-done" id="obDone" hidden aria-labelledby="hDone">
+          <p class="ob-eyebrow"><span class="ob-ebi"><i class="ic" data-ic="sunrise"></i></span><span class="ob-stepn">All 8 pieces</span><span class="dot"></span><span class="ob-hint">A new day</span></p>
+          <h2 id="hDone" tabindex="-1">Your picture is complete, <span id="doneName">friend</span>.</h2>
+          <p class="ob-done-lead">The day's work is done, and every piece of this picture came from your answers. Your profile is now with our team. Once they have reviewed it, job links matched to you start arriving every weekday.</p>
+          <figure class="ob-final" id="obFinal">
+            <svg id="finalBoard" viewBox="-14 -14 828 428" role="img" aria-label="Your completed picture: your job search desk, with matched job links, a tailored résumé and a note from home"></svg>
+            <figcaption id="finalCap">Your search desk: matched job links, a tailored résumé, and the people cheering you on.</figcaption>
+          </figure>
+          <div class="ob-final-verse">
+            <p class="vsa" lang="sa-Latn">yatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanur-dharaḥ</p>
+            <blockquote>Where Krishna, the master of yoga, and Arjuna, the archer, stand together, there is fortune, victory, prosperity and wisdom.</blockquote>
+            <cite>Bhagavad Gita 18.78 · the last verse, and the word for victory: vijaya</cite>
+          </div>
+          <ol class="ob-next">
+            <li><b>We review it</b>Our team checks your profile and target roles.</li>
+            <li><b>Your feed starts</b>Visa-friendly matches, delivered every weekday.</li>
+            <li><b>You stay in control</b>Edit any answer from your profile at any time.</li>
+          </ol>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <footer class="ob-actions" id="obActions" hidden>
+    <div class="ob-actions-in">
+      <button type="button" class="btn btn-back" id="obBack"><i class="ic" data-ic="left"></i>Back</button>
+      <p class="ob-need" id="obNeed" hidden><i class="ic" data-ic="alert"></i><span></span></p>
+      <!-- PROTOTYPE ONLY: fills each step with sample answers so the whole flow can be previewed. Remove before converting to the app. -->
+      <button type="button" class="btn btn-peek" id="obPeek" title="Prototype only: fill this step with sample answers, then continue">Fill &amp; next<i class="ic" data-ic="right"></i><em>Preview</em></button>
+      <button type="submit" form="obForm" class="btn btn-go" id="obGo"><span id="obGoText">Continue</span><i class="ic" data-ic="right" id="obGoIc"></i></button>
+    </div>
+  </footer>
+
+  <!-- the picture: drawn once, used by every puzzle piece -->
+  <svg id="obMaster" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="pzBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+      <linearGradient id="aSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBD8F0"/><stop offset=".5" stop-color="#FBE3D2"/><stop offset="1" stop-color="#FFC690"/></linearGradient>
+      <radialGradient id="aGlow"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".95"/><stop offset=".45" stop-color="#FFB060" stop-opacity=".35"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
+      <radialGradient id="aSun" cx=".42" cy=".38"><stop offset="0" stop-color="#FFF8DE"/><stop offset=".45" stop-color="#FFC24D"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient>
+      <linearGradient id="aDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C59C"/><stop offset="1" stop-color="#D2A577"/></linearGradient>
+      <g id="art">
+        <rect width="800" height="400" fill="url(#aSky)"/>
+        <circle cx="652" cy="252" r="210" fill="url(#aGlow)"/>
+        <g stroke="#FFFFFF" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"><line x1="571.2" y1="237.8" x2="541.7" y2="232.6"/><line x1="581.0" y1="211.0" x2="541.1" y2="188.0"/><line x1="599.3" y1="189.2" x2="580.0" y2="166.2"/><line x1="624.0" y1="174.9" x2="608.2" y2="131.7"/><line x1="652.0" y1="170.0" x2="652.0" y2="140.0"/><line x1="680.0" y1="174.9" x2="695.8" y2="131.7"/><line x1="704.7" y1="189.2" x2="724.0" y2="166.2"/><line x1="723.0" y1="211.0" x2="762.9" y2="188.0"/><line x1="732.8" y1="237.8" x2="762.3" y2="232.6"/></g>
+        <circle cx="652" cy="252" r="62" fill="url(#aSun)"/>
+        <g fill="#FFFFFF" opacity=".75"><ellipse cx="150" cy="96" rx="70" ry="15"/><ellipse cx="186" cy="84" rx="38" ry="15"/><ellipse cx="420" cy="62" rx="48" ry="10"/><ellipse cx="470" cy="150" rx="50" ry="10"/></g>
+        <g fill="none" stroke="#6B5B7B" stroke-width="2.5" stroke-linecap="round"><path d="M330 112q7-7 14 0q7-7 14 0"/><path d="M366 96q5-5 10 0q5-5 10 0"/></g>
+        <g fill="#D3C6E0"><rect x="0" y="218" width="40" height="72"/><rect x="40" y="178" width="34" height="112"/><rect x="74" y="204" width="46" height="86"/><rect x="120" y="148" width="30" height="142"/><rect x="150" y="192" width="52" height="98"/><rect x="202" y="168" width="38" height="122"/><rect x="240" y="212" width="44" height="78"/><rect x="284" y="238" width="60" height="52"/><rect x="344" y="254" width="70" height="36"/><rect x="414" y="228" width="50" height="62"/><rect x="464" y="170" width="36" height="120"/><rect x="500" y="196" width="50" height="94"/><rect x="550" y="248" width="30" height="42"/><rect x="580" y="262" width="60" height="28"/><rect x="640" y="258" width="60" height="32"/><rect x="700" y="244" width="40" height="46"/><rect x="740" y="168" width="60" height="122"/></g>
+        <g fill="#A7A2C9"><rect x="0" y="192" width="56" height="98"/><rect x="56" y="138" width="44" height="152"/><rect x="100" y="168" width="60" height="122"/><rect x="160" y="110" width="38" height="180"/><rect x="198" y="178" width="54" height="112"/><rect x="252" y="224" width="40" height="66"/><rect x="292" y="248" width="66" height="42"/><rect x="358" y="260" width="80" height="30"/><rect x="438" y="192" width="64" height="98"/><rect x="502" y="138" width="58" height="152"/><rect x="560" y="258" width="60" height="32"/><rect x="620" y="266" width="70" height="24"/><rect x="690" y="254" width="50" height="36"/><rect x="740" y="148" width="60" height="142"/></g>
+        <g fill="#FFE2B0"></g>
+        <g fill="#FFFFFF"><rect x="0" y="0" width="800" height="10"/><rect x="262" y="0" width="12" height="292"/><rect x="530" y="0" width="12" height="292"/><rect x="0" y="284" width="800" height="16"/></g>
+        <rect x="0" y="298" width="800" height="4" fill="#E2D5C4"/>
+        <g transform="translate(34 40) rotate(-5)"><rect width="108" height="96" rx="4" fill="#FFE27A"/><rect width="108" height="14" fill="#FFD54A"/>
+          <text x="12" y="56" font-family="Sora, sans-serif" font-weight="800" font-size="19" fill="#5B4A12">Profile</text><text x="12" y="80" font-family="Sora, sans-serif" font-weight="800" font-size="19" fill="#5B4A12">ready</text>
+          <path d="M72 66l8 8 16-18" stroke="#1F7A4D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(668 30) rotate(4)"><rect width="106" height="110" rx="10" fill="#FFFFFF"/><path d="M0 10a10 10 0 0 1 10-10h86a10 10 0 0 1 10 10v16H0z" fill="#EC5E27"/>
+          <text x="53" y="18" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="10.5" fill="#FFFFFF" letter-spacing="1.2">THIS WEEK</text>
+          <rect x="12" y="38" width="13" height="13" rx="3" fill="#2FA463"/><path d="M15 44.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="32" y="49" font-family="Geist, sans-serif" font-weight="700" font-size="11.5" fill="#111514">Apply</text>
+          <rect x="12" y="60" width="13" height="13" rx="3" fill="#2FA463"/><path d="M15 66.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="32" y="71" font-family="Geist, sans-serif" font-weight="700" font-size="11.5" fill="#111514">Prep</text>
+          <rect x="12" y="82" width="13" height="13" rx="3" fill="none" stroke="#C9BFAF" stroke-width="2"/><text x="32" y="93" font-family="Geist, sans-serif" font-weight="700" font-size="11.5" fill="#111514">Interviews</text></g>
+        <g transform="translate(290 244)"><rect width="214" height="32" rx="16" fill="#FFFFFF" fill-opacity=".9"/>
+          <path d="M22 9a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7z" fill="#EC5E27"/><circle cx="22" cy="16" r="2.6" fill="#FFFFFF"/>
+          <text id="aCity" x="38" y="21.5" font-family="Geist, sans-serif" font-weight="700" font-size="15" fill="#27302D">Your city</text></g>
+        <rect x="0" y="300" width="800" height="100" fill="url(#aDesk)"/><rect x="0" y="300" width="800" height="7" fill="#F4DFC3"/>
+        <g transform="translate(36 192) rotate(-4)"><rect width="88" height="160" rx="14" fill="#1F2629"/><rect x="6" y="8" width="76" height="144" rx="9" fill="#FCEFE5"/>
+          <rect x="11" y="40" width="66" height="66" rx="9" fill="#FFFFFF"/>
+          <path d="M24 56c-3-4-9-2-9 2 0 4 9 9 9 9s9-5 9-9c0-4-6-6-9-2z" fill="#EC5E27"/>
+          <text x="37" y="64" font-family="Geist, sans-serif" font-weight="700" font-size="11" fill="#111514">Amma</text>
+          <text x="17" y="86" font-family="Geist, sans-serif" font-weight="600" font-size="9.5" fill="#27302D">All the best,</text>
+          <text x="17" y="98" font-family="Geist, sans-serif" font-weight="600" font-size="9.5" fill="#27302D">kanna!</text>
+          <rect x="30" y="134" width="28" height="4" rx="2" fill="#D8CEC2"/></g>
+        <rect x="168" y="138" width="264" height="162" rx="12" fill="#2A3135"/><rect x="178" y="148" width="244" height="142" rx="5" fill="#FFFDF9"/>
+        <rect x="178" y="148" width="244" height="18" fill="#F3ECE2"/><circle cx="190" cy="157" r="3" fill="#FF6A3D"/><circle cx="200" cy="157" r="3" fill="#FFB020"/><circle cx="210" cy="157" r="3" fill="#2FA463"/>
+        <text x="192" y="184" font-family="Geist, sans-serif" font-weight="600" font-size="12" fill="#5E6A66">Good morning,</text>
+        <text id="aHello" x="192" y="206" font-family="Sora, sans-serif" font-weight="800" font-size="20" fill="#C0521F">there</text>
+        <text x="192" y="222" font-family="Geist, sans-serif" font-weight="700" font-size="8.5" fill="#5E6A66" letter-spacing=".8">JOBS MATCHED FOR YOU</text>
+        <rect x="188" y="228" width="224" height="26" rx="6" fill="#F6F1EA"/><rect x="194" y="233" width="16" height="16" rx="4" fill="#4C8DFF"/>
+        <text id="aJob1" x="216" y="240" font-family="Geist, sans-serif" font-weight="700" font-size="9.5" fill="#111514">Your target role</text><text id="aJob1c" x="216" y="250" font-family="Geist, sans-serif" font-weight="500" font-size="8" fill="#5E6A66">Your city</text>
+        <rect x="372" y="234" width="34" height="14" rx="7" fill="#C0521F"/><text x="389" y="244" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">Apply</text>
+        <rect x="188" y="258" width="224" height="26" rx="6" fill="#F6F1EA"/><rect x="194" y="263" width="16" height="16" rx="4" fill="#2FA463"/>
+        <text id="aJob2" x="216" y="270" font-family="Geist, sans-serif" font-weight="700" font-size="9.5" fill="#111514">Your target role</text><text id="aJob2c" x="216" y="280" font-family="Geist, sans-serif" font-weight="500" font-size="8" fill="#5E6A66">Remote · Hybrid</text>
+        <rect x="372" y="264" width="34" height="14" rx="7" fill="#C0521F"/><text x="389" y="274" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">Apply</text>
+        <path d="M150 300h300l14 14H136z" fill="#D5D9DE"/><rect x="136" y="314" width="328" height="6" rx="3" fill="#B9BFC6"/><rect x="272" y="300" width="56" height="5" rx="2.5" fill="#BCC2C9"/>
+        <g transform="translate(500 312) rotate(-5)">
+          <rect width="152" height="86" rx="6" fill="#FFFFFF" stroke="#E3DCD0" stroke-width="2"/>
+          <text id="aResName" x="12" y="21" font-family="Sora, sans-serif" font-weight="800" font-size="11" fill="#111514">YOUR NAME</text>
+          <text id="aResRole" x="12" y="34" font-family="Geist, sans-serif" font-weight="700" font-size="9" fill="#C0521F">Your target role</text>
+          <rect x="104" y="9" width="40" height="15" rx="7.5" fill="#E3F3E8"/><text x="124" y="19.5" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="7.5" fill="#1F6B3A">Tailored</text>
+          <g fill="#E8E1D6"><rect x="12" y="44" width="128" height="4" rx="2"/><rect x="12" y="53" width="110" height="4" rx="2"/><rect x="12" y="62" width="120" height="4" rx="2"/><rect x="12" y="71" width="86" height="4" rx="2"/></g></g>
+        <g transform="translate(676 316)"><path d="M46 14h8a12 12 0 0 1 0 24h-8" stroke="#FFFFFF" stroke-width="7" fill="none"/>
+          <rect width="50" height="58" rx="9" fill="#FFFFFF" stroke="#E3DCD0" stroke-width="2"/><rect x="0" y="20" width="50" height="16" fill="#EC5E27"/>
+          <text x="25" y="32" text-anchor="middle" font-family="Geist, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF">CHAI</text>
+          <g stroke="#FFFFFF" stroke-opacity=".9" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M16-6c-6-8 6-12 0-22"/><path d="M32-6c-6-8 6-12 0-22"/></g></g>
+        <g transform="translate(756 304)"><g fill="#2FA463"><ellipse cx="-10" cy="-34" rx="9" ry="30" transform="rotate(-24 -10 -34)"/><ellipse cx="10" cy="-36" rx="9" ry="30" transform="rotate(22 10 -36)"/></g>
+          <ellipse cx="0" cy="-46" rx="8" ry="34" fill="#1F7A4D"/><path d="M-22 0h44l-6 52h-32z" fill="#C0521F"/><rect x="-24" y="-4" width="48" height="10" rx="3" fill="#A9461A"/></g>
+      </g>
+    </defs>
+  </svg>
+
+  <script>
+    /* ═════════ icons: Lucide (lucide.dev, ISC), inlined ═════════ */
+    const ICONS = {"resume": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "basics": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "roles": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "location": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "experience": "<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "education": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "auth": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "review": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "fileUp": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>", "saved": "<path d=\"m17 15-5.5 5.5L9 18\"/><path d=\"M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "edit": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "alert": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>", "party": "<path d=\"M10 2.015a3 3 0 01.836 3.216\"/><path d=\"M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2\"/><path d=\"M15 2h.01\"/><path d=\"M21 16h.01\"/><path d=\"M22 11.764a3 3 0 00-4.246.247\"/><path d=\"M22 7h.01\"/><path d=\"M3.828 15.828 8.13 20.13\"/><path d=\"m5.46 11.462 7.001 7\"/><path d=\"M6 3h.01\"/><path d=\"M6.591 8.465a1 1 0 011.585-.249l7.595 7.454a1 1 0 01-.341 1.646l-12.134 4.68A1 1 0 012 20.713L6.54 8.579z\"/>", "clip": "<path d=\"M12 14h8\"/><path d=\"M16 4h2a2 2 0 012 2v2.37\"/><path d=\"m17 17 3-3-3-3\"/><path d=\"M8 4H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2v-.37\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "mapPinned": "<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 01-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0112 0\"/><path d=\"M4.474 15h-.197a1 1 0 00-.969.753l-1.097 4.35a1.5 1.5 0 001.444 1.898L20.344 22a1.5 1.5 0 001.446-1.897l-1.098-4.35a1 1 0 00-.969-.753h-.197\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/>", "lock": "<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\"/>", "sunrise": "<path d=\"M12 2v8\"/><path d=\"m4.93 10.93 1.41 1.41\"/><path d=\"M2 18h2\"/><path d=\"M20 18h2\"/><path d=\"m19.07 10.93-1.41 1.41\"/><path d=\"M22 22H2\"/><path d=\"m8 6 4-4 4 4\"/><path d=\"M16 18a4 4 0 0 0-8 0\"/>", "sunset": "<path d=\"M12 10V2\"/><path d=\"m4.93 10.93 1.41 1.41\"/><path d=\"M2 18h2\"/><path d=\"M20 18h2\"/><path d=\"m19.07 10.93-1.41 1.41\"/><path d=\"M22 22H2\"/><path d=\"m16 6-4 4-4-4\"/><path d=\"M16 18a4 4 0 0 0-8 0\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>"};
+    const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
+    const paintIcons = (root = document) => root.querySelectorAll('[data-ic]').forEach((el) => { el.innerHTML = icon(el.dataset.ic); });
+    paintIcons();
+  </script>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const form = $('obForm'), steps = [...form.querySelectorAll('.ob-step')];
+      const N = 8, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isPhone = () => matchMedia('(max-width: 999px)').matches;
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const STORE = 'jaithraya.onboarding.puzzle';
+      const LABELS = ['Résumé', 'Basics', 'Target roles', 'Locations', 'Experience', 'Education', 'Work authorization', 'Review'];
+
+      /* one day across eight steps: [sky top, middle, horizon, sun core, sun edge, sun x %, sun y %] */
+      const SKY = {
+        1: ['#E6E1F1', '#F7E6DC', '#FFD9B5', '#FFE1B0', '#FF8A4C', 6, 36],
+        2: ['#E3E9F4', '#F8EEE4', '#FFE3C4', '#FFE7B8', '#FF9A50', 18, 25],
+        3: ['#DFEAF6', '#F5F2EC', '#FDEBD3', '#FFF0C2', '#FFAE45', 31, 16],
+        4: ['#DAE8F7', '#F2F3F1', '#F9EEDC', '#FFF5CC', '#FFB838', 44, 10],
+        5: ['#D6E7F9', '#EFF3F4', '#F7F1E6', '#FFF8D6', '#FFC02E', 57, 8],
+        6: ['#DCE5F5', '#F4F0EA', '#FDE8CF', '#FFEFC0', '#FFA63D', 70, 12],
+        7: ['#E5DEF0', '#FBE6D6', '#FFCFA0', '#FFD796', '#FF8A3D', 83, 22],
+        8: ['#D9CDEA', '#F6D3CD', '#FFAE85', '#FFC78A', '#F2603A', 95, 36],
+        done: ['#E6E1F1', '#F9E9DD', '#FFD7AE', '#FFE6B8', '#FF8A4C', 50, 30],
+      };
+      const TOD = [['Dawn', 'sunrise'], ['Early morning', 'sunrise'], ['Morning', 'sun'], ['Late morning', 'sun'], ['Noon', 'sun'], ['Afternoon', 'sun'], ['Golden hour', 'sunset'], ['Sunset', 'sunset']];
+
+      /* a verse for every piece: the Bhagavad Gita, in plain English */
+      const VERSES = [
+        { ref: '3.8', sa: 'niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ', en: 'Do the work in front of you. Action is better than inaction.' },
+        { ref: '6.5', sa: 'uddhared ātmanātmānaṁ nātmānam avasādayet', en: 'Lift yourself up by your own effort. Never let yourself sink.' },
+        { ref: '2.41', sa: 'vyavasāyātmikā buddhir ekeha kuru-nandana', en: 'A determined mind has one aim. An undecided mind scatters in a hundred directions.' },
+        { ref: '2.3', sa: 'kṣudraṁ hṛdaya-daurbalyaṁ tyaktvottiṣṭha parantapa', en: 'Shake off this small weakness of heart, and rise.' },
+        { ref: '2.47', sa: 'karmaṇy evādhikāras te mā phaleṣu kadācana', en: 'You have a right to your work, never to its fruits. And never let that turn you away from the work.' },
+        { ref: '4.38', sa: 'na hi jñānena sadṛśaṁ pavitram iha vidyate', en: 'Nothing in this world purifies like knowledge.' },
+        { ref: '2.40', sa: 'svalpam apy asya dharmasya trāyate mahato bhayāt', en: 'On this path no effort is ever lost. Even a little of it protects you from great fear.' },
+        { ref: '2.48', sa: 'yoga-sthaḥ kuru karmāṇi saṅgaṁ tyaktvā dhanañjaya', en: 'Steady yourself, then act. Stay even-minded in success and in failure.' },
+      ];
+
+      const tags = {}, earned = new Set();
+      let step = 1, attempted = false, busy = false, resume = { name: '', text: '' };
+
+      /* ── the sky ── */
+      const sky = $('obSky');
+      function setSky(k) {
+        const [s1, s2, s3, a, b, x, y] = SKY[k];
+        Object.entries({ '--s1': s1, '--s2': s2, '--s3': s3, '--sa': a, '--sb': b, '--sx': x, '--sy': y }).forEach(([p, v]) => sky.style.setProperty(p, v));
+      }
+
+      /* ── the puzzle: 4 x 2 jigsaw pieces cut from one 800 x 400 picture ── */
+      const C = 200, H = [1, -1, 1, -1], V = [[1, -1, 1], [-1, 1, -1]];
+      function edge(x0, y0, x1, y1, s) {
+        if (!s) return `L${x1} ${y1}`;
+        const ux = (x1 - x0) / C, uy = (y1 - y0) / C, nx = uy, ny = -ux;
+        const P = (a, b) => `${(x0 + ux * a * C + nx * b * C * s).toFixed(1)} ${(y0 + uy * a * C + ny * b * C * s).toFixed(1)}`;
+        return `L${P(.38, 0)} C${P(.44, 0)} ${P(.42, .07)} ${P(.37, .13)} C${P(.32, .22)} ${P(.40, .30)} ${P(.50, .30)} C${P(.60, .30)} ${P(.68, .22)} ${P(.63, .13)} C${P(.58, .07)} ${P(.56, 0)} ${P(.62, 0)} L${x1} ${y1}`;
+      }
+      const PIECES = Array.from({ length: 8 }, (_, i) => {
+        const c = i % 4, r = i >> 2, x = c * C, y = r * C;
+        const top = r === 0 ? 0 : -H[c], right = c === 3 ? 0 : V[r][c], bottom = r === 1 ? 0 : H[c], left = c === 0 ? 0 : -V[r][c - 1];
+        return `M${x} ${y} ${edge(x, y, x + C, y, top)} ${edge(x + C, y, x + C, y + C, right)} ${edge(x + C, y + C, x, y + C, bottom)} ${edge(x, y + C, x, y, left)} Z`;
+      });
+      $('obMaster').querySelector('defs').insertAdjacentHTML('beforeend', PIECES.map((d, i) => `<clipPath id="pzc${i}"><path d="${d}"/></clipPath>`).join(''));
+      const boardMarkup = () => PIECES.map((d, i) => `<g class="pz" data-i="${i}"><g class="pz-ghost" clip-path="url(#pzc${i})"><use href="#art" filter="url(#pzBlur)"/></g><path class="pz-slot" d="${d}"/><g class="pz-img" clip-path="url(#pzc${i})"><use href="#art"/></g><path class="pz-edge" d="${d}"/><text class="pz-num" x="${(i % 4) * C + 100}" y="${(i >> 2) * C + 100}">${i + 1}</text></g>`).join('');
+      const board = $('obBoard');
+      board.innerHTML = boardMarkup();
+
+      function paintBoard() {
+        board.querySelectorAll('.pz').forEach((g) => { const i = +g.dataset.i; g.classList.toggle('is-on', earned.has(i)); g.classList.toggle('is-now', !earned.has(i) && i === step - 1); });
+        const n = earned.size;
+        $('obCount').textContent = n; $('picCount').textContent = `${n} / 8`;
+        board.setAttribute('aria-label', `Puzzle: ${n} of 8 pieces placed`);
+        $('picHint').textContent = n === 8 ? 'Every piece is in. Submit to see it whole.'
+          : n ? `${8 - n} to go. Each piece shows a little more of your picture.` : 'Finish a step to earn its piece. Finish all eight to see the whole picture.';
+      }
+
+      /* ── the picture is about them: their name, role, city and start date ── */
+      const ABBR = { California: 'CA', Illinois: 'IL', Massachusetts: 'MA', 'New Jersey': 'NJ', 'New York': 'NY', 'North Carolina': 'NC', Texas: 'TX', Virginia: 'VA', Washington: 'WA' };
+      const fit = (el, text, base, chars) => { el.textContent = text; el.setAttribute('font-size', Math.min(base, (base * chars) / Math.max(1, text.length)).toFixed(1)); };
+      function paintArt() {
+        const first = val('firstName'), last = val('lastName'), pref = val('preferredName') || first;
+        const titles = tags.targetJobTitles || [], role = titles[0] || val('recentTitle') || 'Your target role';
+        const home = val('city') ? `${val('city')}${ABBR[val('state')] ? ', ' + ABBR[val('state')] : ''}` : '';
+        const where = val('locationMode') === 'custom' && val('primarySearchLocation') ? val('primarySearchLocation') : home ? 'Anywhere in the USA' : 'Your city';
+        fit($('aHello'), `${pref || 'there'}!`, 20, 14);
+        fit($('aResName'), (`${first} ${last}`.trim() || 'Your name').toUpperCase(), 11, 14);
+        fit($('aResRole'), role, 9, 16);
+        fit($('aJob1'), role, 9.5, 24); fit($('aJob1c'), where, 8, 26);
+        fit($('aJob2'), titles[1] || role, 9.5, 24);
+        $('aJob2c').textContent = val('remotePreference') ? `${val('remotePreference')} · USA` : 'Remote · Hybrid';
+        fit($('aCity'), home || 'Your city', 15, 17);
+      }
+
+      /* ── verses ── */
+      let vIdx = -1, toastT = 0;
+      const verseCard = $('obVerse');
+      function showVerse(i, fresh) {
+        vIdx = i; const v = VERSES[i];
+        const pc = i % 4, pr = i >> 2; $('vPiece').hidden = false;
+        $('vPiece').innerHTML = `<svg viewBox="${pc * C - 60} ${pr * C - 60} ${C + 120} ${C + 120}" aria-hidden="true"><g clip-path="url(#pzc${i})"><use href="#art"/></g><path d="${PIECES[i]}" fill="none" stroke="#fff" stroke-width="6"/></svg>`;
+        $('vKick').textContent = `Piece ${i + 1} · Bhagavad Gita ${v.ref}`;
+        $('vSa').hidden = false; $('vSa').textContent = v.sa;
+        $('vEn').innerHTML = v.en.split(' ').map((w, k) => `<span style="--k:${k}">${esc(w)}</span>`).join(' ');
+        $('vFor').textContent = `Earned for: ${LABELS[i]}`;
+        const list = [...earned].sort((a, b) => a - b), p = list.indexOf(i);
+        $('vNav').hidden = list.length < 2; $('vPrev').disabled = p <= 0; $('vNext').disabled = p < 0 || p >= list.length - 1;
+        if (fresh) {
+          verseCard.classList.remove('is-fresh'); void verseCard.offsetWidth; verseCard.classList.add('is-fresh');
+          if (isPhone()) { verseCard.classList.add('is-toast'); clearTimeout(toastT); toastT = setTimeout(() => verseCard.classList.remove('is-toast'), 4500); }
+        }
+      }
+      const browse = (dir) => { const list = [...earned].sort((a, b) => a - b), p = list.indexOf(vIdx) + dir; if (list[p] !== undefined) showVerse(list[p], false); };
+      $('vPrev').addEventListener('click', () => browse(-1));
+      $('vNext').addEventListener('click', () => browse(1));
+      $('vClose').addEventListener('click', () => verseCard.classList.remove('is-toast'));
+      board.addEventListener('click', (e) => { const g = e.target.closest('.pz'); if (g && earned.has(+g.dataset.i)) showVerse(+g.dataset.i, isPhone()); });
+
+      /* ── earning a piece: it flies from the button into its place ── */
+      const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+      async function fly(i, fromEl) {
+        const c = i % 4, r = i >> 2, bx = c * C - 60, by = r * C - 60, box = C + 120;
+        const R = board.getBoundingClientRect(), k = R.width / 828;
+        const left = R.left + (bx + 14) * k, top = R.top + (by + 14) * k, size = box * k;
+        const f = document.createElement('div'); f.className = 'ob-fly'; f.setAttribute('aria-hidden', 'true');
+        f.style.cssText = `left:${left}px;top:${top}px;width:${size}px;height:${size}px`;
+        f.innerHTML = `<svg viewBox="${bx} ${by} ${box} ${box}" width="100%" height="100%"><g clip-path="url(#pzc${i})"><use href="#art"/></g><path d="${PIECES[i]}" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
+        document.body.appendChild(f);
+        const b = fromEl.getBoundingClientRect(), dx = b.left + b.width / 2 - (left + size / 2), dy = b.top + b.height / 2 - (top + size / 2);
+        await f.animate([
+          { transform: `translate(${dx}px, ${dy}px) scale(.5) rotate(-30deg)`, opacity: 0 },
+          { transform: `translate(${dx * .8}px, ${dy * .8 - 40}px) scale(1.5) rotate(-12deg)`, opacity: 1, offset: .22 },
+          { transform: `translate(${dx * .3}px, ${dy * .3 - 70}px) scale(1.7) rotate(10deg)`, offset: .6 },
+          { transform: 'none', opacity: 1 },
+        ], { duration: 1150, easing: 'cubic-bezier(.45, 0, .2, 1)' }).finished;
+        f.remove();
+      }
+      async function earn(i, fromEl) {
+        if (earned.has(i)) return;
+        earned.add(i); save();
+        const g = board.querySelector(`.pz[data-i="${i}"]`);
+        if (!reduced && fromEl && !isPhone() && onScreen(board)) await fly(i, fromEl);
+        g.classList.add('is-new'); paintBoard(); setTimeout(() => g.classList.remove('is-new'), 1000);
+        showVerse(i, true);
+        $('obAnnounce').textContent = `Piece ${i + 1} of 8 earned. ${VERSES[i].en}`;
+      }
+      async function earnThen(i, btn, next) {
+        if (isPhone()) { if (next) next(); await wait(reduced ? 0 : 550); await earn(i, null); }
+        else { await earn(i, btn); if (next) next(); }
+      }
+
+      /* ── values and autosave (private answers are never stored) ── */
+      const val = (name) => { const el = form.elements[name]; if (!el) return ''; if (el instanceof RadioNodeList) return el.value; return el.type === 'checkbox' ? el.checked : el.value.trim(); };
+      function save() {
+        if (step > N) return;
+        const data = {};
+        [...form.elements].forEach((el) => { if (!el.name || el.dataset.private !== undefined || el.type === 'file') return; if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; } else data[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
+        localStorage.setItem(STORE, JSON.stringify({ step, data, tags, resume: { name: resume.name }, earned: [...earned] }));
+        const s = $('obSaved'); s.classList.remove('is-saving'); void s.offsetWidth; s.classList.add('is-saving');
+      }
+      function restore() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORE) || 'null'); if (!raw) return;
+          Object.entries(raw.data || {}).forEach(([k, v]) => { const el = form.elements[k]; if (!el) return; if (el instanceof RadioNodeList) el.value = v; else if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
+          Object.entries(raw.tags || {}).forEach(([k, list]) => list.forEach((t) => addTag(k, t, true)));
+          if (raw.resume?.name) setResume(raw.resume.name, '');
+          if (form.elements.resumeText.value) { resume.text = form.elements.resumeText.value; $('rzPaste').hidden = false; }
+          (raw.earned || []).forEach((i) => earned.add(i));
+          step = Math.min(N, Math.max(1, raw.step || 1));
+        } catch { /* a broken draft is ignored */ }
+      }
+
+      /* ── tags ── */
+      function addTag(key, text, quiet) {
+        text = text.trim(); if (!text) return;
+        const list = (tags[key] = tags[key] || []);
+        if (list.some((t) => t.toLowerCase() === text.toLowerCase())) return;
+        list.push(text);
+        const box = form.querySelector(`[data-tags="${key}"]`), input = box.querySelector('input');
+        const chip = document.createElement('span'); chip.className = 'tag';
+        chip.innerHTML = `<span></span><button type="button" aria-label="Remove ${esc(text)}">${icon('x')}</button>`;
+        chip.firstChild.textContent = text;
+        chip.querySelector('button').addEventListener('click', () => { tags[key] = tags[key].filter((t) => t !== text); chip.remove(); input.focus(); refresh(); paintArt(); save(); });
+        box.insertBefore(chip, input);
+        if (!quiet) { refresh(); paintArt(); save(); }
+      }
+      form.querySelectorAll('[data-tags]').forEach((box) => {
+        const key = box.dataset.tags, input = box.querySelector('input');
+        box.addEventListener('click', (e) => { if (e.target === box) input.focus(); });
+        input.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ',') && input.value.trim()) { e.preventDefault(); addTag(key, input.value); input.value = ''; }
+          else if (e.key === 'Enter') e.preventDefault();
+          else if (e.key === 'Backspace' && !input.value && tags[key]?.length) box.querySelectorAll('.tag button')[tags[key].length - 1].click();
+        });
+        input.addEventListener('blur', () => { if (input.value.trim()) { addTag(key, input.value); input.value = ''; } });
+      });
+      form.querySelectorAll('.sugs').forEach((s) => s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) addTag(s.dataset.for, b.textContent); }));
+
+      /* ── résumé ── */
+      const rz = { drop: $('rzDrop'), busy: $('rzBusy'), got: $('rzGot') };
+      function setResume(name, text) {
+        resume.name = name; if (text) resume.text = text;
+        rz.drop.hidden = true; rz.busy.hidden = true; rz.got.hidden = false;
+        $('rzName').textContent = `${name}. You can replace it any time from this step.`;
+        $('rzNoteText').textContent = `Résumé attached: ${name}. Replace it from step 1 any time.`;
+        updateActions();
+      }
+      async function takeFile(file) {
+        if (!file) return;
+        if (!/\.(pdf|docx)$/i.test(file.name) || file.size > 5 * 1024 * 1024) { $('obAnnounce').textContent = 'That file will not work. Use a PDF or .docx under 5 MB.'; rz.drop.classList.add('is-bad'); return; }
+        rz.drop.hidden = true; rz.busy.hidden = false;
+        let text = '';
+        try { text = /\.pdf$/i.test(file.name) ? await readPdf(file) : await readDocx(file); } catch (err) { text = ''; }
+        if (!reduced) await wait(500);
+        setResume(file.name, '');
+        if (text.trim()) { resume.text = text.trim(); parsedText = resume.text; reportParsed(applyParsed(parseResume(text))); }
+        else { $('rzFound').textContent = 'We attached it, but could not read its text here, so the next steps are empty. You can fill them in, or paste your résumé text.'; $('rzFound').hidden = false; }
+        save(); earn(0, rz.got);
+      }
+      $('rzPick').addEventListener('click', () => $('rzFile').click());
+      $('rzFile').addEventListener('change', (e) => takeFile(e.target.files[0]));
+      ['dragenter', 'dragover'].forEach((ev) => rz.drop.addEventListener(ev, (e) => { e.preventDefault(); rz.drop.classList.add('is-over'); }));
+      ['dragleave', 'drop'].forEach((ev) => rz.drop.addEventListener(ev, (e) => { e.preventDefault(); rz.drop.classList.remove('is-over'); }));
+      rz.drop.addEventListener('drop', (e) => takeFile(e.dataTransfer.files[0]));
+      $('rzPasteBtn').addEventListener('click', () => { $('rzPaste').hidden = false; $('f-resumeText').focus(); });
+      $('f-resumeText').addEventListener('input', (e) => { resume.text = e.target.value.trim(); if (resume.text) $('rzNoteText').textContent = `Résumé text pasted (${resume.text.length.toLocaleString()} characters).`; updateActions(); });
+      $('rzSkip').addEventListener('click', () => go(2));
+
+
+      /* ── reading the résumé and filling the next steps
+            (prototype: done in the browser; the app uses its own server-side parser) ── */
+      const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/';
+      async function readPdf(file) {
+        const pdfjs = await import(PDFJS + 'pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+        const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        let out = '';
+        for (let n = 1; n <= Math.min(doc.numPages, 4); n++) {
+          const tc = await (await doc.getPage(n)).getTextContent();
+          out += tc.items.map((it) => it.str + (it.hasEOL ? '\n' : ' ')).join('') + '\n';
+        }
+        return out;
+      }
+      async function readDocx(file) {   // a .docx is a zip: find word/document.xml and strip the tags
+        const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+        let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+        if (e < 0) throw new Error('not a zip');
+        let p = dv.getUint32(e + 16, true);
+        for (let i = 0, cnt = dv.getUint16(e + 10, true); i < cnt; i++) {
+          const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+          if (new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nl)) === 'word/document.xml') {
+            const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), data = buf.subarray(start, start + size);
+            const xml = method === 0 ? new TextDecoder().decode(data) : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+            return xml.replace(/<w:tab\/>/g, ' ').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '')
+              .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+          }
+          p += 46 + nl + xl + cl;
+        }
+        throw new Error('no document text');
+      }
+
+      const US = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' ');
+      const FULL = Object.fromEntries(Object.entries(ABBR).map(([k, v]) => [v, k]));
+      const TITLES = ['Data Analyst', 'Business Analyst', 'Data Scientist', 'Data Engineer', 'Software Engineer', 'Software Developer', 'Full Stack Developer', 'Frontend Developer', 'Front End Developer', 'Backend Developer', 'Machine Learning Engineer', 'QA Engineer', 'Test Engineer', 'DevOps Engineer', 'Cloud Engineer', 'Product Manager', 'Project Manager', 'Financial Analyst', 'Business Intelligence Analyst', 'BI Analyst', 'Systems Analyst', 'Mechanical Engineer', 'Electrical Engineer', 'Civil Engineer'];
+      const SKILLS = ['SQL', 'Python', 'Java', 'JavaScript', 'TypeScript', 'C++', 'C#', 'Excel', 'Tableau', 'Power BI', 'Looker', 'Snowflake', 'Spark', 'Hadoop', 'AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'React', 'Node.js', 'Angular', 'Pandas', 'NumPy', 'TensorFlow', 'PyTorch', 'scikit-learn', 'Git', 'Linux', 'MongoDB', 'PostgreSQL', 'MySQL', 'Selenium', 'Jira', 'SAS', 'MATLAB', 'Figma'];
+      const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      function parseResume(text) {
+        const f = {}, tg = {}, t = text.replace(/\r/g, '');
+        const lines = t.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+        const em = t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/); if (em) f.email = em[0];
+        const ph = t.match(/(?:\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})\b/); if (ph) f.phone = ph[1] + ph[2] + ph[3];
+        const li = t.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[\w-]+/i); if (li) f.linkedInUrl = /^http/i.test(li[0]) ? li[0] : 'https://' + li[0].replace(/^www\./, 'www.');
+        const gh = t.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[\w-]+/i); if (gh) f.portfolioUrl = /^http/i.test(gh[0]) ? gh[0] : 'https://' + gh[0];
+        // name: the first short line of capitalised words
+        for (const l of lines.slice(0, 6)) {
+          const seg = l.split(/\s[|•·,-]\s|\|/)[0].trim();
+          if (/^[A-Z][A-Za-z'.-]+(?: [A-Z][A-Za-z'.-]+){1,3}$/.test(seg) && !/resume|curriculum|vitae|profile|summary/i.test(seg)) {
+            const w = seg.split(' '); f.firstName = w[0]; f.lastName = w[w.length - 1]; if (w.length > 2) f.middleName = w.slice(1, -1).join(' '); f.preferredName = w[0]; break;
+          }
+        }
+        const ad = t.match(/\b\d{1,6} [A-Za-z0-9.' -]{2,40}?\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Parkway|Pkwy|Circle|Cir)\b\.?(?:,? ?(?:Apt|Suite|Unit|#) ?[\w-]+)?/); if (ad) f.addressLine1 = ad[0].replace(/,$/, '');
+        const csz = [...t.matchAll(/([A-Z][a-zA-Z.]+(?: [A-Z][a-zA-Z.]+){0,2}),\s*([A-Z]{2})\b(?:\s+(\d{5}))?/g)].find((m) => US.includes(m[2]));
+        if (csz) { f.city = csz[1]; f.state = FULL[csz[2]] || 'Other'; if (csz[3]) f.postalCode = csz[3]; }
+        // education
+        const edLine = lines.find((l) => /\b(Ph\.?D|Doctor of|Master|M\.?S\.?c?\b|M\.?Tech|MBA|M\.?Eng|Bachelor|B\.?S\.?c?\b|B\.?Tech|B\.?E\.?\b|B\.?A\.?\b)/.test(l)) || '';
+        if (/\b(Ph\.?D|Doctor of)/.test(edLine)) f.highestEducation = 'PhD';
+        else if (/\b(Master|M\.?S\.?c?\b|M\.?Tech|MBA|M\.?Eng)/.test(edLine)) f.highestEducation = "Master's";
+        else if (edLine) f.highestEducation = "Bachelor's";
+        const fld = [...edLine.matchAll(/\b(?:in|of)\s+([A-Z][A-Za-z&]*(?:\s+(?:and|&|[A-Z][A-Za-z&]*)){0,4})/g)].map((m) => m[1].trim()).find((x) => !/^(Science|Arts|Technology|Engineering|Business Administration)$/.test(x) && !/University|Institute|College/.test(x));
+        if (fld) f.fieldOfStudy = fld;
+        const uni = t.split(/[\n|•·]|,\s(?=\d)| - /).map((x) => x.trim()).find((x) => /(University|Institute|College)/.test(x) && x.length < 80);
+        if (uni) f.university = uni.replace(/^.*?\b(?:in|of) [A-Z][A-Za-z ]+?,\s*/, '').replace(/,?\s*(?:\d{4}|May|Dec|Expected).*$/, '').trim();
+        const years = (edLine + ' ' + (uni || '')).match(/\b(19|20)\d{2}\b/g);
+        if (years && !/expected|present|current/i.test(edLine)) { if (Math.max(...years.map(Number)) <= new Date().getFullYear()) f.graduationStatus = 'Graduated'; }
+        // roles and skills
+        const found = [];
+        TITLES.forEach((ti) => { const m = t.match(new RegExp(`\\b${reEsc(ti)}( Intern)?\\b`, 'i')); if (m) found.push([m.index, ti, m[0]]); });
+        found.sort((a, b) => a[0] - b[0]);
+        if (found.length) { f.recentTitle = found[0][2].replace(/\b\w/g, (c) => c.toUpperCase()); tg.targetJobTitles = [...new Set(found.map((x) => x[1]))].slice(0, 2); }
+        const sk = SKILLS.filter((x) => new RegExp(`(^|[^\\w+#])${reEsc(x)}(?![\\w+#])`, 'i').test(t)).slice(0, 8);
+        if (sk.length) tg.strongSkills = sk;
+        return { f, tg };
+      }
+
+      const NAMES = { firstName: 'first name', lastName: 'last name', middleName: 'middle name', preferredName: 'preferred name', email: 'email', phone: 'phone', linkedInUrl: 'LinkedIn', portfolioUrl: 'portfolio', addressLine1: 'street address', city: 'city', state: 'state', postalCode: 'ZIP', highestEducation: 'education', fieldOfStudy: 'field of study', university: 'university', graduationStatus: 'graduation status', recentTitle: 'recent job title', targetJobTitles: 'target roles', strongSkills: 'skills' };
+      function markFromResume(host) {
+        if (!host || host.classList.contains('from-rz')) return;
+        host.classList.add('from-rz');
+        const lab = host.querySelector('label, .fld-l');
+        if (lab && !lab.querySelector('.rz-chip')) lab.insertAdjacentHTML('beforeend', '<span class="rz-chip">From résumé</span>');
+      }
+      function applyParsed({ f, tg }) {
+        const filled = [];
+        Object.entries(f).forEach(([k, v]) => {
+          const el = form.elements[k]; if (!el || !v || el instanceof RadioNodeList || el.value.trim()) return;
+          if (el.tagName === 'SELECT') { if (![...el.options].some((o) => o.value === v)) return; }
+          el.value = v; filled.push(NAMES[k] || k); markFromResume(el.closest('.fld'));
+        });
+        Object.entries(tg).forEach(([k, list]) => {
+          if ((tags[k] || []).length) return;
+          list.forEach((x) => addTag(k, x, true)); filled.push(NAMES[k]);
+          markFromResume(form.querySelector(`[data-tags="${k}"]`).closest('.fld'));
+        });
+        paintArt(); save();
+        return filled;
+      }
+      function reportParsed(filled) {
+        $('rzFound').textContent = filled.length
+          ? `We filled ${filled.length} answer${filled.length === 1 ? '' : 's'} from it: ${filled.join(', ')}. Anything your résumé doesn't mention is left empty for you. Check each one as you go.`
+          : 'We could not find answers we were sure about in it, so the next steps are empty for you to fill in.';
+        $('rzFound').hidden = false;
+      }
+      // once a person edits a field, it is theirs: drop the "From résumé" tag
+      form.addEventListener('input', (e) => { if (!e.isTrusted) return; const h = e.target.closest('.from-rz'); if (h) { h.classList.remove('from-rz'); h.querySelector('.rz-chip')?.remove(); } });
+      let parsedText = '';
+
+      /* ── location mode ── */
+      const syncLoc = () => { const custom = val('locationMode') === 'custom'; form.querySelectorAll('[data-when="custom"]').forEach((f) => { f.hidden = !custom; const inp = f.querySelector('input'); inp.required = custom && inp.name === 'primarySearchLocation'; }); };
+      form.querySelectorAll('input[name="locationMode"]').forEach((r) => r.addEventListener('change', syncLoc));
+
+      /* ── validation ── */
+      const digits = (s) => String(s).replace(/\D/g, '');
+      function problems(s) {
+        const sec = steps[s - 1], out = [];
+        sec.querySelectorAll('input[required], select[required], textarea[required]').forEach((el) => {
+          if (el.closest('[hidden]') && el.closest('[hidden]') !== sec) return;
+          if (el.type === 'checkbox') { if (!el.checked) out.push([el, 'Required to submit.']); return; }
+          if (!el.value.trim()) out.push([el, el.tagName === 'SELECT' ? 'Choose an option.' : 'This is required.']);
+        });
+        sec.querySelectorAll('[data-check]').forEach((el) => {
+          const v = (el.value || '').trim(), c = el.dataset.check;
+          if (c === 'email' && v && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) out.push([el, 'Enter a valid email.']);
+          if (c === 'phone' && v && digits(v).length !== 10) out.push([el, 'Enter all 10 digits, without the country code.']);
+          if (c === 'zip' && v && !/^\d{5}$/.test(v)) out.push([el, 'A US ZIP code is exactly 5 digits.']);
+          if ((c === 'url' || c === 'url-opt') && v && !/^https?:\/\/\S+\.\S+/.test(v)) out.push([el, 'Enter the full link, starting with https://']);
+          if (c === 'comp') { const a = +digits(val('desiredCompensation')), b = +digits(val('desiredCompensationMax')); if (a && b && b < a) out.push([$('f-cmax'), 'Maximum should be at least the minimum.']); }
+        });
+        sec.querySelectorAll('[data-min]').forEach((box) => { if ((tags[box.dataset.tags] || []).length < +box.dataset.min) out.push([box.querySelector('input'), 'Add at least one.']); });
+        if (s === 5 && !resume.name && !resume.text) out.push([$('rzNote'), 'Add your résumé in step 1 first.']);
+        return out;
+      }
+      function paint(s) {
+        const sec = steps[s - 1];
+        sec.querySelectorAll('.fld-err').forEach((e) => e.remove());
+        sec.querySelectorAll('.is-bad').forEach((e) => e.classList.remove('is-bad'));
+        sec.querySelectorAll('[aria-invalid]').forEach((e) => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+        if (!attempted) { $('obNeed').hidden = true; return []; }
+        const list = problems(s), seen = new Set();
+        list.forEach(([el, msg]) => {
+          const host = el.closest('.fld') || el.closest('.consent') || el;
+          if (seen.has(host)) return; seen.add(host);
+          host.classList.add('is-bad'); el.setAttribute('aria-invalid', 'true');
+          if (host.classList.contains('fld')) { const p = document.createElement('p'); p.className = 'fld-err'; p.id = (el.id || 'x') + '-err'; p.innerHTML = `<span class="ic">${icon('alert')}</span><span>${msg}</span>`; host.appendChild(p); el.setAttribute('aria-describedby', p.id); }
+        });
+        const n = seen.size; $('obNeed').hidden = !n; $('obNeed').querySelector('span').textContent = n === 1 ? '1 answer still needed' : `${n} answers still needed`;
+        return list;
+      }
+      const refresh = () => { if (attempted && step <= N) paint(step); };
+      ['input', 'change'].forEach((ev) => form.addEventListener(ev, () => { refresh(); paintArt(); save(); }));
+
+      /* ── review ── */
+      const SECTIONS = [
+        [2, 'Basics', 'basics', [['Legal name', () => [val('prefix'), val('firstName'), val('middleName') === 'None' ? '' : val('middleName'), val('lastName')].filter(Boolean).join(' ')], ['Email', () => val('email')], ['Phone', () => val('phone') && `${val('countryDialCode')} ${val('phone')}`], ['LinkedIn', () => val('linkedInUrl')], ['Address', () => [val('addressLine1'), val('city'), val('state'), val('postalCode')].filter(Boolean).join(', ')]]],
+        [3, 'Target roles', 'roles', [['Roles', () => (tags.targetJobTitles || []).join(', ')], ['Seniority', () => val('seniority')]]],
+        [4, 'Locations', 'location', [['Search area', () => val('locationMode') === 'custom' ? val('primarySearchLocation') : 'All over the USA'], ['Work mode', () => val('remotePreference')], ['Earliest start', () => val('earliestStartDate')], ['Salary', () => val('desiredCompensation') && `$${(+digits(val('desiredCompensation'))).toLocaleString()} - $${(+digits(val('desiredCompensationMax'))).toLocaleString()}`]]],
+        [5, 'Experience', 'experience', [['Experience', () => val('totalYearsExperience')], ['Skills', () => (tags.strongSkills || []).join(', ')], ['Résumé', () => resume.name || (resume.text ? 'Pasted text' : '')]]],
+        [6, 'Education', 'education', [['Highest', () => val('highestEducation')], ['Field', () => val('fieldOfStudy')], ['University', () => val('university')], ['Status', () => val('graduationStatus')]]],
+        [7, 'Work authorization', 'auth', [['Authorized', () => val('authorizedToWorkUs')], ['Sponsorship', () => val('sponsorshipRequired')], ['Status', () => val('visaStatus')]]],
+      ];
+      function buildReview() {
+        $('rvList').innerHTML = SECTIONS.map(([s, title, ic, rows]) => `<section class="rv"><header><h3><span class="ic">${icon(ic)}</span>${title}</h3><button type="button" class="edit" data-edit="${s}" aria-label="Edit ${title}"><span class="ic">${icon('edit')}</span>Edit</button></header><dl>${rows.map(([k, f]) => { const v = f(); return `<div><dt>${k}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : 'Missing'}</dd></div>`; }).join('')}</dl></section>`).join('');
+      }
+      $('rvList').addEventListener('click', (e) => { const b = e.target.closest('[data-edit]'); if (b) go(+b.dataset.edit, true); });
+
+      /* ── moving through the day ── */
+      const updateActions = () => { $('obActions').hidden = step > N; };
+      function render() {
+        steps.forEach((sec, i) => { sec.hidden = i !== step - 1; });
+        updateActions();
+        $('obBack').hidden = step === 1;
+        $('obGoText').textContent = step === N ? 'Submit profile' : 'Continue';
+        $('obGoIc').innerHTML = icon(step === N ? 'check' : 'right');
+        $('obKicker').textContent = `Step ${step} of ${N} · ${LABELS[step - 1]}`;
+        const [tod, ic] = TOD[step - 1];
+        if ($('obTod').textContent !== tod) { $('obTod').textContent = tod; $('obTodIc').innerHTML = icon(ic); const ch = $('obTodChip'); ch.classList.remove('is-new'); void ch.offsetWidth; ch.classList.add('is-new'); }
+        paintBoard();
+        if (step === N) buildReview();
+      }
+      function go(to, reveal) {
+        if (to === step) return;
+        step = to; attempted = !!reveal; render(); paint(step); save(); setSky(step);
+        scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        const h = steps[step - 1].querySelector('h2'); setTimeout(() => h.focus({ preventScroll: true }), 50);
+        if (reveal) { const l = paint(step); if (l.length) setTimeout(() => focusFirst(l), 400); }
+      }
+      function focusFirst(list) {
+        const el = list[0][0]; el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => el.focus && el.focus({ preventScroll: true }), 300);
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy || step > N) return;
+        const btn = $('obGo');
+        if (step === 1) {
+          busy = true;
+          if (resume.text && resume.text !== parsedText && !resume.name) { parsedText = resume.text; applyParsed(parseResume(resume.text)); }
+          if (resume.name || resume.text) await earnThen(0, btn, () => go(2)); else go(2);
+          busy = false; return;
+        }
+        attempted = true; const list = paint(step);
+        if (list.length) {
+          const g = board.querySelector(`.pz[data-i="${step - 1}"]`); g.classList.remove('is-no'); void g.getBoundingClientRect(); g.classList.add('is-no');
+          $('obAnnounce').textContent = `${list.length} field${list.length === 1 ? '' : 's'} need attention before you earn this piece.`;
+          focusFirst(list); return;
+        }
+        busy = true;
+        if (step < N) { await earnThen(step - 1, btn, () => { attempted = false; go(step + 1); }); busy = false; return; }
+        btn.disabled = true; $('obGoText').textContent = 'Sending…';
+        await earnThen(N - 1, btn, null);
+        finish();
+      });
+      $('obBack').addEventListener('click', () => { if (step > 1) go(step - 1); });
+
+      /* PROTOTYPE ONLY: fill the step with sample answers, show it completed, then Continue (earns the piece and verse) */
+      const SAMPLE = {
+        1: { resumeText: 'Priya Reddy\npriya.reddy@example.com | (512) 555-0123 | linkedin.com/in/priya-reddy\n100 Congress Ave, Austin, TX 78701\n\nEXPERIENCE\nData Analyst Intern, Acme Retail, 2025 - 2026\nBuilt weekly sales dashboards in Tableau; cut reporting time by 40%.\n\nEDUCATION\nMaster of Science in Computer Science, The University of Texas at Dallas, 2025\n\nSKILLS\nSQL, Python, Tableau, Excel, Power BI' },
+        2: { prefix: 'Ms.', firstName: 'Priya', middleName: 'None', lastName: 'Reddy', preferredName: 'Priya', fatherName: 'Ramesh Reddy', motherName: 'Lakshmi Reddy', dateOfBirth: '1999-04-02', eeoGender: 'Female', bloodGroup: 'O+',
+             email: 'priya.reddy@example.com', phone: '5125550123', linkedInUrl: 'https://www.linkedin.com/in/priya-reddy', addressLine1: '100 Congress Ave', city: 'Austin', state: 'Texas', postalCode: '78701', county: 'Travis' },
+        3: { seniority: 'Junior (1-3 yrs)', searchIntent: 'Actively applying', _tags: { targetJobTitles: ['Data Analyst', 'Business Analyst'] } },
+        4: { remotePreference: 'Hybrid', openToRelocate: 'Yes', earliestStartDate: '2027-01-15', desiredCompensation: '80000', desiredCompensationMax: '100000' },
+        5: { totalYearsExperience: '1-2 years', recentTitle: 'Data Analyst Intern', _tags: { strongSkills: ['SQL', 'Python', 'Tableau'] } },
+        6: { highestEducation: "Master's", fieldOfStudy: 'Computer Science', graduationStatus: 'Graduated', university: 'The University of Texas at Dallas' },
+        7: { authorizedToWorkUs: 'Yes', sponsorshipRequired: 'Yes, in the future', visaStatus: 'F-1 OPT', eeoVeteranStatus: 'I am not a protected veteran', eeoDisability: 'Prefer not to answer' },
+        8: { consentTermsAndPrivacy: true, consentApplyOnBehalf: true },
+      };
+      $('obPeek').addEventListener('click', async () => {
+        if (busy || step > N) return;
+        const sec = steps[step - 1], data = SAMPLE[step] || {};
+        if (step === 1 && !resume.name) $('rzPaste').hidden = false;
+        Object.entries(data).forEach(([k, v]) => {
+          if (k === '_tags') { Object.entries(v).forEach(([key, list]) => list.forEach((t) => addTag(key, t))); return; }
+          const el = sec.querySelector(`[name="${k}"]`); if (!el) return;
+          if (el.type === 'checkbox') { if (!el.checked) el.checked = v; }
+          else if (!el.value.trim()) el.value = v;
+          el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+          const host = el.closest('.fld') || el.closest('.consent');
+          if (host) { host.classList.remove('is-autofill'); void host.offsetWidth; host.classList.add('is-autofill'); }
+        });
+        await wait(reduced ? 0 : 900);   // let the filled page be seen
+        form.requestSubmit();
+      });
+
+      /* ── night falls, a new day starts, and the pieces come together ── */
+      async function finish() {
+        await wait(reduced ? 0 : 700);
+        verseCard.classList.remove('is-toast');
+        step = N + 1; localStorage.removeItem(STORE);
+        steps.forEach((s) => { s.hidden = true; }); updateActions();
+        $('obLayout').classList.add('is-done');
+        $('doneName').textContent = val('preferredName') || val('firstName') || 'friend';
+        const role = (tags.targetJobTitles || [])[0];
+        $('finalCap').textContent = role ? `Your search desk: ${role} job links matched to you, a tailored résumé, and the people cheering you on.` : 'Your search desk: matched job links, a tailored résumé, and the people cheering you on.';
+        $('obKicker').textContent = 'All 8 steps done';
+        $('obTitle').innerHTML = 'Profile built. Your job search <span class="ob-accent">starts here.</span>';
+        $('obTod').textContent = 'A new day'; $('obTodIc').innerHTML = icon('sunrise');
+        $('obCount').textContent = 8;
+        setSky('done');
+        const fb = $('finalBoard');
+        fb.innerHTML = boardMarkup() + '<rect class="pz-frame" x="0" y="0" width="800" height="400" rx="18"/>';
+        const parts = [...fb.querySelectorAll('.pz')];
+        parts.forEach((g, i) => {
+          g.classList.add('is-on');
+          if (reduced) return;
+          const a = ((i * 137 + 20) % 360) * Math.PI / 180;
+          g.style.transform = `translate(${(Math.cos(a) * 300).toFixed(0)}px, ${(Math.sin(a) * 190).toFixed(0)}px) rotate(${(i % 2 ? 1 : -1) * (16 + i * 5)}deg) scale(.8)`;
+          g.style.opacity = '0';
+        });
+        $('obDone').hidden = false;
+        scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        $('hDone').focus({ preventScroll: true });
+        $('obAnnounce').textContent = 'All eight pieces are in place. Your profile has been sent.';
+        if (reduced) { $('obFinal').classList.add('is-whole'); return; }
+        await wait(500);
+        parts.forEach((g, i) => setTimeout(() => { g.style.transform = ''; g.style.opacity = ''; }, i * 170));
+        await wait(8 * 170 + 1000);
+        $('obFinal').classList.add('is-whole');
+        confetti();
+      }
+      function confetti() {
+        const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+        const COL = ['#EC5E27', '#FFB020', '#4C8DFF', '#1F7A4D', '#A06BFF', '#FF5BA8'];
+        for (let i = 0; i < 90; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = COL[i % COL.length];
+          p.style.setProperty('--t', 2.2 + Math.random() * 1.8 + 's'); p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px'); p.style.setProperty('--r', Math.random() * 900 + 'deg'); p.style.animationDelay = Math.random() * 0.6 + 's'; box.appendChild(p); }
+        document.body.appendChild(box); setTimeout(() => box.remove(), 5000);
+      }
+
+      /* ── start ── */
+      restore(); syncLoc();
+      for (let k = 2; k <= step; k++) if (problems(k).length) { step = k; break; }
+      render(); setSky(step); paintArt();
+      if (earned.size) showVerse(Math.max(...earned), false);
+    })();
+  </script>
+</body>
+</html>
