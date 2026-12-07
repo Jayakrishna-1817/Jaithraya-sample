@@ -685,9 +685,9 @@
 
   <script>
     window.JT_AUTH = {
-      GOOGLE_URL: 'https://app.jaithraya.com/',      // your Google sign-in start URL
+      GOOGLE_URL: 'plansPage.html',                  // PROTOTYPE: real value is the Google sign-in start URL
       MAGIC_LINK_ENDPOINT: '',                        // POST { email } → sends the sign-in link. Empty: hand over to the app.
-      REDIRECT: 'https://app.jaithraya.com/',
+      REDIRECT: 'plansPage.html',                    // PROTOTYPE: real value is https://app.jaithraya.com/
     };
   </script>
 
@@ -814,6 +814,7 @@
         if (!cfg.MAGIC_LINK_ENDPOINT) {
           showAlert('Taking you to the Jaithraya app to send your sign-in link\u2026', true);
           scene()?.cheer();
+          try { sessionStorage.setItem('jaithraya.email', v); } catch (_) {}
           setTimeout(() => { window.location.href = cfg.REDIRECT || 'https://app.jaithraya.com/'; }, 1400);
           return;
         }
