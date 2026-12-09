@@ -7,19 +7,19 @@
   <meta name="description" content="Set up your Jaithraya profile in eight short steps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #111514; --ink-2: #27302D; --muted: #5E6A66; --bg: #F4F3EF; --surface: #FFFFFF; --line: #DCD7CC; --line-2: #E8E4DB;
-      --brand: #EC5E27; --brand-ui: #C0521F; --brand-ui-hover: #A9461A; --brand-text: #A9461A; --brand-soft: #FDE9DB;
+      --ink: #1A1410; --ink-2: #3A2E26; --muted: #6B5A4E; --bg: #FFF8F0; --surface: #FFFFFF; --line: #EADBCB; --line-2: #F0E3D5;
+      --brand: #F26419; --brand-ui: #C2490C; --brand-ui-hover: #A63A08; --brand-text: #A63A08; --brand-soft: #FFEBDA;
       --amber: #FFB020; --coral: #FF6A3D; --sky: #4C8DFF; --sky-fill: #E2EDF8; --sky-ink: #1E4D78;
       --danger: #B42318; --danger-bg: #FEF3F2; --success: #1F7A4D; --success-bg: #E3F3E8;
       --radius: 24px; --ease: cubic-bezier(.16, 1, .3, 1);
-      --ring: 0 0 0 4px rgba(236, 94, 39, .14);
+      --ring: 0 0 0 4px rgba(242, 100, 25, .14);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
-    body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Montserrat', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     button, input, select, textarea { font: inherit; color: inherit; }
     [hidden] { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -40,7 +40,7 @@
       transition: --s1 2.2s ease, --s2 2.2s ease, --s3 2.2s ease, --sa 2.2s ease, --sb 2.2s ease, --sx 2.6s cubic-bezier(.45, 0, .2, 1), --sy 2.6s cubic-bezier(.45, 0, .2, 1); }
     .ob-sky::after { content: ""; position: absolute; inset: 0; background:
         radial-gradient(40% 40% at 12% 92%, rgba(169, 154, 216, .12), transparent 70%),
-        radial-gradient(50% 40% at 90% 96%, rgba(236, 94, 39, .08), transparent 70%); }
+        radial-gradient(50% 40% at 90% 96%, rgba(242, 100, 25, .08), transparent 70%); }
     .ob-sun { position: absolute; left: calc(var(--sx) * 1%); top: calc(var(--sy) * 1%); width: 0; height: 0; }
     .ob-sun > span { position: absolute; left: 0; top: 0; border-radius: 50%; }
     .ob-sun-core { width: 560px; height: 560px; margin: -280px 0 0 -280px;
@@ -62,9 +62,9 @@
 
     /* ── masthead and heading ── */
     .ob-mast { position: relative; z-index: 3; display: flex; align-items: center; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px) 0; }
-    .ob-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 'Sora', sans-serif; letter-spacing: -.04em; }
+    .ob-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 'Playfair Display', sans-serif; letter-spacing: -.01em; }
     .ob-brand img { border-radius: 9px; }
-    .ob-tag { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); color: var(--muted); font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .ob-tag { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); color: var(--muted); font: 600 10.5px/1 'Montserrat', monospace; letter-spacing: .08em; text-transform: uppercase; }
     .ob-saved { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); font-size: 13px; }
     .ob-saved .ic { color: var(--success); font-size: 17px; }
     .ob-saved.is-saving .ic { animation: savePulse .6s var(--ease); }
@@ -74,17 +74,17 @@
     .ob-mast nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
     .ob-hero { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1240px; margin: 0 auto; padding: 26px clamp(16px, 4vw, 40px) 0; }
-    .ob-kicker { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--ink-2); font: 600 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
-    .ob-tod { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid rgba(17,21,20,.08); color: var(--brand-text);
-      font: 600 12px/1 'Geist', sans-serif; letter-spacing: 0; text-transform: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .ob-kicker { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--ink-2); font: 600 12px/1 'Montserrat', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .ob-tod { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid rgba(26, 20, 16,.08); color: var(--brand-text);
+      font: 600 12px/1 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .ob-tod .ic { font-size: 15px; }
     .ob-tod.is-new { animation: pop .5s var(--ease); }
-    .ob-hero h1 { margin: 0; font: 800 clamp(26px, 3.2vw, 40px)/1.08 'Sora', sans-serif; letter-spacing: -.04em; text-wrap: balance; }
-    .ob-accent { background: linear-gradient(92deg, #EC5E27 0%, #F59E45 25%, #EC5E27 50%, #F59E45 75%, #EC5E27 100%) 0 0 / 200% 100%; animation: shimmer 7s linear infinite; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .ob-hero h1 { margin: 0; font: 800 clamp(26px, 3.2vw, 40px)/1.08 'Playfair Display', sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+    .ob-accent { background: linear-gradient(92deg, #F26419 0%, #FF8A3D 25%, #F26419 50%, #FF8A3D 75%, #F26419 100%) 0 0 / 200% 100%; animation: shimmer 7s linear infinite; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     @keyframes shimmer { to { background-position: -200% 0; } }
-    .ob-count { flex: none; margin: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(17,21,20,.08); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .ob-count { flex: none; margin: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(26, 20, 16,.08); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .ob-count > .ic { font-size: 26px; color: var(--brand-ui); }
-    .ob-count b { font: 800 28px/1 'Sora', sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .ob-count b { font: 800 28px/1 'Playfair Display', sans-serif; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
     .ob-count span { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
 
     /* ── page layout: form on the left, the picture on the right ── */
@@ -95,19 +95,19 @@
     .ob-layout.is-done { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; max-width: 1000px; }
     .ob-layout.is-done .ob-side { display: none; }
 
-    .ob-pic { padding: 18px; border-radius: var(--radius); background: rgba(255,255,255,.78); border: 1px solid rgba(17,21,20,.07);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 60px -36px rgba(17,21,20,.35); }
+    .ob-pic { padding: 18px; border-radius: var(--radius); background: rgba(255,255,255,.78); border: 1px solid rgba(26, 20, 16,.07);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 60px -36px rgba(26, 20, 16,.35); }
     .ob-pic header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .ob-pic h2 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 16px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
+    .ob-pic h2 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 16px/1.2 'Playfair Display', sans-serif; letter-spacing: -.02em; }
     .ob-pic h2 .ic { color: var(--brand-ui); font-size: 18px; }
-    .ob-pic header span { padding: 4px 9px; border-radius: 99px; background: var(--brand-soft); color: #8A3A10; font: 600 11px/1 'Geist Mono', monospace; }
+    .ob-pic header span { padding: 4px 9px; border-radius: 99px; background: var(--brand-soft); color: #8C330A; font: 600 11px/1 'Montserrat', monospace; }
     .ob-pic-hint { margin: 12px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
 
     /* the puzzle (shared by the side board and the finished picture) */
     .ob-board { display: block; width: 100%; height: auto; overflow: visible; }
     .pz-ghost { opacity: .3; transition: opacity .5s ease; }
     .pz-slot { fill: rgba(255,255,255,.5); stroke: #C9BFAF; stroke-width: 2.5; stroke-dasharray: 7 7; transition: opacity .4s ease; }
-    .pz-num { font: 800 38px 'Sora', sans-serif; fill: #8E8579; text-anchor: middle; dominant-baseline: central; transition: opacity .3s ease; }
+    .pz-num { font: 800 38px 'Playfair Display', sans-serif; fill: #8E8579; text-anchor: middle; dominant-baseline: central; transition: opacity .3s ease; }
     .pz-img { opacity: 0; transition: opacity .45s ease; transform-box: fill-box; transform-origin: center; }
     .pz-edge { fill: none; stroke: rgba(255,255,255,.95); stroke-width: 2.5; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
     .pz.is-on .pz-img, .pz.is-on .pz-edge { opacity: 1; }
@@ -120,22 +120,22 @@
     @keyframes snap { 0% { transform: scale(1.14); filter: drop-shadow(0 0 0 rgba(255,176,32,0)); } 35% { filter: drop-shadow(0 0 18px rgba(255,176,32,.95)); } 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,176,32,0)); } }
     .pz.is-no { animation: nope .5s ease; transform-box: fill-box; transform-origin: center; }
     @keyframes nope { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-    .ob-fly { position: fixed; z-index: 60; pointer-events: none; filter: drop-shadow(0 18px 24px rgba(17,21,20,.35)); }
+    .ob-fly { position: fixed; z-index: 60; pointer-events: none; filter: drop-shadow(0 18px 24px rgba(26, 20, 16,.35)); }
     .ob-fly svg { display: block; overflow: visible; }
 
     /* the verse card */
     .ob-verse { position: relative; padding: 20px 20px 16px; border-radius: var(--radius); overflow: hidden;
       background: linear-gradient(160deg, #FFFDF9 0%, #FFF3E7 100%); border: 1px solid #F1DCC8; box-shadow: 0 24px 60px -40px rgba(192,82,31,.6); }
-    .ob-verse::before { content: "\201C"; position: absolute; right: 14px; top: -18px; font: 800 120px/1 'Sora', sans-serif; color: rgba(236,94,39,.1); pointer-events: none; }
+    .ob-verse::before { content: "\201C"; position: absolute; right: 14px; top: -18px; font: 800 120px/1 'Playfair Display', sans-serif; color: rgba(242, 100, 25,.1); pointer-events: none; }
     .ob-verse.is-fresh { animation: verseGlow 1.6s var(--ease); }
     @keyframes verseGlow { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,.0); } 25% { box-shadow: 0 0 0 6px rgba(255,176,32,.35); } 100% { box-shadow: 0 24px 60px -40px rgba(192,82,31,.6); } }
     .vhead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .vhead .vk { margin: 0; }
-    .vpiece { flex: none; width: 52px; height: 52px; animation: pop .6s var(--ease) both; filter: drop-shadow(0 6px 10px rgba(17,21,20,.25)); }
+    .vpiece { flex: none; width: 52px; height: 52px; animation: pop .6s var(--ease) both; filter: drop-shadow(0 6px 10px rgba(26, 20, 16,.25)); }
     .vpiece svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .vk { margin: 0 0 8px; color: var(--brand-text); font: 600 11px/1.3 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .vk { margin: 0 0 8px; color: var(--brand-text); font: 600 11px/1.3 'Montserrat', monospace; letter-spacing: .06em; text-transform: uppercase; }
     .vsa { margin: 0 0 6px; color: var(--muted); font-style: italic; font-size: 13px; line-height: 1.45; }
-    .ob-verse blockquote { margin: 0; font: 700 19px/1.38 'Sora', sans-serif; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
+    .ob-verse blockquote { margin: 0; font: 700 19px/1.38 'Playfair Display', sans-serif; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
     .ob-verse blockquote span { display: inline-block; animation: wordIn .55s var(--ease) both; animation-delay: calc(var(--k) * 40ms); }
     @keyframes wordIn { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
     .ob-verse footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #EBD3BD; color: var(--muted); font-size: 12.5px; }
@@ -148,7 +148,7 @@
 
 /* ── the form card ── */
     .ob-card { position: relative; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); padding: clamp(22px, 4vw, 44px);
-      box-shadow: 0 1px 2px rgba(17,21,20,.04), 0 30px 70px -36px rgba(17,21,20,.32); }
+      box-shadow: 0 1px 2px rgba(26, 20, 16,.04), 0 30px 70px -36px rgba(26, 20, 16,.32); }
     .ob-card::before { content: ""; position: absolute; left: 32px; right: 32px; top: -1px; height: 3px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--amber), var(--coral), var(--sky)); opacity: .85; }
     .ob-step[hidden], .ob-done[hidden] { display: none; }
     .ob-step > * { animation: rise .5s var(--ease) both; }
@@ -162,9 +162,9 @@
     .ob-eyebrow .ob-stepn { white-space: nowrap; }
     .ob-eyebrow .ob-hint { min-width: 0; }
     .ob-eyebrow .dot { flex: none;  width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
-    .ob-step h2 { margin: 0; font: 800 clamp(24px, 2.6vw, 32px)/1.12 'Sora', sans-serif; letter-spacing: -.035em; outline: none; }
+    .ob-step h2 { margin: 0; font: 800 clamp(24px, 2.6vw, 32px)/1.12 'Playfair Display', sans-serif; letter-spacing: -.01em; outline: none; }
     .ob-lead { margin: 8px 0 26px; color: var(--muted); max-width: 58ch; font-size: 15.5px; }
-    .ob-sec { display: flex; align-items: center; gap: 10px; margin: 30px 0 4px; padding-top: 26px; border-top: 1px dashed var(--line); font: 700 17px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
+    .ob-sec { display: flex; align-items: center; gap: 10px; margin: 30px 0 4px; padding-top: 26px; border-top: 1px dashed var(--line); font: 700 17px/1.2 'Playfair Display', sans-serif; letter-spacing: -.02em; }
     .ob-sec::before { content: ""; width: 14px; height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--coral)); }
     .ob-lead + .ob-sec { margin-top: 0; padding-top: 0; border-top: 0; }
     .ob-sec-p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
@@ -206,13 +206,13 @@
     .money label:focus-within { border-color: var(--brand-ui); box-shadow: var(--ring); background: #fff; }
     .money label b { color: var(--muted); }
     .money input { flex: 1; width: 0; border: 0; background: none; outline: none; padding: 12px 0; font-variant-numeric: tabular-nums; }
-    .money em { font: 600 10.5px/1 'Geist Mono', monospace; font-style: normal; color: var(--muted); letter-spacing: .06em; }
+    .money em { font: 600 10.5px/1 'Montserrat', monospace; font-style: normal; color: var(--muted); letter-spacing: .06em; }
     .money > span { color: var(--muted); font-weight: 600; font-size: 13px; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-height: 50px; padding: 7px; border-radius: 14px; border: 1.5px solid var(--line); background: #FCFBF9; cursor: text; transition: border-color .2s ease, box-shadow .2s ease; }
     .tags:focus-within { border-color: var(--brand-ui); box-shadow: var(--ring); background: #fff; }
-    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: 99px; background: var(--brand-soft); color: #8A3A10; font-size: 13.5px; font-weight: 600; animation: pop .3s var(--ease) both; }
-    .tag button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(138,58,16,.1); color: #8A3A10; cursor: pointer; font-size: 13px; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: 99px; background: var(--brand-soft); color: #8C330A; font-size: 13.5px; font-weight: 600; animation: pop .3s var(--ease) both; }
+    .tag button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(138,58,16,.1); color: #8C330A; cursor: pointer; font-size: 13px; }
     .tag button:hover { background: rgba(138,58,16,.2); }
     .tags input { flex: 1; min-width: 150px; border: 0; background: none; outline: none; padding: 6px; }
     @keyframes pop { from { opacity: 0; transform: scale(.7); } }
@@ -225,7 +225,7 @@
     .choice:hover { transform: translateY(-2px); border-color: #C9C2B5; }
     .choice input { position: absolute; opacity: 0; pointer-events: none; }
     .choice .ci { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--sky-fill); color: var(--sky-ink); font-size: 19px; }
-    .choice b { display: block; font: 700 15px/1.3 'Sora', sans-serif; letter-spacing: -.02em; }
+    .choice b { display: block; font: 700 15px/1.3 'Playfair Display', sans-serif; letter-spacing: -.02em; }
     .choice span { color: var(--muted); font-size: 13px; }
     .choice:has(input:checked) { border-color: var(--brand-ui); background: #FFF6F0; box-shadow: var(--ring); }
     .choice:has(input:checked) .ci { background: linear-gradient(140deg, var(--amber), var(--coral)); color: #fff; }
@@ -234,7 +234,7 @@
     .ob-note { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 18px; padding: 14px 16px; border-radius: 16px; background: #F3F8FF; border: 1px solid #D5E5FA; color: #284A6E; font-size: 13.5px; line-height: 1.55; }
     .ob-note .ic { flex: none; margin-top: 2px; font-size: 18px; color: var(--sky-ink); }
     .ob-eeo { margin-top: 10px; padding: 20px; border-radius: 20px; background: linear-gradient(180deg, #FAF6FD, #fff); border: 1px solid #EBE1F4; }
-    .ob-eeo h3 { margin: 0 0 4px; font: 700 16px/1.3 'Sora', sans-serif; letter-spacing: -.02em; display: flex; gap: 8px; align-items: center; }
+    .ob-eeo h3 { margin: 0 0 4px; font: 700 16px/1.3 'Playfair Display', sans-serif; letter-spacing: -.02em; display: flex; gap: 8px; align-items: center; }
     .ob-eeo > p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
 
     /* résumé */
@@ -245,7 +245,7 @@
     .drop-ic { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; color: #fff; font-size: 30px; margin-bottom: 6px;
       background: linear-gradient(140deg, var(--amber), var(--coral) 55%, var(--brand-ui)); box-shadow: 0 14px 30px -10px rgba(255,106,61,.6); animation: float 3.6s ease-in-out infinite; }
     @keyframes float { 50% { transform: translateY(-6px); } }
-    .drop h3 { margin: 0; font: 800 20px/1.2 'Sora', sans-serif; letter-spacing: -.03em; }
+    .drop h3 { margin: 0; font: 800 20px/1.2 'Playfair Display', sans-serif; letter-spacing: -.01em; }
     .drop p { margin: 0 0 12px; color: var(--muted); max-width: 42ch; }
     .drop-alt { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
     .linkbtn { padding: 6px; border: 0; background: none; color: var(--sky-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -255,17 +255,17 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .got { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: 20px; background: var(--success-bg); border: 1px solid #BFE3CB; }
     .got .gi { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--success); color: #fff; font-size: 24px; animation: pop .5s var(--ease) both; }
-    .got h3 { margin: 2px 0 4px; font: 700 18px/1.3 'Sora', sans-serif; }
+    .got h3 { margin: 2px 0 4px; font: 700 18px/1.3 'Playfair Display', sans-serif; }
     .got p { margin: 0; color: #1F5A38; }
 
     /* review */
     .rv { margin-bottom: 14px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line-2); background: var(--surface); transition: border-color .2s ease, box-shadow .2s ease; }
-    .rv:hover { border-color: var(--line); box-shadow: 0 14px 30px -22px rgba(17,21,20,.4); }
+    .rv:hover { border-color: var(--line); box-shadow: 0 14px 30px -22px rgba(26, 20, 16,.4); }
     .rv header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line-2); }
-    .rv h3 { margin: 0; display: flex; align-items: center; gap: 9px; font: 700 16px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
+    .rv h3 { margin: 0; display: flex; align-items: center; gap: 9px; font: 700 16px/1.2 'Playfair Display', sans-serif; letter-spacing: -.02em; }
     .rv h3 .ic { color: var(--brand-ui); font-size: 18px; }
     .rv dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; margin: 0; }
-    .rv dt { color: var(--muted); font: 600 10.5px/1.3 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .rv dt { color: var(--muted); font: 600 10.5px/1.3 'Montserrat', monospace; letter-spacing: .06em; text-transform: uppercase; }
     .rv dd { margin: 2px 0 0; font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
     .rv dd.empty { color: var(--danger); font-weight: 600; }
     .edit { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .2s ease, background .2s ease, color .2s ease; }
@@ -281,7 +281,7 @@
     /* ── the finished picture ── */
     .ob-done { text-align: center; padding: 6px 0 10px; }
     .ob-done .ob-eyebrow { justify-content: center; }
-    .ob-done h2 { margin: 0; font: 800 clamp(26px, 3.2vw, 38px)/1.1 'Sora', sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+    .ob-done h2 { margin: 0; font: 800 clamp(26px, 3.2vw, 38px)/1.1 'Playfair Display', sans-serif; letter-spacing: -.01em; text-wrap: balance; }
     .ob-done-lead { max-width: 56ch; margin: 10px auto 0; color: var(--muted); }
     .ob-final { position: relative; margin: 26px auto 0; max-width: 840px; }
     .ob-final svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -291,15 +291,15 @@
     .ob-final.is-whole .pz-edge { opacity: 0; }
     .ob-final.is-whole .pz-frame { opacity: 1; }
     .ob-final.is-whole svg { animation: wholeGlow 2.4s var(--ease) both; }
-    @keyframes wholeGlow { 0% { filter: drop-shadow(0 0 0 rgba(255,160,60,0)); } 30% { filter: drop-shadow(0 0 34px rgba(255,160,60,.75)); } 100% { filter: drop-shadow(0 30px 40px rgba(17,21,20,.22)); } }
+    @keyframes wholeGlow { 0% { filter: drop-shadow(0 0 0 rgba(255,160,60,0)); } 30% { filter: drop-shadow(0 0 34px rgba(255,160,60,.75)); } 100% { filter: drop-shadow(0 30px 40px rgba(26, 20, 16,.22)); } }
     .ob-final figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; opacity: 0; transition: opacity .8s ease .4s; }
     .ob-final.is-whole figcaption { opacity: 1; }
     .ob-final-verse { max-width: 640px; margin: 28px auto 0; padding: 22px 24px; border-radius: 20px; background: linear-gradient(160deg, #FFFDF9, #FFF1E2); border: 1px solid #F1DCC8; text-align: left; }
-    .ob-final-verse blockquote { margin: 0; font: 700 20px/1.4 'Sora', sans-serif; letter-spacing: -.02em; }
-    .ob-final-verse cite { display: block; margin-top: 10px; color: var(--brand-text); font: 600 11.5px/1.4 'Geist Mono', monospace; font-style: normal; letter-spacing: .05em; text-transform: uppercase; }
+    .ob-final-verse blockquote { margin: 0; font: 700 20px/1.4 'Playfair Display', sans-serif; letter-spacing: -.02em; }
+    .ob-final-verse cite { display: block; margin-top: 10px; color: var(--brand-text); font: 600 11.5px/1.4 'Montserrat', monospace; font-style: normal; letter-spacing: .05em; text-transform: uppercase; }
     .ob-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 26px 0 8px; padding: 0; text-align: left; }
     .ob-next li { list-style: none; padding: 16px; border-radius: 18px; border: 1px solid var(--line-2); background: #FCFBF9; font-size: 13.5px; color: var(--muted); }
-    .ob-next b { display: block; margin-bottom: 4px; color: var(--ink); font: 700 14.5px/1.3 'Sora', sans-serif; }
+    .ob-next b { display: block; margin-bottom: 4px; color: var(--ink); font: 700 14.5px/1.3 'Playfair Display', sans-serif; }
     .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
     .confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall var(--t) cubic-bezier(.3,.6,.6,1) forwards; }
     @keyframes fall { to { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--r)); opacity: .9; } }
@@ -335,7 +335,7 @@
 
     /* PROTOTYPE ONLY: the skip-ahead button */
     .btn-peek { margin-left: auto; border-style: dashed; border-color: #B9B2A6; background: rgba(255,255,255,.6); color: var(--ink-2); font-weight: 600; }
-    .btn-peek em { padding: 3px 7px; border-radius: 99px; background: #ECE7F7; color: #4B3A78; font: 600 10px/1 'Geist Mono', monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
+    .btn-peek em { padding: 3px 7px; border-radius: 99px; background: #ECE7F7; color: #4B3A78; font: 600 10px/1 'Montserrat', monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
     .btn-peek + .btn-go { margin-left: 0; }
     .is-autofill input.ctl, .is-autofill select.ctl, .is-autofill textarea.ctl, .is-autofill .ctl input, .is-autofill .ctl select, .consent.is-autofill { animation: autofill 1.4s ease; }
     @keyframes autofill { 0%, 40% { background-color: #ECE7F7; border-color: #9B86D0; } }
@@ -347,7 +347,7 @@
       .ob-pic { padding: 14px; }
       /* the verse becomes a card that slides up when a piece is earned */
       .ob-verse { position: fixed; left: 12px; right: 12px; bottom: 96px; z-index: 30; max-width: 520px; margin: 0 auto; transform: translateY(calc(100% + 120px)); visibility: hidden;
-        transition: transform .55s var(--ease), visibility 0s linear .55s; box-shadow: 0 30px 60px -20px rgba(17,21,20,.45); }
+        transition: transform .55s var(--ease), visibility 0s linear .55s; box-shadow: 0 30px 60px -20px rgba(26, 20, 16,.45); }
       .ob-verse.is-toast { transform: none; visibility: visible; transition: transform .55s var(--ease), visibility 0s; }
       .ob-verse-x { display: grid; }
       .ob-verse .vk { padding-right: 40px; }
@@ -378,6 +378,31 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .ob-sun-motes { display: none; }
     }
+  </style>
+
+  <style id="warm-editorial-theme">
+    /* Warm editorial theme: cream paper, espresso ink, blaze orange.
+       Playfair Display Black for headlines, Montserrat for everything else. */
+    :root {
+      --blaze-orange: #F26419; --cream-white: #FFF8F0; --espresso-black: #1A1410;
+      --deep-orange: #D9520F; --light-orange: #FF8A3D; --soft-white: #FFF3E6; --pure-white: #FFFFFF;
+      --text-body: #3A2E26; --text-muted: #6B5A4E;
+      --nav-divider: rgba(26, 20, 16, 0.18); --shadow: rgba(140, 50, 10, 0.18);
+      --warm-glow: radial-gradient(circle at 72% 55%, rgba(242, 100, 25, 0.28) 0%, rgba(242, 100, 25, 0.10) 32%, #FFF8F0 62%);
+    }
+    html, body { font-family: 'Montserrat', system-ui, sans-serif; letter-spacing: 0; }
+    /* Playfair defaults to old-style figures; use full-height numbers everywhere (shorthand `font:` rules reset this, hence !important) */
+    * { font-variant-numeric: lining-nums !important; }
+    ::selection { background: #FFD9BD; color: var(--espresso-black); }
+    h1, h2, h3, .font-display { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; letter-spacing: -0.01em; }
+    button, input, select, textarea, label, .btn, [class*="btn"], [class*="button"], [class*="submit"], [class*="cta"], [class*="pill"], [class*="chip"], [class*="badge"], nav a {
+      font-family: 'Montserrat', system-ui, sans-serif; }
+    /* the old texture: topographic ribbons, iridescent paint trail and pastel blobs are retired */
+    #lusionRibbonCanvas, #paintCursor, #cursorTrail, .lp-aura { display: none !important; }
+
+    .ob-accent { background: none !important; -webkit-text-fill-color: currentColor; color: var(--blaze-orange); font-style: italic; animation: none !important; }
+    .btn-go { background: var(--espresso-black); border-color: var(--espresso-black); color: var(--cream-white); box-shadow: 0 12px 26px -12px var(--shadow); }
+    .btn-go:hover { background: #2C221B; border-color: #2C221B; }
   </style>
 </head>
 <body>
@@ -638,48 +663,48 @@
         <g fill="#FFFFFF"><rect x="0" y="0" width="800" height="10"/><rect x="262" y="0" width="12" height="292"/><rect x="530" y="0" width="12" height="292"/><rect x="0" y="284" width="800" height="16"/></g>
         <rect x="0" y="298" width="800" height="4" fill="#E2D5C4"/>
         <g transform="translate(34 40) rotate(-5)"><rect width="108" height="96" rx="4" fill="#FFE27A"/><rect width="108" height="14" fill="#FFD54A"/>
-          <text x="12" y="56" font-family="Sora, sans-serif" font-weight="800" font-size="19" fill="#5B4A12">Profile</text><text x="12" y="80" font-family="Sora, sans-serif" font-weight="800" font-size="19" fill="#5B4A12">ready</text>
+          <text x="12" y="56" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="19" fill="#5B4A12">Profile</text><text x="12" y="80" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="19" fill="#5B4A12">ready</text>
           <path d="M72 66l8 8 16-18" stroke="#1F7A4D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <g transform="translate(668 30) rotate(4)"><rect width="106" height="110" rx="10" fill="#FFFFFF"/><path d="M0 10a10 10 0 0 1 10-10h86a10 10 0 0 1 10 10v16H0z" fill="#EC5E27"/>
-          <text x="53" y="18" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="10.5" fill="#FFFFFF" letter-spacing="1.2">THIS WEEK</text>
-          <rect x="12" y="38" width="13" height="13" rx="3" fill="#2FA463"/><path d="M15 44.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="32" y="49" font-family="Geist, sans-serif" font-weight="700" font-size="11.5" fill="#111514">Apply</text>
-          <rect x="12" y="60" width="13" height="13" rx="3" fill="#2FA463"/><path d="M15 66.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="32" y="71" font-family="Geist, sans-serif" font-weight="700" font-size="11.5" fill="#111514">Prep</text>
-          <rect x="12" y="82" width="13" height="13" rx="3" fill="none" stroke="#C9BFAF" stroke-width="2"/><text x="32" y="93" font-family="Geist, sans-serif" font-weight="700" font-size="11.5" fill="#111514">Interviews</text></g>
+        <g transform="translate(668 30) rotate(4)"><rect width="106" height="110" rx="10" fill="#FFFFFF"/><path d="M0 10a10 10 0 0 1 10-10h86a10 10 0 0 1 10 10v16H0z" fill="#F26419"/>
+          <text x="53" y="18" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10.5" fill="#FFFFFF" letter-spacing="1.2">THIS WEEK</text>
+          <rect x="12" y="38" width="13" height="13" rx="3" fill="#2FA463"/><path d="M15 44.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="32" y="49" font-family="Montserrat, sans-serif" font-weight="700" font-size="11.5" fill="#1A1410">Apply</text>
+          <rect x="12" y="60" width="13" height="13" rx="3" fill="#2FA463"/><path d="M15 66.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="32" y="71" font-family="Montserrat, sans-serif" font-weight="700" font-size="11.5" fill="#1A1410">Prep</text>
+          <rect x="12" y="82" width="13" height="13" rx="3" fill="none" stroke="#C9BFAF" stroke-width="2"/><text x="32" y="93" font-family="Montserrat, sans-serif" font-weight="700" font-size="11.5" fill="#1A1410">Interviews</text></g>
         <g transform="translate(290 244)"><rect width="214" height="32" rx="16" fill="#FFFFFF" fill-opacity=".9"/>
-          <path d="M22 9a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7z" fill="#EC5E27"/><circle cx="22" cy="16" r="2.6" fill="#FFFFFF"/>
-          <text id="aCity" x="38" y="21.5" font-family="Geist, sans-serif" font-weight="700" font-size="15" fill="#27302D">Your city</text></g>
+          <path d="M22 9a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7z" fill="#F26419"/><circle cx="22" cy="16" r="2.6" fill="#FFFFFF"/>
+          <text id="aCity" x="38" y="21.5" font-family="Montserrat, sans-serif" font-weight="700" font-size="15" fill="#3A2E26">Your city</text></g>
         <rect x="0" y="300" width="800" height="100" fill="url(#aDesk)"/><rect x="0" y="300" width="800" height="7" fill="#F4DFC3"/>
         <g transform="translate(36 192) rotate(-4)"><rect width="88" height="160" rx="14" fill="#1F2629"/><rect x="6" y="8" width="76" height="144" rx="9" fill="#FCEFE5"/>
           <rect x="11" y="40" width="66" height="66" rx="9" fill="#FFFFFF"/>
-          <path d="M24 56c-3-4-9-2-9 2 0 4 9 9 9 9s9-5 9-9c0-4-6-6-9-2z" fill="#EC5E27"/>
-          <text x="37" y="64" font-family="Geist, sans-serif" font-weight="700" font-size="11" fill="#111514">Amma</text>
-          <text x="17" y="86" font-family="Geist, sans-serif" font-weight="600" font-size="9.5" fill="#27302D">All the best,</text>
-          <text x="17" y="98" font-family="Geist, sans-serif" font-weight="600" font-size="9.5" fill="#27302D">kanna!</text>
+          <path d="M24 56c-3-4-9-2-9 2 0 4 9 9 9 9s9-5 9-9c0-4-6-6-9-2z" fill="#F26419"/>
+          <text x="37" y="64" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" fill="#1A1410">Amma</text>
+          <text x="17" y="86" font-family="Montserrat, sans-serif" font-weight="600" font-size="9.5" fill="#3A2E26">All the best,</text>
+          <text x="17" y="98" font-family="Montserrat, sans-serif" font-weight="600" font-size="9.5" fill="#3A2E26">kanna!</text>
           <rect x="30" y="134" width="28" height="4" rx="2" fill="#D8CEC2"/></g>
         <rect x="168" y="138" width="264" height="162" rx="12" fill="#2A3135"/><rect x="178" y="148" width="244" height="142" rx="5" fill="#FFFDF9"/>
         <rect x="178" y="148" width="244" height="18" fill="#F3ECE2"/><circle cx="190" cy="157" r="3" fill="#FF6A3D"/><circle cx="200" cy="157" r="3" fill="#FFB020"/><circle cx="210" cy="157" r="3" fill="#2FA463"/>
-        <text x="192" y="184" font-family="Geist, sans-serif" font-weight="600" font-size="12" fill="#5E6A66">Good morning,</text>
-        <text id="aHello" x="192" y="206" font-family="Sora, sans-serif" font-weight="800" font-size="20" fill="#C0521F">there</text>
-        <text x="192" y="222" font-family="Geist, sans-serif" font-weight="700" font-size="8.5" fill="#5E6A66" letter-spacing=".8">JOBS MATCHED FOR YOU</text>
+        <text x="192" y="184" font-family="Montserrat, sans-serif" font-weight="600" font-size="12" fill="#6B5A4E">Good morning,</text>
+        <text id="aHello" x="192" y="206" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="20" fill="#C2490C">there</text>
+        <text x="192" y="222" font-family="Montserrat, sans-serif" font-weight="700" font-size="8.5" fill="#6B5A4E" letter-spacing=".8">JOBS MATCHED FOR YOU</text>
         <rect x="188" y="228" width="224" height="26" rx="6" fill="#F6F1EA"/><rect x="194" y="233" width="16" height="16" rx="4" fill="#4C8DFF"/>
-        <text id="aJob1" x="216" y="240" font-family="Geist, sans-serif" font-weight="700" font-size="9.5" fill="#111514">Your target role</text><text id="aJob1c" x="216" y="250" font-family="Geist, sans-serif" font-weight="500" font-size="8" fill="#5E6A66">Your city</text>
-        <rect x="372" y="234" width="34" height="14" rx="7" fill="#C0521F"/><text x="389" y="244" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">Apply</text>
+        <text id="aJob1" x="216" y="240" font-family="Montserrat, sans-serif" font-weight="700" font-size="9.5" fill="#1A1410">Your target role</text><text id="aJob1c" x="216" y="250" font-family="Montserrat, sans-serif" font-weight="500" font-size="8" fill="#6B5A4E">Your city</text>
+        <rect x="372" y="234" width="34" height="14" rx="7" fill="#C2490C"/><text x="389" y="244" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">Apply</text>
         <rect x="188" y="258" width="224" height="26" rx="6" fill="#F6F1EA"/><rect x="194" y="263" width="16" height="16" rx="4" fill="#2FA463"/>
-        <text id="aJob2" x="216" y="270" font-family="Geist, sans-serif" font-weight="700" font-size="9.5" fill="#111514">Your target role</text><text id="aJob2c" x="216" y="280" font-family="Geist, sans-serif" font-weight="500" font-size="8" fill="#5E6A66">Remote · Hybrid</text>
-        <rect x="372" y="264" width="34" height="14" rx="7" fill="#C0521F"/><text x="389" y="274" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">Apply</text>
+        <text id="aJob2" x="216" y="270" font-family="Montserrat, sans-serif" font-weight="700" font-size="9.5" fill="#1A1410">Your target role</text><text id="aJob2c" x="216" y="280" font-family="Montserrat, sans-serif" font-weight="500" font-size="8" fill="#6B5A4E">Remote · Hybrid</text>
+        <rect x="372" y="264" width="34" height="14" rx="7" fill="#C2490C"/><text x="389" y="274" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">Apply</text>
         <path d="M150 300h300l14 14H136z" fill="#D5D9DE"/><rect x="136" y="314" width="328" height="6" rx="3" fill="#B9BFC6"/><rect x="272" y="300" width="56" height="5" rx="2.5" fill="#BCC2C9"/>
         <g transform="translate(500 312) rotate(-5)">
           <rect width="152" height="86" rx="6" fill="#FFFFFF" stroke="#E3DCD0" stroke-width="2"/>
-          <text id="aResName" x="12" y="21" font-family="Sora, sans-serif" font-weight="800" font-size="11" fill="#111514">YOUR NAME</text>
-          <text id="aResRole" x="12" y="34" font-family="Geist, sans-serif" font-weight="700" font-size="9" fill="#C0521F">Your target role</text>
-          <rect x="104" y="9" width="40" height="15" rx="7.5" fill="#E3F3E8"/><text x="124" y="19.5" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="7.5" fill="#1F6B3A">Tailored</text>
+          <text id="aResName" x="12" y="21" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="11" fill="#1A1410">YOUR NAME</text>
+          <text id="aResRole" x="12" y="34" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" fill="#C2490C">Your target role</text>
+          <rect x="104" y="9" width="40" height="15" rx="7.5" fill="#E3F3E8"/><text x="124" y="19.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="7.5" fill="#1F6B3A">Tailored</text>
           <g fill="#E8E1D6"><rect x="12" y="44" width="128" height="4" rx="2"/><rect x="12" y="53" width="110" height="4" rx="2"/><rect x="12" y="62" width="120" height="4" rx="2"/><rect x="12" y="71" width="86" height="4" rx="2"/></g></g>
         <g transform="translate(676 316)"><path d="M46 14h8a12 12 0 0 1 0 24h-8" stroke="#FFFFFF" stroke-width="7" fill="none"/>
-          <rect width="50" height="58" rx="9" fill="#FFFFFF" stroke="#E3DCD0" stroke-width="2"/><rect x="0" y="20" width="50" height="16" fill="#EC5E27"/>
-          <text x="25" y="32" text-anchor="middle" font-family="Geist, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF">CHAI</text>
+          <rect width="50" height="58" rx="9" fill="#FFFFFF" stroke="#E3DCD0" stroke-width="2"/><rect x="0" y="20" width="50" height="16" fill="#F26419"/>
+          <text x="25" y="32" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF">CHAI</text>
           <g stroke="#FFFFFF" stroke-opacity=".9" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M16-6c-6-8 6-12 0-22"/><path d="M32-6c-6-8 6-12 0-22"/></g></g>
         <g transform="translate(756 304)"><g fill="#2FA463"><ellipse cx="-10" cy="-34" rx="9" ry="30" transform="rotate(-24 -10 -34)"/><ellipse cx="10" cy="-36" rx="9" ry="30" transform="rotate(22 10 -36)"/></g>
-          <ellipse cx="0" cy="-46" rx="8" ry="34" fill="#1F7A4D"/><path d="M-22 0h44l-6 52h-32z" fill="#C0521F"/><rect x="-24" y="-4" width="48" height="10" rx="3" fill="#A9461A"/></g>
+          <ellipse cx="0" cy="-46" rx="8" ry="34" fill="#1F7A4D"/><path d="M-22 0h44l-6 52h-32z" fill="#C2490C"/><rect x="-24" y="-4" width="48" height="10" rx="3" fill="#A63A08"/></g>
       </g>
     </defs>
   </svg>
@@ -1200,7 +1225,7 @@
       }
       function confetti() {
         const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
-        const COL = ['#EC5E27', '#FFB020', '#4C8DFF', '#1F7A4D', '#A06BFF', '#FF5BA8'];
+        const COL = ['#F26419', '#FFB020', '#4C8DFF', '#1F7A4D', '#A06BFF', '#FF5BA8'];
         for (let i = 0; i < 90; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = COL[i % COL.length];
           p.style.setProperty('--t', 2.2 + Math.random() * 1.8 + 's'); p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px'); p.style.setProperty('--r', Math.random() * 900 + 'deg'); p.style.animationDelay = Math.random() * 0.6 + 's'; box.appendChild(p); }
         document.body.appendChild(box); setTimeout(() => box.remove(), 5000);

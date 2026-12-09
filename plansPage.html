@@ -7,18 +7,18 @@
   <meta name="description" content="Pick a Jaithraya plan, then build your profile and start getting visa-friendly job matches.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #111514; --ink-2: #27302D; --muted: #5E6A66; --bg: #F4F3EF; --surface: #FFFFFF; --line: #DCD7CC; --line-2: #E8E4DB;
-      --brand: #EC5E27; --brand-ui: #C0521F; --brand-ui-hover: #A9461A; --brand-text: #A9461A; --brand-soft: #FDE9DB;
+      --ink: #1A1410; --ink-2: #3A2E26; --muted: #6B5A4E; --bg: #FFF8F0; --surface: #FFFFFF; --line: #EADBCB; --line-2: #F0E3D5;
+      --brand: #F26419; --brand-ui: #C2490C; --brand-ui-hover: #A63A08; --brand-text: #A63A08; --brand-soft: #FFEBDA;
       --amber: #FFB020; --coral: #FF6A3D; --sky: #4C8DFF; --sky-fill: #E2EDF8; --sky-ink: #1E4D78;
       --success: #1F7A4D; --success-bg: #E3F3E8;
       --radius: 24px; --ease: cubic-bezier(.16, 1, .3, 1);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
-    body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Montserrat', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     button, input { font: inherit; color: inherit; }
     [hidden] { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -60,9 +60,9 @@
 
     /* ── masthead ── */
     .pl-mast { position: relative; z-index: 3; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; max-width: 1180px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px) 0; }
-    .pl-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 'Sora', sans-serif; letter-spacing: -.04em; }
+    .pl-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 'Playfair Display', sans-serif; letter-spacing: -.01em; }
     .pl-brand img { border-radius: 9px; }
-    .pl-tag { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); color: var(--muted); font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .pl-tag { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); color: var(--muted); font: 600 10.5px/1 'Montserrat', monospace; letter-spacing: .08em; text-transform: uppercase; }
     .pl-who { margin: 0 0 0 auto; display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--ink-2); min-width: 0; }
     .pl-who b { font-weight: 600; overflow-wrap: anywhere; }
     .pl-who a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; color: var(--sky-ink); font-weight: 600; text-decoration: none; background: rgba(255,255,255,.6); border: 1px solid var(--line-2); }
@@ -72,14 +72,14 @@
     .pl-wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 150px; }
     .pl-hero { padding: clamp(28px, 6vh, 56px) 0 22px; text-align: center; }
     .pl-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px 6px 8px; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9);
-      color: var(--brand-text); font: 600 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(6px); }
+      color: var(--brand-text); font: 600 12px/1 'Montserrat', monospace; letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(6px); }
     .pl-kicker .ic { font-size: 16px; }
-    .pl-hero h1 { margin: 4px auto 0; max-width: 15ch; font: 800 clamp(32px, 5.4vw, 56px)/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
+    .pl-hero h1 { margin: 4px auto 0; max-width: 15ch; font: 800 clamp(32px, 5.4vw, 56px)/1.05 'Playfair Display', sans-serif; letter-spacing: -.01em; }
     .pl-accent { background: linear-gradient(90deg, var(--brand-ui), var(--coral) 55%, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .pl-hero > p { max-width: 54ch; margin: 14px auto 0; color: var(--ink-2); font-size: 17px; }
     .pl-steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
     .pl-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 999px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); font-size: 13.5px; color: var(--muted); }
-    .pl-steps li b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--line-2); color: var(--ink-2); font: 700 12px/1 'Geist Mono', monospace; }
+    .pl-steps li b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--line-2); color: var(--ink-2); font: 700 12px/1 'Montserrat', monospace; }
     .pl-steps li[aria-current] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 6px 18px -10px rgba(192, 82, 31, .5); }
     .pl-steps li[aria-current] b { background: var(--brand-ui); color: #fff; }
 
@@ -91,13 +91,13 @@
     .pl-trial { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px 24px; margin: 18px 0 30px; padding: 20px 24px; border-radius: var(--radius); overflow: hidden; }
     .pl-trial::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 3px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--amber), var(--coral), var(--sky), var(--amber)) 0 0 / 200% 100%; animation: flow 4s linear infinite; }
     .pl-trial-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(160deg, #FFF3E1, var(--brand-soft)); color: var(--brand-ui); font-size: 26px; }
-    .pl-trial h2 { margin: 0; font: 700 19px/1.25 'Sora', sans-serif; letter-spacing: -.02em; }
+    .pl-trial h2 { margin: 0; font: 700 19px/1.25 'Playfair Display', sans-serif; letter-spacing: -.02em; }
     .pl-trial h2 span { color: var(--brand-text); }
     .pl-trial ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
     .pl-trial li { display: inline-flex; align-items: center; gap: 6px; }
     .pl-trial li .ic { color: var(--success); }
     .btn { translate: var(--mx, 0px) var(--my, 0px); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; white-space: nowrap;
-      font: 700 15.5px/1 'Sora', sans-serif; letter-spacing: -.01em; transition: transform .25s var(--ease), translate .35s var(--ease), background .2s, box-shadow .25s; overflow: hidden; isolation: isolate; }
+      font: 700 15.5px/1 'Playfair Display', sans-serif; letter-spacing: -.01em; transition: transform .25s var(--ease), translate .35s var(--ease), background .2s, box-shadow .25s; overflow: hidden; isolation: isolate; }
     .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.28) 50%, transparent 80%); transform: translateX(-120%); transition: transform .7s ease; }
     .btn:hover::before { transform: translateX(120%); }
     .btn:hover { transform: translateY(-1px); }
@@ -110,7 +110,7 @@
 
     /* ── billing switch ── */
     .pl-pick-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin: 0 0 16px; }
-    .pl-pick-head h2 { margin: 0; font: 800 24px/1.2 'Sora', sans-serif; letter-spacing: -.025em; }
+    .pl-pick-head h2 { margin: 0; font: 800 24px/1.2 'Playfair Display', sans-serif; letter-spacing: -.01em; }
     .pl-pick-head p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
     fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
     .pl-bill { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 999px; }
@@ -136,15 +136,15 @@
     .pl-card-name { flex: 1; min-width: 0; padding-top: 2px; }
     .pl-card-ic { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--sky-fill); color: var(--sky-ink); font-size: 24px; transition: background .3s, color .3s, transform .5s var(--ease); }
     .pl-card:has(input:checked) .pl-card-ic { background: var(--brand-ui); color: #fff; transform: rotate(-8deg) scale(1.05); }
-    .pl-card h3 { margin: 0; font: 800 21px/1.1 'Sora', sans-serif; letter-spacing: -.025em; }
+    .pl-card h3 { margin: 0; font: 800 21px/1.1 'Playfair Display', sans-serif; letter-spacing: -.01em; }
     .pl-mean { display: block; min-height: 2.7em; line-height: 1.35; margin: 4px 0 0; color: var(--muted); font-size: 13px; font-style: italic; }
     .pl-radio { margin: 12px 0 0 auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; transition: border-color .3s, background .3s; flex: none; }
     .pl-radio .ic { font-size: 14px; color: #fff; transform: scale(0); transition: transform .35s var(--ease); }
     .pl-card:has(input:checked) .pl-radio { border-color: var(--brand-ui); background: var(--brand-ui); }
     .pl-card:has(input:checked) .pl-radio .ic { transform: scale(1); }
-    .pl-badge { overflow: hidden; z-index: 2; position: absolute; top: -12px; left: 22px; padding: 5px 10px; border-radius: 999px; background: linear-gradient(90deg, var(--brand-ui), var(--coral)); color: #fff; font: 700 10.5px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 16px -8px rgba(192, 82, 31, .9); }
+    .pl-badge { overflow: hidden; z-index: 2; position: absolute; top: -12px; left: 22px; padding: 5px 10px; border-radius: 999px; background: linear-gradient(90deg, var(--brand-ui), var(--coral)); color: #fff; font: 700 10.5px/1 'Montserrat', monospace; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 16px -8px rgba(192, 82, 31, .9); }
     .pl-price { display: flex; align-items: baseline; gap: 4px; margin: 22px 0 2px; }
-    .pl-price b { font: 800 40px/1 'Sora', sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .pl-price b { font: 800 40px/1 'Playfair Display', sans-serif; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
     .pl-price span { color: var(--muted); font-weight: 600; }
     .pl-card:has(input:checked) .pl-price b { color: var(--brand-text); }
     .pl-billed { margin: 0; min-height: 1.5em; color: var(--muted); font-size: 13px; }
@@ -166,10 +166,10 @@
     .pl-sum { min-width: 0; flex: 1; }
     .pl-sum p { margin: 0; }
     .pl-sum-main { font-weight: 600; overflow-wrap: anywhere; }
-    .pl-sum-main b { font-family: 'Sora', sans-serif; }
+    .pl-sum-main b { font-family: 'Playfair Display', sans-serif; }
     .pl-sum-sub { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12.5px; }
     .pl-sum-sub .ic { color: var(--success); }
-    .pl-proto { padding: 3px 7px; border-radius: 6px; background: #EFE9FB; color: #4A3A82; font: 600 10px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .pl-proto { padding: 3px 7px; border-radius: 6px; background: #EFE9FB; color: #4A3A82; font: 600 10px/1 'Montserrat', monospace; letter-spacing: .06em; text-transform: uppercase; }
     .pl-bar .btn { flex: none; }
     .tick { display: inline-block; animation: tick .45s var(--ease); }
     @keyframes tick { from { opacity: 0; transform: translateY(8px); } }
@@ -265,7 +265,7 @@
     @keyframes squish { 45% { scale: 1.18 .82; } }
     .pl-bar { animation: barIn 1s var(--ease) 1.3s backwards; }
     #payBtn { animation: glow 2.8s ease-in-out 2.4s infinite; }
-    @keyframes glow { 50% { box-shadow: 0 14px 28px -14px rgba(192, 82, 31, .8), 0 0 0 9px rgba(236, 94, 39, .14); } }
+    @keyframes glow { 50% { box-shadow: 0 14px 28px -14px rgba(192, 82, 31, .8), 0 0 0 9px rgba(242, 100, 25, .14); } }
     #payBtn .ic svg { animation: nudge 2.8s ease-in-out 2.4s infinite; }
     @keyframes nudge { 45%, 55% { transform: translateX(4px); } }
 
@@ -282,7 +282,7 @@
     .pl-dawn .sunup { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #FFF7DE, #FFD796 42%, #FF8A4C 100%); box-shadow: 0 0 0 14px rgba(255, 215, 150, .25), 0 0 90px 30px rgba(255, 138, 76, .35);
       animation: sunUp 1.2s var(--ease) .45s backwards; }
     @keyframes sunUp { from { opacity: 0; transform: translateY(60px) scale(.6); } }
-    .pl-dawn p { margin: 0; font: 800 clamp(26px, 4.4vw, 44px)/1.1 'Sora', sans-serif; letter-spacing: -.035em; color: var(--ink); animation: fadeUp .8s var(--ease) .7s backwards; }
+    .pl-dawn p { margin: 0; font: 800 clamp(26px, 4.4vw, 44px)/1.1 'Playfair Display', sans-serif; letter-spacing: -.01em; color: var(--ink); animation: fadeUp .8s var(--ease) .7s backwards; }
     .pl-dawn small { color: var(--ink-2); font-size: 16px; animation: fadeUp .8s var(--ease) .85s backwards; }
 
     @media (max-width: 899px) {
@@ -311,6 +311,36 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
+
+  <style id="warm-editorial-theme">
+    /* Warm editorial theme: cream paper, espresso ink, blaze orange.
+       Playfair Display Black for headlines, Montserrat for everything else. */
+    :root {
+      --blaze-orange: #F26419; --cream-white: #FFF8F0; --espresso-black: #1A1410;
+      --deep-orange: #D9520F; --light-orange: #FF8A3D; --soft-white: #FFF3E6; --pure-white: #FFFFFF;
+      --text-body: #3A2E26; --text-muted: #6B5A4E;
+      --nav-divider: rgba(26, 20, 16, 0.18); --shadow: rgba(140, 50, 10, 0.18);
+      --warm-glow: radial-gradient(circle at 72% 55%, rgba(242, 100, 25, 0.28) 0%, rgba(242, 100, 25, 0.10) 32%, #FFF8F0 62%);
+    }
+    html, body { font-family: 'Montserrat', system-ui, sans-serif; letter-spacing: 0; }
+    /* Playfair defaults to old-style figures; use full-height numbers everywhere (shorthand `font:` rules reset this, hence !important) */
+    * { font-variant-numeric: lining-nums !important; }
+    ::selection { background: #FFD9BD; color: var(--espresso-black); }
+    h1, h2, h3, .font-display { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; letter-spacing: -0.01em; }
+    button, input, select, textarea, label, .btn, [class*="btn"], [class*="button"], [class*="submit"], [class*="cta"], [class*="pill"], [class*="chip"], [class*="badge"], nav a {
+      font-family: 'Montserrat', system-ui, sans-serif; }
+    /* the old texture: topographic ribbons, iridescent paint trail and pastel blobs are retired */
+    #lusionRibbonCanvas, #paintCursor, #cursorTrail, .lp-aura { display: none !important; }
+
+    .g { background: none !important; -webkit-text-fill-color: currentColor; color: var(--blaze-orange); font-style: italic; }
+    .pl-hero h1, .pl-card h3, .pl-trial h2, .pl-pick-head h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; letter-spacing: -0.01em; }
+    .pl-trial h2 { letter-spacing: 0; word-spacing: .04em; }
+    .pl-price b { font-variant-numeric: lining-nums tabular-nums !important; }
+    .btn-solid { background: var(--espresso-black); color: var(--cream-white); box-shadow: 0 14px 28px -14px var(--shadow); }
+    .btn-solid:hover { background: #2C221B; }
+    .btn-soft { color: var(--espresso-black); border-color: var(--espresso-black); }
+    .pl-dawn p { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; letter-spacing: -0.01em; }
+  </style>
 </head>
 <body>
   <div class="pl-sky" id="plSky" data-plan="night" aria-hidden="true">
@@ -324,7 +354,7 @@
     <svg class="pl-hills" viewBox="0 0 1440 200" preserveAspectRatio="none">
       <path d="M0 120 C180 70 320 90 470 110 S760 60 930 95 1230 70 1440 100 V200 H0Z" fill="#EBC9B8" opacity=".55"/>
       <path d="M0 150 C220 110 380 135 560 140 S880 115 1060 135 1300 120 1440 138 V200 H0Z" fill="#E2B6A2" opacity=".6"/>
-      <path d="M0 178 C260 160 520 172 760 168 S1180 160 1440 172 V200 H0Z" fill="#F4F3EF"/>
+      <path d="M0 178 C260 160 520 172 760 168 S1180 160 1440 172 V200 H0Z" fill="#FFF8F0"/>
     </svg>
   </div>
 
@@ -339,7 +369,7 @@
   <main class="pl-wrap">
     <section class="pl-hero" aria-labelledby="plTitle">
       <p class="pl-kicker"><i class="ic" data-ic="sunrise"></i>Before dawn<span class="long"> · One step from your feed</span></p>
-      <h1 id="plTitle"><span class="w" style="--i:0">Pick</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">plan.</span> <span class="w g" style="--i:3;--a:#C0521F;--b:#D9562A">Your</span> <span class="w g" style="--i:4;--a:#D9562A;--b:#EC5E27">day</span> <span class="w g" style="--i:5;--a:#EC5E27;--b:#FF7A3A">starts</span> <span class="w g sw" style="--i:6;--a:#FF7A3A;--b:#FFB020">here.<svg class="swoosh" viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C30 3, 72 2, 117 8"/></svg></span></h1>
+      <h1 id="plTitle"><span class="w" style="--i:0">Pick</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">plan.</span> <span class="w g" style="--i:3;--a:#C2490C;--b:#D9562A">Your</span> <span class="w g" style="--i:4;--a:#D9562A;--b:#F26419">day</span> <span class="w g" style="--i:5;--a:#F26419;--b:#FF7A3A">starts</span> <span class="w g sw" style="--i:6;--a:#FF7A3A;--b:#FFB020">here.<svg class="swoosh" viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C30 3, 72 2, 117 8"/></svg></span></h1>
       <p>Choose a plan, then we build your profile in eight short steps and start sending you visa-friendly job matches.</p>
       <ol class="pl-steps" aria-label="Getting started">
         <li aria-current="step" style="--i:0"><b>1</b>Choose a plan</li>
@@ -519,7 +549,7 @@
       setTimeout(() => { sky.dataset.plan = pick(); }, calm ? 0 : 350);
 
       /* a burst of light from the chosen plan's icon */
-      const COLORS = ['#C0521F', '#FFB020', '#FF6A3D', '#9EC1E4', '#FFD796'];
+      const COLORS = ['#C2490C', '#FFB020', '#FF6A3D', '#9EC1E4', '#FFD796'];
       function burst(from) {
         if (calm || !from) return;
         const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
