@@ -423,6 +423,91 @@
     .lp-card { background: rgba(255, 255, 255, .92); border-color: #EFE1D2; box-shadow: 0 30px 70px -40px var(--shadow); }
     .ls-badge, .st-badge { background: var(--espresso-black); }
   </style>
+
+  <style id="paper-and-light">
+    /* ═════ Printed paper in morning window light ═════
+       Real grain and fibre texture, a photographic colour grade (warm highlights, sepia shadows, vignette),
+       sunlight falling through a window from the top right. No glows that follow the mouse, no shine sweeps. */
+    :root { --paper: #F7EBDD; --paper-hi: #FFF6EA; --paper-lo: #EAD8C4; --sheet: #FFFCF6; --sheet-line: rgba(74, 40, 18, .14);
+      --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29  0 0 0 0 .18  0 0 0 0 .1  .7 0 0 0 -.36'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29  0 0 0 0 .18  0 0 0 0 .1  1.2 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"); --cast: -16px 24px 44px -28px rgba(74, 40, 18, .5), -2px 3px 6px -3px rgba(74, 40, 18, .22); }
+
+    body { background:
+        radial-gradient(130% 95% at 55% 42%, transparent 55%, rgba(70, 36, 14, .13) 100%),
+        radial-gradient(75% 62% at 92% 4%, rgba(255, 190, 120, .42), rgba(255, 190, 120, 0) 62%),
+        radial-gradient(55% 55% at 4% 102%, rgba(96, 62, 52, .14), rgba(96, 62, 52, 0) 70%),
+        linear-gradient(205deg, var(--paper-hi) 0%, var(--paper) 48%, var(--paper-lo) 100%);
+      background-attachment: fixed; }
+
+    /* sunlight through a window: two soft shafts and the frame's shadow between them */
+    body::before { content: ''; position: fixed; inset: -12%; z-index: 0; pointer-events: none;
+      background: linear-gradient(116deg, transparent 0 31%, rgba(255, 244, 222, 1) 34%, rgba(255, 244, 222, 1) 42%, transparent 45%, transparent 47.5%,
+        rgba(255, 244, 222, .9) 50.5%, rgba(255, 244, 222, .9) 58%, transparent 61%);
+      filter: blur(20px); opacity: 1; mix-blend-mode: soft-light;
+      -webkit-mask-image: radial-gradient(85% 75% at 78% 18%, #000 30%, transparent 78%); mask-image: radial-gradient(85% 75% at 78% 18%, #000 30%, transparent 78%);
+      animation: sunShift 48s ease-in-out infinite alternate; }
+    @keyframes sunShift { to { transform: translate(-3%, 2%) rotate(-1.2deg); } }
+
+    /* the paper itself: fine grain, fibres and uneven tone */
+    body::after { display: block; content: ''; position: fixed; inset: -40px; z-index: 1; pointer-events: none; opacity: .5;
+      background-image: var(--grain), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.004 .09' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38  0 0 0 0 .25  0 0 0 0 .15  0 0 0 2.2 -1.55'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='720'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .28  0 0 0 0 .14  0 0 0 -.55 .3'/%3E%3C/filter%3E%3Crect width='720' height='720' filter='url(%23m)'/%3E%3C/svg%3E"); background-size: 200px 200px, 400px 400px, 720px 720px;
+      mix-blend-mode: multiply; }
+
+    /* the character is lit by the same warm morning light */
+    #scene { filter: sepia(.14) saturate(.92) contrast(1.03) brightness(1.01); }
+
+    /* ── the sign-in card is a sheet of paper lying in that light ── */
+    .lp-card { border-radius: 10px; border: 1px solid var(--sheet-line);
+      background: var(--grain-soft) 0 0 / 200px 200px, linear-gradient(200deg, #FFFEFA, var(--sheet) 55%, #FBF3E8);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), var(--cast); }
+    .lp-card::before, .lp-card::after { display: none; }
+    .lp-card.is-tilting { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), var(--cast); }
+    .lc-badge { padding: 0; background: none; border-radius: 0; color: var(--brand-text); display: inline-flex; align-items: center; gap: 10px; }
+    .lc-badge::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+    .fld input { border-radius: 8px; background: #FFFDF8; border-color: #E2D0BB; }
+    .fld input:hover { border-color: #CDB8A0; }
+    .fld input:focus { box-shadow: 0 0 0 3px rgba(194, 73, 12, .14); }
+    .lc-google { border-radius: 8px; border-color: #E2D0BB; background: #FFFDF8; }
+    .lc-google::after { display: none; }
+    .lc-google:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+    .lc-fast { border-radius: 3px; }
+    .lc-submit { border-radius: 8px; box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, -6px 10px 20px -14px rgba(26, 20, 16, .7); }
+    .lc-submit::before { display: none; }
+    .lc-submit:hover { transform: none; }
+    .lc-sent-ic { border-radius: 10px; }
+
+    /* ── story column: printed, not glowing ── */
+    .st-badge { background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 4px 8px; }
+    .st-badge::after { display: none; }
+    .st-live { border-radius: 10px; border: 1px solid var(--sheet-line); -webkit-backdrop-filter: none; backdrop-filter: none;
+      background: var(--grain-soft) 0 0 / 200px 200px, var(--sheet); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), var(--cast); }
+    .st-live-logo { border-radius: 6px; }
+    .st-live-steps li { border-radius: 5px; }
+    .st-live-steps i { border-radius: 3px; }
+    .st-live-bar { border-radius: 0; background: #E9DCCB; }
+    .st-live-bar i { background: var(--ink); }
+    .st-stats { border-color: rgba(74, 40, 18, .22); }
+    .st-stat + .st-stat { border-left-color: rgba(74, 40, 18, .22); }
+
+    /* ── top bar and the ticker along the bottom ── */
+    .lp-top { border-bottom-color: rgba(74, 40, 18, .16); }
+    .lp-join { border-radius: 8px; background: transparent; border-color: rgba(26, 20, 16, .28); }
+    .lp-join:hover { background: rgba(255, 252, 246, .7); }
+    .lp-board { background: rgba(242, 228, 211, .94); -webkit-backdrop-filter: none; backdrop-filter: none; border-top-color: rgba(74, 40, 18, .16); }
+    .lp-board-list li { border-radius: 6px; box-shadow: none; background: var(--sheet); border-color: var(--sheet-line); }
+    .lp-board-list li:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+    .lp-board-list em { border-radius: 3px; }
+    .lp-co { border-radius: 4px; box-shadow: none; }
+    .lp-skip { border-radius: 8px; }
+
+    /* ── phones: keep the warm sun behind the card, drop the cartoon sunburst rays and floating sparks ── */
+    .lp-sun-rays, .lp-sun-motes { display: none !important; }
+    @media (max-width: 899px) {
+      .lp-bubble { border-radius: 10px 10px 10px 3px; box-shadow: var(--cast); }
+      body::before { inset: -30%; }
+    }
+    @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+  </style>
 </head>
 <body>
   <header class="lp-top">
@@ -651,7 +736,7 @@
   </main>
 
   <aside class="lp-story st" id="story" aria-label="How Jaithraya works">
-    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text" data-scramble="Built for F-1, OPT and STEM OPT job seekers">Built for F-1, OPT and STEM OPT job seekers</span></p>
+    <p class="st-eyebrow"><span class="st-badge">Candidate</span><span class="st-eyebrow-text">Built for F-1, OPT and STEM OPT job seekers</span></p>
 
     <p class="st-title"><span class="sr-only">Your Career Journey, From Sunrise to Success.</span>
       <span class="st-line" aria-hidden="true">Your Career Journey,</span>
@@ -661,9 +746,9 @@
     <p class="st-lede">Discover opportunities that align with your skills, experience, and ambitions. Let Jaithraya help you navigate your career journey with intelligent, human-centered job matching.</p>
 
     <dl class="st-stats">
-      <div class="st-stat"><dt>visa-friendly roles, every weekday</dt><dd data-scramble="25–30">25–30</dd></div>
+      <div class="st-stat"><dt>visa-friendly roles, every weekday</dt><dd>25–30</dd></div>
       <div class="st-stat"><dt>one résumé for every job</dt><dd>1:1</dd></div>
-      <div class="st-stat"><dt>applications with screenshot proof</dt><dd data-scramble="100%">100%</dd></div>
+      <div class="st-stat"><dt>applications with screenshot proof</dt><dd>100%</dd></div>
     </dl>
 
     <div class="st-live" aria-hidden="true">
@@ -745,7 +830,7 @@
       // card spotlight follows a mouse pointer
       const cardEl = $('card');
       if (!calm) {
-        cardEl.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cardEl.getBoundingClientRect(); cardEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); cardEl.style.setProperty('--my', (e.clientY - r.top) + 'px'); cardEl.classList.add('is-lit'); });
+        if (false) cardEl.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cardEl.getBoundingClientRect(); cardEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); cardEl.style.setProperty('--my', (e.clientY - r.top) + 'px'); cardEl.classList.add('is-lit'); });
         cardEl.addEventListener('pointerleave', () => cardEl.classList.remove('is-lit'));
       }
       const fine = window.matchMedia('(pointer: fine)').matches;
@@ -760,7 +845,7 @@
       // 2 · desktop: the card tilts toward the pointer (after it has finished popping out)
       // GSAP loads with `defer` (after this script), and the card's pop-out owns its transform until the intro ends,
       // so the tilt is set up lazily on the first pointer move once both are true
-      if (!calm && fine) {
+      if (false) {   // paper theme: the card no longer tilts toward the pointer
         let rx = null, ry = null;
         const ready = () => window.gsap && window.innerWidth >= 900 && document.documentElement.classList.contains('intro-done') && !cardEl.classList.contains('is-popping');
         cardEl.addEventListener('pointermove', (e) => {
@@ -778,7 +863,7 @@
       }
 
       // 2b · touch: press the card and it leans toward your finger, then settles back when you let go
-      if (!calm) {
+      if (false) {   // paper theme: no touch lean either
         let tx = null, ty = null;
         const tReady = () => window.gsap && document.documentElement.classList.contains('intro-done') && !cardEl.classList.contains('is-popping');
         const lean = (e) => { const r = cardEl.getBoundingClientRect(); ty(((e.clientX - r.left) / r.width - 0.5) * 7); tx(-((e.clientY - r.top) / r.height - 0.5) * 6); };
@@ -812,7 +897,7 @@
         d.className = 'rip'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
         el.appendChild(d); setTimeout(() => d.remove(), 700);
       });
-      [btn, $('googleBtn')].forEach((el) => { ripple(el); if (!calm && fine) magnet(el, el === btn ? 0.1 : 0.06); });
+      [btn, $('googleBtn')].forEach((el) => { ripple(el); });
 
       // 4 · the character reacts: points at the card from Google, thumbs-up on submit and on a valid email, waves when clicked
       $('googleBtn').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') scene()?.react?.('point'); });
