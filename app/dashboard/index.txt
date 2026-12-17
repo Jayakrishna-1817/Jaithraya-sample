@@ -1,0 +1,32 @@
+1:"$Sreact.fragment"
+2:"/Jaithraya-sample/app/_next/static/chunks/2wg-gdtp5erad.js"
+3:I[11338,["$2"],"BootCapture"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/Jaithraya-sample/app/_next/static/chunks/3zt_16xndew4w.js"
+7:I[22016,["$2","$6"],""]
+b:"/Jaithraya-sample/app/_next/static/chunks/3_he9iip9unml.js"
+c:"/Jaithraya-sample/app/_next/static/chunks/2uumgf-bett2v.js"
+d:I[83132,["$2","$b","$c"],"DashboardRoute"]
+e:I[97367,["$2"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+14:"MetadataBoundary"
+15:I[97367,["$2"],"$14"]
+17:I[68027,["$2"],"default",1]
+:HL["/Jaithraya-sample/app/_next/static/chunks/2vmfgj7y9bru8.css","style"]
+:HL["/Jaithraya-sample/app/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Jaithraya-sample/app/_next/static/media/e8020468b283096f-s.p.2qpii4b6jmzj9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Jaithraya-sample/app/_next/static/chunks/2eqfjp8lttto3.css","style"]
+:HL["/Jaithraya-sample/app/_next/static/chunks/1ssjio-ukn-f2.css","style"]
+:HL["/Jaithraya-sample/app/_next/static/chunks/1ow4o6gvpe0tq.css","style"]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/Jaithraya-sample/app/_next/static/chunks/2eqfjp8lttto3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/Jaithraya-sample/app/_next/static/chunks/1ssjio-ukn-f2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/Jaithraya-sample/app/_next/static/chunks/1ow4o6gvpe0tq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Jaithraya-sample/app/_next/static/chunks/3_he9iip9unml.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/Jaithraya-sample/app/_next/static/chunks/2uumgf-bett2v.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":"dashboard","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","dashboard",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Jaithraya-sample/app/_next/static/chunks/2vmfgj7y9bru8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Jaithraya-sample/app/_next/static/chunks/2wg-gdtp5erad.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"c8dfMq_variable _IKJvq_variable","children":["$","body",null,{"children":[["$","$L3",null,{}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"app-boot app-boot--error","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"That address isn’t part of Jaithraya."}],["$","$L7",null,{"href":"/","children":"Go to my account"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/Jaithraya-sample/app/_next/static/chunks/2vmfgj7y9bru8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"y_fHwRE5cU-kCUGN0Re0o"}
+9:C
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f3ef"}]]
+18:I[27201,["$2"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"Dashboard - Jaithraya"}],["$","meta","1",{"name":"description","content":"Visa-friendly jobs for international students on F-1, OPT, STEM-OPT and H-1B."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/Jaithraya-sample/app/favicon-32.png","sizes":"32x32","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/Jaithraya-sample/app/favicon-16.png","sizes":"16x16","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/Jaithraya-sample/app/apple-touch-icon.png"}],["$","$L18","6",{}]]

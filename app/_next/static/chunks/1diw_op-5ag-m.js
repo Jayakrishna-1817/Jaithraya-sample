@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,27561,e=>{"use strict";e.i(47167);var t=e.i(71645);e.s(["default",0,function(){return(0,t.useEffect)(()=>{window.location.replace("/Jaithraya-sample/app/demo/login/")},[]),null}])}]);
