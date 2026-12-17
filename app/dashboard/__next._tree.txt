@@ -6,4 +6,4 @@
 :HL["/Jaithraya-sample/app/_next/static/chunks/1ow4o6gvpe0tq.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"dashboard","h":96,"c":"$Q2"}]]
-0:{"b":"y_fHwRE5cU-kCUGN0Re0o","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"e7NXh_koE5vDKb5vnzvWO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
